@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>広島シニアライフ 住まい・施設検討ガイド｜70歳からの長期・安心居住</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F6F2;
+      color: #1E293B;
+    }
+    .leaflet-container {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      z-index: 1;
+    }
+    .tab-btn.active {
+      background-color: #1E293B;
+      color: #FFFFFF;
+    }
+    .filter-chip.active {
+      background-color: #991B1B;
+      color: #FFFFFF;
+      border-color: #991B1B;
+    }
+    .card-selected {
+      box-shadow: 0 0 0 2px #991B1B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-red-800 uppercase">
+          <span>Hiroshima Senior Living Guide</span>
+          <span class="text-stone-300">|</span>
+          <span>70歳からの長期・安心居住プラン</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">広島 住居・シニア施設 検討ガイド</h1>
+      </div>
+      <nav class="flex flex-wrap gap-1.5" aria-label="メインナビゲーション">
+        <button type="button" data-tab="list" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">
+          候補一覧・マップ
+        </button>
+        <button type="button" data-tab="compare" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
+          比較・費用試算 <span id="navCompareBadge" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-red-800 text-white">2</span>
+        </button>
+        <button type="button" data-tab="strategy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
+          2段階戦略・相場
+        </button>
+        <button type="button" data-tab="checklist" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
+          移住準備チェック
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Overview KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl border border-stone-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">厳選候補（すべて夫婦入居可）</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">7<span class="text-sm font-normal text-slate-500 ml-1">施設 + 分譲戦略</span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-stone-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">24時間看護・病院隣接</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">5<span class="text-sm font-normal text-slate-500 ml-1">拠点</span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-stone-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">ペット（猫・犬）同居可</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">1<span class="text-sm font-normal text-slate-500 ml-1">施設（南区段原）</span></p>
+      </div>
+      <div class="bg-white rounded-xl border border-stone-200 p-4">
+        <p class="text-xs text-slate-500 font-medium">広島市 介護付き月額中央値</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">19.7<span class="text-sm font-normal text-slate-500 ml-1">万円〜（1名）</span></p>
+      </div>
+    </section>
+
+    <!-- TAB 1: List & Map -->
+    <section id="tab-list" class="space-y-6">
+      <!-- Filter & Sort Bar -->
+      <div class="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">施設種別</span>
+            <div class="flex flex-wrap gap-2" id="typeFilters">
+              <button type="button" data-type="all" class="filter-chip active px-3 py-1.5 rounded-full text-xs font-medium border border-stone-300 transition cursor-pointer">すべて</button>
+              <button type="button" data-type="介護付き有料老人ホーム" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">介護付き有料</button>
+              <button type="button" data-type="住宅型有料老人ホーム" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">住宅型有料</button>
+              <button type="button" data-type="サービス付き高齢者向け住宅" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">サ高住</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="sortSelect" class="text-xs font-semibold text-slate-500 whitespace-nowrap">並び替え:</label>
+            <select id="sortSelect" class="px-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800">
+              <option value="recommended">おすすめ順（総合安心度）</option>
+              <option value="initAsc">入居時費用が安い順</option>
+              <option value="monthlyAsc">月額費用が安い順</option>
+              <option value="station">広島駅・中心部への近さ順</option>
+              <option value="ratingDesc">口コミ評価が高い順</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2" id="featureFilters">
+          <span class="text-xs font-semibold text-slate-500 mr-1">こだわり条件:</span>
+          <button type="button" data-tag="nurse24" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">24時間看護・病院隣接</button>
+          <button type="button" data-tag="independentOnly" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">入居時自立型・広め居室</button>
+          <button type="button" data-tag="pet" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">ペット（猫・犬）可</button>
+          <button type="button" data-tag="parking" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">駐車場・車生活向き</button>
+          <button type="button" data-tag="stationNear" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">広島駅・市電徒歩圏</button>
+          <button type="button" data-tag="lowDisaster" class="feature-chip px-3 py-1 rounded-full text-xs border border-stone-300 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer">災害リスク低（高台）</button>
+          <button type="button" id="resetFiltersBtn" class="ml-auto text-xs text-red-800 hover:underline cursor-pointer">条件をリセット</button>
+        </div>
+      </div>
+
+      <!-- Map + Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Map -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 overflow-hidden lg:sticky lg:top-24">
+          <div class="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">広島エリア 候補地マップ</h2>
+              <p class="text-[11px] text-slate-500">ピンをクリックすると施設情報へ移動します</p>
+            </div>
+            <button type="button" id="resetMapBtn" class="text-xs px-2.5 py-1 rounded border border-stone-200 hover:bg-stone-50 text-slate-600 cursor-pointer">全体表示</button>
+          </div>
+          <div id="mapContainer" class="w-full h-[360px] sm:h-[420px]"></div>
+          <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-700 inline-block"></span> 施設候補</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-700 inline-block"></span> JR広島駅 / マツダスタジアム</span>
+          </div>
+        </div>
+
+        <!-- Facility Cards -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span id="resultCountText">7件の候補を表示中</span>
+            <span>※費用は1名〜2名利用の公式・公開目安（税込/非課税混在）</span>
+          </div>
+          <div id="facilityList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Compare & Cost Simulation -->
+    <section id="tab-compare" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">候補施設の横並び比較</h2>
+            <p class="text-xs text-slate-500">「候補一覧」から最大3施設まで選んで比較できます（初期選択：駅近最新 vs 公社自立型）</p>
+          </div>
+          <button type="button" id="clearCompareBtn" class="text-xs text-red-800 hover:underline self-start sm:self-auto cursor-pointer">選択をクリア</button>
+        </div>
+        <div id="compareTableWrap" class="overflow-x-auto"></div>
+      </div>
+
+      <!-- 10-20 Year Cost Simulator -->
+      <div class="bg-white rounded-xl border border-stone-200 p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">長期居住トータル費用シミュレーター（夫婦2名想定）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">選択中の施設について、居住年数に応じた「入居時費用＋累計月額費用」の概算を可視化します</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 bg-stone-50 px-4 py-2.5 rounded-lg border border-stone-200">
+            <div>
+              <label for="yearsSlider" class="block text-xs font-semibold text-slate-700">想定居住年数: <span id="yearsLabel" class="text-red-800 font-bold">15年</span></label>
+              <input id="yearsSlider" type="range" min="5" max="25" value="15" step="1" class="w-44 accent-red-800 cursor-pointer" />
+            </div>
+            <div>
+              <label for="occupancySelect" class="block text-xs font-semibold text-slate-700">試算基準</label>
+              <select id="occupancySelect" class="mt-0.5 px-2.5 py-1 rounded border border-stone-300 text-xs bg-white">
+                <option value="couple">ご夫婦2名入居（目安）</option>
+                <option value="single">1名標準プラン（目安）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="relative h-72">
+          <canvas id="costChart"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-500">
+          ※各施設の代表プラン（2名利用はグランダB1方式・アルファリビング2人部屋等の公開値、1名表記のみの施設は管理費・食費等の2名分相当を加味した概算モデル）に基づく参考値です。介護保険自己負担・医療費・居室光熱費は別途必要です。
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: Two-Stage Strategy & Market Rates -->
+    <section id="tab-strategy" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-800 text-xs font-semibold">
+          資産に余裕があるご夫婦への戦略的アプローチ
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">「シニア向け分譲マンション」が少ない広島での2つの王道ルート</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          首都圏と異なり、広島市内では専業の「シニア向け分譲マンション」の新規供給は限られています。十分な資産をお持ちで70歳前後から広島へ移住される場合、以下の2ルートを比較検討するのが最も合理的です。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-800 text-white">ルートA：施設直行型（1回で完結）</span>
+              <span class="text-xs text-slate-500">引っ越し1回で終身安心</span>
+            </div>
+            <h3 class="font-bold text-slate-900">自立型・介護付き有料ホームへ直接入居</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
+              <li><strong>代表候補：</strong>サニーコート広島、グランダ広島東荒神、グッドタイムホーム・宮島</li>
+              <li><strong>メリット：</strong>食事・見守り・家事負担から即座に解放。将来どちらかに介護が必要になっても住み替え不要で看取りまで対応。</li>
+              <li><strong>向いているケース：</strong>70代前半から家事や住宅管理を手放し、医療・介護の安心を最優先したい場合。</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-red-200 bg-red-50/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white">ルートB：2段階住み替え型</span>
+              <span class="text-xs text-red-800 font-medium">70代の自由度を最大化</span>
+            </div>
+            <h3 class="font-bold text-slate-900">市内バリアフリー分譲マンション → 将来施設へ</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
+              <li><strong>エリア例：</strong>JR広島駅周辺（南区・東区）、中区（白島・大手町・紙屋町周辺）の築浅バリアフリーマンション</li>
+              <li><strong>メリット：</strong>愛車（立体・平置き駐車場）やペット飼育、自由な外食・旅行・観戦を制約なく満喫できる。</li>
+              <li><strong>出口戦略：</strong>80歳前後や要介護認定を機にマンションを売却し、グランダ広島東荒神等へ住み替え。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Price Chart -->
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">広島市の高齢者施設 費用相場（参考：公開統計）</h2>
+          <p class="text-xs text-slate-500">施設種別ごとの入居一時金・月額利用料の平均値と中央値（1名標準）</p>
+        </div>
+        <div class="relative h-72">
+          <canvas id="marketChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Checklist -->
+    <section id="tab-checklist" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">70歳からの広島移住・子なし夫婦の準備チェックリスト</h2>
+            <p class="text-xs text-slate-500 mt-0.5">お子様がいらっしゃらないご夫婦が、将来にわたり安心して暮らすための実務ステップ</p>
+          </div>
+          <div class="text-right">
+            <span id="progressText" class="text-sm font-bold text-red-800">0 / 9 完了</span>
+            <div class="w-40 h-2 bg-stone-200 rounded-full overflow-hidden mt-1">
+              <div id="progressBar" class="h-full bg-red-800 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklistContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Compare Bar -->
+  <div id="floatingCompareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-4 text-xs sm:text-sm transition-all">
+    <span>比較リスト: <strong id="floatingCount">2</strong> / 3 施設</span>
+    <button type="button" id="jumpCompareBtn" class="px-3 py-1 rounded-full bg-red-700 hover:bg-red-600 font-semibold transition cursor-pointer">比較・試算を見る</button>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-stone-200">
+      <div class="sticky top-0 bg-white border-b border-stone-100 px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <span id="modalTypeBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded bg-stone-100 text-slate-700"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-slate-900 mt-1"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100 cursor-pointer" aria-label="閉じる">✕</button>
+      </div>
+      <div id="modalBody" class="p-6 space-y-5 text-sm text-slate-700"></div>
+    </div>
+  </div>
+
+  <script>
+    const facilities = [
+      {
+        id: 'granda',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: '公式サイト・みんなの介護ともにペット可設定なし（ベネッセは一部指定ホームのみ小型犬可）',
+        ratingScore: 4.38,
+        ratingSummary: 'みんなの介護 4.38（2件）／Google 2.5（4件）',
+        reputationPros: ['相談員が親切・丁寧で信頼感がある', '共有スペースが充実し居室も住みやすい', '食事前の体操など顔の見えるイベントが安心'],
+        reputationCons: ['2024年10月開設のため口コミ母数がまだ少なく、現地見学での確認推奨'],
+        elevation: '約1.0m（平坦地）',
+        disasterLevel: '水害注意',
+        disasterBadgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+        disasterSummary: '土砂リスク極小／猿猴川近接のため浸水・高潮対策（上階居住・電源位置）を確認',
+        disasterDetails: {
+          landslide: '土砂災害警戒区域外（市街地平坦部・リスク極小）',
+          flood: '猿猴川に近く標高約1mのため、洪水・内水・高潮の浸水想定エリアに近接',
+          history: '2014年・2018年豪雨での大規模被害はないが、駅周辺の内水冠水に留意'
+        },
+        name: 'メディカルホームグランダ広島東荒神',
+        operator: '株式会社ベネッセスタイルケア',
+        type: '住宅型有料老人ホーム',
+        area: '広島市南区',
+        address: '広島県広島市南区東荒神町4-23',
+        access: 'JR「広島駅」南口より徒歩7分（約540m）／マツダスタジアム徒歩圏',
+        lat: 34.3945,
+        lng: 132.4789,
+        stationDistKm: 0.54,
+        initMinMan: 137.7,
+        initMaxMan: 5104,
+        coupleInitMan: 2680,
+        monthlyMinMan: 24.1,
+        monthlyMaxMan: 157.2,
+        coupleMonthlyMan: 67.53,
+        roomSize: '20.1㎡〜（二人部屋 40.30〜40.40㎡）',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症相談可（65歳以上）',
+        medical: '24時間365日看護職員配置／看取り相談可',
+        opened: '2024年10月開設（定員81名）',
+        vacancy: '1人部屋・2人部屋とも空室あり（2026年12月時点）',
+        tags: ['nurse24', 'stationNear'],
+        highlights: [
+          '2024年10月オープンの最新ハイグレード施設',
+          'JR広島駅徒歩7分・マツダスタジアムにも近い好立地',
+          '24時間看護職員配置で将来の医療ニーズにも対応',
+          '入居金型（B1タイプ2名例：2,680万円＋月67.53万円）と月額支払型を選択可'
+        ],
+        url: 'https://kaigo.benesse-style-care.co.jp/area_hiroshima/hiroshima/home_gd-hiroshimahigashikojin'
+      },
+      {
+        id: 'sunnycourt',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: '館内飼育不可（公社案内資料に入居前のペット里親探し支援の記載あり）',
+        ratingScore: 4.10,
+        ratingSummary: 'みんかい 4.10（居室・食事・医療5.0）／Google 3.7（3件）',
+        reputationPros: ['分譲マンションに近い高い自由度と広い居室', '和洋中から選べる食事が美味しいと好評', '隣接病院・24時間看護・見守りセンサーが安心'],
+        reputationCons: ['周辺は坂道が多く徒歩外出はやや不向き（車・バス利用前提）', '初期費用が高額'],
+        elevation: '約51〜60m（高陽丘陵）',
+        disasterLevel: '浸水なし・周辺道路留意',
+        disasterBadgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        disasterSummary: '高台で浸水・津波ゼロ／過去豪雨時は周辺（亀崎・高陽）に避難勧告履歴あり',
+        disasterDetails: {
+          landslide: '造成団地内のRC造だが、亀崎地区には急傾斜地指定箇所もあり周辺法面を確認',
+          flood: '標高約51〜60mの高台のため河川氾濫・高潮・津波の浸水リスクなし',
+          history: '2014年8月豪雨・2018年7月豪雨で安佐北区亀崎・高陽地区に避難勧告や周辺道路支障の履歴あり'
+        },
+        name: 'サニーコート広島',
+        operator: '広島県住宅供給公社',
+        type: '介護付き有料老人ホーム',
+        area: '広島市安佐北区',
+        address: '広島県広島市安佐北区亀崎4-6-5',
+        access: 'JR芸備線「中深川駅」徒歩約13〜14分／バス「地区センター」徒歩2分',
+        lat: 34.4815,
+        lng: 132.5255,
+        stationDistKm: 8.5,
+        initMinMan: 1618.8,
+        initMaxMan: 6101.6,
+        coupleInitMan: 3800,
+        monthlyMinMan: 9.13,
+        monthlyMaxMan: 15.14,
+        coupleMonthlyMan: 26.0,
+        roomSize: '32.31㎡〜60.95㎡（平均50.64㎡クラス／キッチン・浴室・トイレ付）',
+        conditions: '入居時自立型（原則65歳以上・入居時は要支援/要介護認定なし）',
+        medical: '24時間看護師常駐／職員体制2.0：1以上／隣接病院あり／介護専用居室・看取り対応',
+        opened: '1993年3月開設（総戸数138戸）',
+        vacancy: '空室あり（要問合せ）',
+        tags: ['nurse24', 'independentOnly', 'parking', 'lowDisaster'],
+        highlights: [
+          '広島県住宅供給公社設立の安心感と充実の共用部（温泉プール等）',
+          '70歳過ぎの元気なうちに入居し、要介護時は介護専用居室・看取りまで一貫対応',
+          '居室が広くキッチン・浴室完備で自由度が高い',
+          '有料駐車場・貸倉庫あり、近隣にショッピングセンター（フジグラン）'
+        ],
+        url: 'https://www.jkc-hiroshima.co.jp/oshirase/202008_09.pdf'
+      },
+      {
+        id: 'miyajima',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: 'ペット同伴入居の記載なし（LIFULL介護・みんなの介護ともに非対応）',
+        ratingScore: 3.74,
+        ratingSummary: 'みんなの介護 3.74（6件）／Google 4.3（4件）',
+        reputationPros: ['瀬戸内海と宮島を望む眺望や広い芝生の庭が癒される', 'スタッフの対応が親身で施設全体が明るい'],
+        reputationCons: ['徒歩での気軽な買い物にはやや不便', '人気のため満室待機が出やすい'],
+        elevation: '約15.5〜36m（海沿い高台）',
+        disasterLevel: '法面・斜面確認',
+        disasterBadgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+        disasterSummary: '標高があり津波直撃は回避しやすい／阿品4丁目は一部がけ崩れ警戒区域あり',
+        disasterDetails: {
+          landslide: '阿品4丁目周辺に急傾斜地崩壊（がけ崩れ）警戒区域の指定箇所があるため裏手斜面を確認',
+          flood: '一定の標高があるため沿岸低地より津波・高潮リスクは低め（駅・国道側は低地）',
+          history: '廿日市市沿岸部では過去の大雨時に一部斜面崩壊・通行規制の事例あり'
+        },
+        name: 'グッドタイムホーム・宮島',
+        operator: '社会福祉法人 創生会',
+        type: '介護付き有料老人ホーム',
+        area: '廿日市市阿品',
+        address: '広島県廿日市市阿品4-51-26',
+        access: '広電「広電阿品駅」約0.5km／JR「阿品駅」約0.6km',
+        lat: 34.3193,
+        lng: 132.3102,
+        stationDistKm: 15.0,
+        initMinMan: 25,
+        initMaxMan: 50,
+        coupleInitMan: 50,
+        monthlyMinMan: 20.7,
+        monthlyMaxMan: 36.5,
+        coupleMonthlyMan: 46.0,
+        roomSize: '個室57室・二人部屋13室（定員83名）',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症相談可（60歳以上）',
+        medical: '24時間介護／日中看護師常駐／連携病院（阿品土谷病院等）／歯科併設／看取り対応',
+        opened: '既存実績あり',
+        vacancy: '満室待機あり（早めの見学・予約推奨）',
+        tags: ['parking'],
+        highlights: [
+          '南向き居室や庭園から瀬戸内海と宮島を望むリゾート感',
+          '二人部屋が13室あり、夫婦での入居実績が豊富',
+          '併設歯科診療所による口腔ケアと看取り対応',
+          '駐車場完備でドライブや外出の拠点にも好適'
+        ],
+        url: 'http://sousei-hiroshima.com/smarts/index/21/'
+      },
+      {
+        id: 'merryhouse',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: '公式FAQにて共用施設・居室での動物飼育不可を明記（介助犬・盲導犬等は届出制で例外）',
+        ratingScore: 3.71,
+        ratingSummary: 'ケアスル介護 3.71（69件）／Google 3.5（20件）',
+        reputationPros: ['外観・内装がホテルのように綺麗で設備が充実', '系列病院が近く緊急時の医療安心感が高い'],
+        reputationCons: ['一部の介護職員の対応にばらつきがあるとの声', '車がないとアクセスしにくい立地'],
+        elevation: '約135〜150m（西風新都高台）',
+        disasterLevel: 'リスク極小（最安全圏）',
+        disasterBadgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        disasterSummary: '標高約140mの計画造成地で土砂災害警戒区域外・浸水リスクほぼゼロ',
+        disasterDetails: {
+          landslide: '大塚西3丁目は広島県指定の土砂災害警戒区域外で安全性が高い',
+          flood: '標高約135〜150mのため洪水・内水・高潮・津波のリスクはほぼゼロ',
+          history: '2014年安佐南区土砂災害（八木・緑井等）の被災山域から離れており直接被害なし'
+        },
+        name: 'メリィハウス西風新都',
+        operator: '医療法人社団 八千代会',
+        type: '介護付き有料老人ホーム',
+        area: '広島市安佐南区',
+        address: '広島県広島市安佐南区大塚西3-2-9',
+        access: 'アストラムライン「大塚駅」徒歩約13分',
+        lat: 34.4446,
+        lng: 132.3953,
+        stationDistKm: 7.5,
+        initMinMan: 0,
+        initMaxMan: 100,
+        coupleInitMan: 100,
+        monthlyMinMan: 21.5,
+        monthlyMaxMan: 22.9,
+        coupleMonthlyMan: 38.0,
+        roomSize: '個室23㎡〜／二人部屋あり',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症重度可',
+        medical: '24時間介護士常駐／医療法人運営／歯科クリニック併設',
+        opened: '医療法人グループ運営',
+        vacancy: '空室あり（2026年12月時点）',
+        tags: ['parking', 'lowDisaster'],
+        highlights: [
+          '医療法人社団八千代会が運営する大規模・複合型シニア拠点',
+          '初期費用（0〜100万円）を抑えつつ手厚い介護付体制を確保',
+          '重度認知症まで対応可能で長期的な安心感が高い'
+        ],
+        url: 'https://merry-house.jp/chintai/apartment/'
+      },
+      {
+        id: 'alphaliving',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: '主要介護ポータル・特長一覧にペット可の記載なし',
+        ratingScore: 4.15,
+        ratingSummary: 'Google 5.0（2件）／安心介護 3.29（1件）',
+        reputationPros: ['居室や共用部が清潔でゆとりがある', 'スタッフが気さくで挨拶が気持ちよい', '広島湾や高速道路に近く散歩・面会に便利'],
+        reputationCons: ['口コミ投稿数が少ないため見学時に現場の雰囲気を直接確認推奨'],
+        elevation: '約3.0m（デルタ低地）',
+        disasterLevel: '高潮・浸水注意',
+        disasterBadgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+        disasterSummary: '土砂リスク極小／海抜約3mのため高潮・津波・浸水ハザード（上階確保）を確認',
+        disasterDetails: {
+          landslide: '土砂災害警戒区域外（太田川デルタ平坦部・リスク極小）',
+          flood: '広島湾・河口部に近く海抜約3m。高潮・津波・洪水浸水想定区域に該当（5階建て上階が安心）',
+          history: '過去の台風高潮時などに沿岸部での警戒対象エリア（垂直避難体制を確認推奨）'
+        },
+        name: 'アルファリビング広島吉島通り',
+        operator: 'あなぶきメディカルケア株式会社',
+        type: '住宅型有料老人ホーム',
+        area: '広島市中区',
+        address: '広島県広島市中区光南1-2-23',
+        access: '広電「江波駅」「御幸橋駅」周辺／吉島病院至近',
+        lat: 34.3670,
+        lng: 132.4487,
+        stationDistKm: 3.5,
+        initMinMan: 159,
+        initMaxMan: 234,
+        coupleInitMan: 234,
+        monthlyMinMan: 17.1,
+        monthlyMaxMan: 35.6,
+        coupleMonthlyMan: 35.6,
+        roomSize: '二人部屋36.0㎡（3室／居室キッチン・浴室・トイレ付）',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症相談可',
+        medical: '24時間365日看護師常駐／24時間医師オンコール連携／看取り対応',
+        opened: 'あなぶきグループ運営',
+        vacancy: '要問合せ',
+        tags: ['nurse24'],
+        highlights: [
+          '広島市中区の落ち着いた住宅街に立地し、24時間看護師常駐',
+          '二人部屋（36.0㎡）はキッチン・浴室付きで自宅感覚の暮らし',
+          '2名利用時の費用（入居金234万円・月額約35.6万円）が明瞭'
+        ],
+        url: 'https://i.ansinkaigo.jp/shokai/facility/3266'
+      },
+      {
+        id: 'hiramatsu',
+        petStatus: 'ペット不可',
+        petBadgeClass: 'bg-stone-100 text-slate-700 border-stone-200',
+        petDetail: 'みんなの介護のこだわり・特徴にペット可の記載なし',
+        ratingScore: 3.82,
+        ratingSummary: 'みんなの介護 3.82（多数）／医療法人運営',
+        reputationPros: ['自立フロアの自由度が高く食事の当日キャンセル・自炊も柔軟', '隣接するヒロシマ平松病院での通院・リハビリ・アレルギー対応が心強い'],
+        reputationCons: ['自立向けは静かでレクリエーションが控えめ', '重度認知症時は住み替え相談が必要になる場合あり'],
+        elevation: '約1〜8m（京橋川東岸）',
+        disasterLevel: '水害注意',
+        disasterBadgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+        disasterSummary: '市街地平坦部で土砂リスク低／京橋川・内水浸水想定エリアに一部該当',
+        disasterDetails: {
+          landslide: '市街地側で基本平坦（隣接する比治山公園側の斜面の有無のみ念のため確認）',
+          flood: '標高1〜8mで京橋川に近く、洪水・内水ハザードの浸水想定エリアに一部該当',
+          history: '隣接病院と連携した避難・BCP体制が取りやすい立地'
+        },
+        name: 'ケアホーム ひらまつ',
+        operator: '医療法人社団 まりも会',
+        type: 'サービス付き高齢者向け住宅',
+        area: '広島市南区',
+        address: '広島県広島市南区比治山本町11-27',
+        access: '広島電鉄「南区役所前駅」徒歩5分',
+        lat: 34.3799,
+        lng: 132.4711,
+        stationDistKm: 2.2,
+        initMinMan: 20.7,
+        initMaxMan: 27.1,
+        coupleInitMan: 27.1,
+        monthlyMinMan: 20.2,
+        monthlyMaxMan: 22.4,
+        coupleMonthlyMan: 34.0,
+        roomSize: '25㎡以上の広い居室あり／二人部屋あり',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症相談可（60歳以上）',
+        medical: 'ヒロシマ平松病院隣接（徒歩1分）／訪問看護・介護・デイ併設／24時間常駐／看取り可',
+        opened: '医療法人運営',
+        vacancy: '空室あり（2人部屋は要確認）',
+        tags: ['nurse24', 'stationNear'],
+        highlights: [
+          '整形外科・内科等のヒロシマ平松病院が徒歩1分に隣接',
+          '市電「南区役所前駅」徒歩5分で紙屋町・広島駅方面へ好アクセス',
+          '訪問診療・リハビリ・看取りまで医療法人が一気通貫で支援'
+        ],
+        url: 'https://www.minnanokaigo.com/facility/000-0076790167/'
+      },
+      {
+        id: 'danbara',
+        petStatus: 'ペット可（犬・猫可）',
+        petBadgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        petDetail: '犬・猫との入居可（複合型のため対象フロア・飼育頭数やサイズ制限は要事前確認）',
+        ratingScore: 3.74,
+        ratingSummary: 'みんなの介護 3.74（50件）',
+        reputationPros: ['居室が広く綺麗で、都心・再開発エリアの利便性が高い', '希少なペット可でスタッフの挨拶も明るい'],
+        reputationCons: ['立地相応に家賃・敷金がかかる', '要介護・認知症の方の割合も高いため自立期は雰囲気の確認推奨'],
+        elevation: '約1.8〜3.0m（猿猴川沿い）',
+        disasterLevel: '水害注意（4階以上居住）',
+        disasterBadgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+        disasterSummary: '土砂リスク極小／低地だが居住階が4〜9階のため垂直避難が自然に確保',
+        disasterDetails: {
+          landslide: '段原再開発エリアの平坦地のため土砂災害リスク極小',
+          flood: '猿猴川に近く標高約2〜3mのため周辺道路は浸水想定エリア（居室は4〜9階で安心）',
+          history: '2018年豪雨等の際も再開発エリアの高層建物は上階での在宅避難が可能'
+        },
+        name: 'サンライフ 段原東',
+        operator: '株式会社サンライフ',
+        type: 'サービス付き高齢者向け住宅',
+        area: '広島市南区',
+        address: '広島県広島市南区段原山崎3-2-28',
+        access: '広電「段原一丁目駅」1km／JR広島駅・マツダスタジアム近接エリア',
+        lat: 34.3849,
+        lng: 132.4834,
+        stationDistKm: 1.4,
+        initMinMan: 22.8,
+        initMaxMan: 24.8,
+        coupleInitMan: 24.8,
+        monthlyMinMan: 16.9,
+        monthlyMaxMan: 20.0,
+        coupleMonthlyMan: 31.0,
+        roomSize: '個室・二人部屋あり（4〜5Fサ高住／6〜9F高齢者向け賃貸）',
+        conditions: '自立・要支援1〜2・要介護1〜5・認知症相談可（60歳以上）',
+        medical: '24時間介護士・夜間有人／訪問看護可／看取り可／デイ併設',
+        opened: '再開発エリア立地',
+        vacancy: '人気のため満室待機あり（事前登録推奨）',
+        tags: ['pet', 'stationNear'],
+        highlights: [
+          '広島市内で極めて希少な「ペット（猫・犬）同居可」の二人部屋対応施設',
+          'マツダスタジアムや広島駅にも近い段原の再開発エリア（商業施設充実）',
+          '終身利用・看取りにも対応しており、ペットと最後まで暮らしたい場合に有力'
+        ],
+        url: 'https://www.minnanokaigo.com/facility/000-7518066880/'
+      }
+    ];
+
+    const checklistGroups = [
+      {
+        title: '① 70歳前後の移住・住まい戦略',
+        items: [
+          { id: 'c1', text: '松戸市の持ち家の売却・査定タイミングと資金計画の整理' },
+          { id: 'c2', text: '「施設直行型」か「広島市内マンション→施設（2段階）」かの方針決定' },
+          { id: 'c3', text: '愛車（駐車場条件）やペット同居の有無など優先条件の確定' }
+        ]
+      },
+      {
+        title: '② 子なし夫婦の法的・生活備え',
+        items: [
+          { id: 'c4', text: '身元保証・緊急連絡先サービスの検討（子なし夫婦の入居要件対策）' },
+          { id: 'c5', text: '判断能力低下に備えた「任意後見契約」と「見守り契約」の準備' },
+          { id: 'c6', text: '夫婦相互の「公正証書遺言」および「死後事務委任契約」の作成' }
+        ]
+      },
+      {
+        title: '③ 施設見学・契約時の確認',
+        items: [
+          { id: 'c7', text: '夫婦の介護度に差が出た場合、同室継続か住み替えかのルール確認' },
+          { id: 'c8', text: '体験入居・食事試食による雰囲気とスタッフ対応の確認' },
+          { id: 'c9', text: '看取り実績・夜間の医療連携（搬送先病院）と返還金規定の確認' }
+        ]
+      }
+    ];
+
+    const state = {
+      activeTab: 'list',
+      typeFilter: 'all',
+      featureTags: new Set(),
+      sortBy: 'recommended',
+      compareIds: ['granda', 'sunnycourt'],
+      years: 15,
+      occupancy: 'couple',
+      checkedIds: new Set()
+    };
+
+    try {
+      const savedChecks = localStorage.getItem('hiroshima_senior_checks');
+      if (savedChecks) {
+        JSON.parse(savedChecks).forEach(id => state.checkedIds.add(id));
+      }
+    } catch (e) {}
+
+    let mapInstance = null;
+    let markerLayer = null;
+    let costChartInstance = null;
+    let marketChartInstance = null;
+
+    const tagLabels = {
+      nurse24: '24時間看護/病院隣接',
+      independentOnly: '自立型・広め居室',
+      pet: 'ペット可',
+      parking: '駐車場・車向き',
+      stationNear: '駅・市電徒歩圏',
+      lowDisaster: '災害リスク低（高台）'
+    };
+
+    function getFilteredFacilities() {
+      let list = facilities.filter(f => {
+        if (state.typeFilter !== 'all' && f.type !== state.typeFilter) return false;
+        for (const tag of state.featureTags) {
+          if (!f.tags.includes(tag)) return false;
+        }
+        return true;
+      });
+      if (state.sortBy === 'initAsc') {
+        list.sort((a, b) => a.initMinMan - b.initMinMan);
+      } else if (state.sortBy === 'monthlyAsc') {
+        list.sort((a, b) => a.monthlyMinMan - b.monthlyMinMan);
+      } else if (state.sortBy === 'station') {
+        list.sort((a, b) => a.stationDistKm - b.stationDistKm);
+      } else if (state.sortBy === 'ratingDesc') {
+        list.sort((a, b) => b.ratingScore - a.ratingScore);
+      }
+      return list;
+    }
+
+    function initMap() {
+      if (mapInstance) return;
+      mapInstance = L.map('mapContainer').setView([34.395, 132.455], 11);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Esri Japan, TomTom'
+      }).addTo(mapInstance);
+      markerLayer = L.layerGroup().addTo(mapInstance);
+    }
+
+    function renderMapMarkers(list) {
+      if (!mapInstance || !markerLayer) return;
+      markerLayer.clearLayers();
+
+      const landmarks = [
+        { name: 'JR広島駅', lat: 34.3977, lng: 132.4754 },
+        { name: 'マツダスタジアム', lat: 34.3915, lng: 132.4846 }
+      ];
+      landmarks.forEach(lm => {
+        L.circleMarker([lm.lat, lm.lng], {
+          radius: 6,
+          fillColor: '#1D4ED8',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.9
+        }).bindPopup(`<strong>${lm.name}</strong><br><span style="font-size:11px;color:#475569;">エリア基準点</span>`).addTo(markerLayer);
+      });
+
+      list.forEach(f => {
+        const marker = L.circleMarker([f.lat, f.lng], {
+          radius: 8,
+          fillColor: '#B91C1C',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.95
+        }).addTo(markerLayer);
+        marker.bindPopup(`
+          <div style="min-width:180px;">
+            <div style="font-size:11px;color:#991B1B;font-weight:700;">${f.type}</div>
+            <div style="font-size:13px;font-weight:700;margin:2px 0;">${f.name}</div>
+            <div style="font-size:11px;color:#475569;">${f.area}（標高 ${f.elevation}）</div>
+            <div style="font-size:11px;margin-top:4px;">入居時: ${f.initMinMan}万〜${f.initMaxMan}万円</div>
+            <button type="button" onclick="openDetailModal('${f.id}')" style="margin-top:6px;padding:3px 8px;background:#1E293B;color:#fff;border:none;border-radius:4px;font-size:11px;cursor:pointer;">詳細を見る</button>
+          </div>
+        `);
+      });
+    }
+
+    function renderFacilityList() {
+      const list = getFilteredFacilities();
+      document.getElementById('resultCountText').textContent = `${list.length}件の候補を表示中`;
+      const container = document.getElementById('facilityList');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-xl border border-stone-200 p-8 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-800">条件に一致する施設が見つかりませんでした</p>
+            <p class="text-xs text-slate-500">絞り込み条件を緩めるか、リセットして再度お試しください。</p>
+          </div>
+        `;
+        renderMapMarkers([]);
+        return;
+      }
+
+      container.innerHTML = list.map(f => {
+        const isCompared = state.compareIds.includes(f.id);
+        const badges = f.tags.map(t => `<span class="px-2 py-0.5 rounded bg-stone-100 text-slate-700 text-[11px] font-medium">${tagLabels[t]}</span>`).join('');
+        return `
+          <article class="bg-white rounded-xl border border-stone-200 p-5 transition hover:border-stone-300 ${isCompared ? 'card-selected' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-red-50 text-red-800">${f.type}</span>
+                  <span class="text-xs text-slate-500">${f.area}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mt-1">${f.name}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${f.access}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-compare="${f.id}" class="compare-toggle px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${isCompared ? 'bg-red-800 text-white border-red-800' : 'bg-white text-slate-700 border-stone-300 hover:bg-stone-50'}">
+                  ${isCompared ? '✓ 比較中' : '+ 比較に追加'}
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 p-3 rounded-lg bg-stone-50 border border-stone-100 text-xs">
+              <div>
+                <span class="text-slate-500 block">入居時費用目安</span>
+                <strong class="text-sm text-slate-900">${f.initMinMan}〜${f.initMaxMan.toLocaleString()}万円</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">月額利用料目安</span>
+                <strong class="text-sm text-slate-900">${f.monthlyMinMan}〜${f.monthlyMaxMan}万円</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">医療・看取り</span>
+                <strong class="text-xs text-slate-800">${f.medical.split('／')[0]}</strong>
+              </div>
+            </div>
+
+            <div class="mt-3 px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 font-semibold text-amber-900">
+                <span>★ ${f.ratingScore.toFixed(2)}</span>
+                <span class="text-[11px] font-normal text-amber-800">(${f.ratingSummary})</span>
+              </div>
+              <span class="text-[11px] text-slate-700 truncate">評判: ${f.reputationPros[0]}</span>
+            </div>
+
+            <div class="mt-2 px-3 py-2 rounded-lg border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${f.disasterBadgeClass}">
+              <div class="flex items-center gap-1.5 font-semibold">
+                <span>🛡️ ${f.disasterLevel}</span>
+                <span class="text-[11px] font-normal opacity-80">（標高 ${f.elevation}）</span>
+              </div>
+              <span class="text-[11px] truncate">${f.disasterSummary}</span>
+            </div>
+
+            <div class="mt-2 px-3 py-2 rounded-lg border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${f.petBadgeClass}">
+              <div class="flex items-center gap-1.5 font-semibold shrink-0">
+                <span>🐾 ${f.petStatus}</span>
+              </div>
+              <span class="text-[11px] truncate">${f.petDetail}</span>
+            </div>
+
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              ${f.highlights.slice(0, 3).map(h => `<li class="flex items-start gap-1.5"><span class="text-red-700 font-bold">•</span><span>${h}</span></li>`).join('')}
+            </ul>
+
+            <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">${badges}</div>
+              <div class="flex items-center gap-3 ml-auto">
+                <button type="button" data-focus-map="${f.id}" class="text-xs text-slate-600 hover:text-slate-900 underline cursor-pointer">地図で確認</button>
+                <button type="button" data-detail="${f.id}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">詳細を見る</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderMapMarkers(list);
+    }
+
+    function openDetailModal(id) {
+      const f = facilities.find(item => item.id === id);
+      if (!f) return;
+      document.getElementById('modalTypeBadge').textContent = `${f.type} ／ ${f.area}`;
+      document.getElementById('modalTitle').textContent = f.name;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
+          <div><span class="text-xs text-slate-500 block">運営法人</span><strong>${f.operator}</strong></div>
+          <div><span class="text-xs text-slate-500 block">開設・規模</span><strong>${f.opened}</strong></div>
+          <div><span class="text-xs text-slate-500 block">所在地</span><span>${f.address}</span></div>
+          <div><span class="text-xs text-slate-500 block">アクセス</span><span>${f.access}</span></div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">費用・居室スペック</h4>
+          <div class="border border-stone-200 rounded-xl divide-y divide-stone-100 text-xs sm:text-sm">
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">入居時費用（全体目安）</span><strong class="text-right">${f.initMinMan}万〜${f.initMaxMan.toLocaleString()}万円</strong></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">月額利用料（全体目安）</span><strong class="text-right">${f.monthlyMinMan}万〜${f.monthlyMaxMan}万円</strong></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">居室・夫婦部屋</span><span class="text-right">${f.roomSize}</span></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">入居条件</span><span class="text-right">${f.conditions}</span></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">医療・看取り体制</span><span class="text-right">${f.medical}</span></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">ペット飼育</span><span class="text-right"><strong>${f.petStatus}</strong><br><span class="text-xs text-slate-500">${f.petDetail}</span></span></div>
+            <div class="p-3 flex justify-between gap-4"><span class="text-slate-500">空室状況（参考）</span><span class="text-right">${f.vacancy}</span></div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">評判・口コミ傾向（${f.ratingSummary}）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="font-bold text-emerald-900">👍 良い評判・評価されている点</div>
+              <ul class="space-y-1 list-disc list-inside text-emerald-950">
+                ${f.reputationPros.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+              <div class="font-bold text-amber-900">⚠️ 口コミ上の注意点・確認事項</div>
+              <ul class="space-y-1 list-disc list-inside text-amber-950">
+                ${f.reputationCons.map(c => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">防災・地盤・過去の災害リスク（標高：${f.elevation}）</h4>
+          <div class="border border-stone-200 rounded-xl divide-y divide-stone-100 text-xs bg-stone-50/50">
+            <div class="p-3 flex flex-col sm:flex-row sm:justify-between gap-1"><span class="font-semibold text-slate-600 shrink-0">土砂災害リスク</span><span class="sm:text-right text-slate-800">${f.disasterDetails.landslide}</span></div>
+            <div class="p-3 flex flex-col sm:flex-row sm:justify-between gap-1"><span class="font-semibold text-slate-600 shrink-0">浸水・高潮・津波</span><span class="sm:text-right text-slate-800">${f.disasterDetails.flood}</span></div>
+            <div class="p-3 flex flex-col sm:flex-row sm:justify-between gap-1"><span class="font-semibold text-slate-600 shrink-0">過去の災害履歴・留意点</span><span class="sm:text-right text-slate-800">${f.disasterDetails.history}</span></div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">選定ポイント</h4>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-700">
+            ${f.highlights.map(h => `<li>${h}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex flex-wrap justify-between items-center gap-3">
+          <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-800 hover:underline">
+            公式・詳細情報ページを開く ↗
+          </a>
+          <button type="button" onclick="toggleCompare('${f.id}'); openDetailModal('${f.id}');" class="px-4 py-2 rounded-lg text-xs font-semibold border border-stone-300 hover:bg-stone-50 cursor-pointer">
+            ${state.compareIds.includes(f.id) ? '✓ 比較リストから外す' : '+ 比較リストに追加'}
+          </button>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    window.openDetailModal = openDetailModal;
+
+    function toggleCompare(id) {
+      const idx = state.compareIds.indexOf(id);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          state.compareIds.shift();
+        }
+        state.compareIds.push(id);
+      }
+      updateCompareBadges();
+      renderFacilityList();
+      if (state.activeTab === 'compare') {
+        renderCompareSection();
+      }
+    }
+    window.toggleCompare = toggleCompare;
+
+    function updateCompareBadges() {
+      const count = state.compareIds.length;
+      document.getElementById('navCompareBadge').textContent = count;
+      document.getElementById('floatingCount').textContent = count;
+    }
+
+    function renderCompareSection() {
+      const selected = state.compareIds.map(id => facilities.find(f => f.id === id)).filter(Boolean);
+      const wrap = document.getElementById('compareTableWrap');
+
+      if (selected.length === 0) {
+        wrap.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center">比較対象の施設が選ばれていません。「候補一覧・マップ」から施設を追加してください。</p>`;
+        if (costChartInstance) {
+          costChartInstance.destroy();
+          costChartInstance = null;
+        }
+        return;
+      }
+
+      const rows = [
+        { label: '施設種別', fn: f => f.type },
+        { label: 'エリア・アクセス', fn: f => `${f.area}<br><span class="text-[11px] text-slate-500">${f.access}</span>` },
+        { label: '夫婦部屋・広さ', fn: f => f.roomSize },
+        { label: '入居時費用目安', fn: f => `${f.initMinMan}万〜${f.initMaxMan.toLocaleString()}万円` },
+        { label: '月額利用料目安', fn: f => `${f.monthlyMinMan}万〜${f.monthlyMaxMan}万円` },
+        { label: '入居条件', fn: f => f.conditions },
+        { label: '医療・看取り', fn: f => f.medical },
+        { label: 'ペット・駐車場', fn: f => `<strong>${f.petStatus}</strong><br><span class="text-[11px] text-slate-500">${f.petDetail}</span><br><span class="text-[11px] text-slate-700">駐車場: ${f.tags.includes('parking') ? '駐車場向き' : '駅・街中向き'}</span>` },
+        { label: '口コミ・評判', fn: f => `<strong class="text-amber-900">★ ${f.ratingScore.toFixed(2)}</strong><br><span class="text-[11px] text-slate-500">${f.ratingSummary}</span><br><span class="text-[11px] text-emerald-800">+ ${f.reputationPros[0]}</span><br><span class="text-[11px] text-amber-800">- ${f.reputationCons[0]}</span>` },
+        { label: '標高・災害リスク', fn: f => `<strong>${f.disasterLevel}</strong><br><span class="text-[11px] text-slate-500">標高: ${f.elevation}</span><br><span class="text-[11px] text-slate-700">${f.disasterSummary}</span>` }
+      ];
+
+      wrap.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
+          <thead>
+            <tr class="border-b-2 border-stone-200 bg-stone-50">
+              <th class="p-3 w-36 font-semibold text-slate-600">比較項目</th>
+              ${selected.map(f => `
+                <th class="p-3 font-bold text-slate-900">
+                  <div class="flex items-start justify-between gap-2">
+                    <span>${f.name}</span>
+                    <button type="button" onclick="toggleCompare('${f.id}')" class="text-xs text-slate-400 hover:text-red-700 cursor-pointer" title="削除">✕</button>
+                  </div>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            ${rows.map(r => `
+              <tr>
+                <td class="p-3 font-semibold text-slate-600 bg-stone-50/50 align-top">${r.label}</td>
+                ${selected.map(f => `<td class="p-3 text-slate-800 align-top">${r.fn(f)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      renderCostChart(selected);
+    }
+
+    function renderCostChart(selected) {
+      const ctx = document.getElementById('costChart');
+      if (!ctx) return;
+      if (costChartInstance) costChartInstance.destroy();
+
+      const months = state.years * 12;
+      const labels = selected.map(f => f.name.length > 14 ? f.name.slice(0, 14) + '…' : f.name);
+      const initData = selected.map(f => state.occupancy === 'couple' ? f.coupleInitMan : f.initMinMan);
+      const monthlyTotalData = selected.map(f => {
+        const m = state.occupancy === 'couple' ? f.coupleMonthlyMan : f.monthlyMinMan;
+        return Math.round(m * months);
+      });
+
+      costChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '入居時費用（万円）',
+              data: initData,
+              backgroundColor: '#1E293B',
+              borderRadius: 4
+            },
+            {
+              label: `${state.years}年間の累計月額費用（万円）`,
+              data: monthlyTotalData,
+              backgroundColor: '#B91C1C',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: {
+              stacked: true,
+              title: { display: true, text: '概算総額（万円）' }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                footer: items => {
+                  const total = items.reduce((sum, item) => sum + item.parsed.y, 0);
+                  return `合計目安: ${total.toLocaleString()}万円`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderMarketChart() {
+      const ctx = document.getElementById('marketChart');
+      if (!ctx) return;
+      if (marketChartInstance) marketChartInstance.destroy();
+
+      marketChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['介護付き有料老人ホーム', '住宅型有料老人ホーム', 'サービス付き高齢者向け住宅'],
+          datasets: [
+            {
+              label: '入居一時金（平均値・万円）',
+              data: [146.5, 82.6, 15.0],
+              backgroundColor: '#334155',
+              borderRadius: 4
+            },
+            {
+              label: '入居一時金（中央値・万円）',
+              data: [30.0, 0.0, 12.7],
+              backgroundColor: '#94A3B8',
+              borderRadius: 4
+            },
+            {
+              label: '月額利用料（中央値・万円）',
+              data: [19.7, 13.6, 18.1],
+              backgroundColor: '#B91C1C',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: '万円（1名標準）' } }
+          }
+        }
+      });
+    }
+
+    function renderChecklist() {
+      const total = checklistGroups.reduce((sum, g) => sum + g.items.length, 0);
+      const done = state.checkedIds.size;
+      document.getElementById('progressText').textContent = `${done} / ${total} 完了`;
+      document.getElementById('progressBar').style.width = `${Math.round((done / total) * 100)}%`;
+
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = checklistGroups.map(group => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+          <h3 class="font-bold text-sm text-slate-900">${group.title}</h3>
+          <div class="space-y-2.5">
+            ${group.items.map(item => {
+              const checked = state.checkedIds.has(item.id);
+              return `
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer select-none ${checked ? 'text-slate-400 line-through' : 'text-slate-800'}">
+                  <input type="checkbox" data-check-id="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-red-800 rounded cursor-pointer shrink-0" />
+                  <span>${item.text}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['list', 'compare', 'strategy', 'checklist'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', active);
+        if (!active) {
+          btn.classList.add('bg-stone-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-stone-100', 'text-slate-700');
+        }
+      });
+      document.getElementById('floatingCompareBar').classList.toggle('hidden', tabName === 'compare');
+
+      if (tabName === 'list' && mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 100);
+      } else if (tabName === 'compare') {
+        renderCompareSection();
+      } else if (tabName === 'strategy') {
+        renderMarketChart();
+      } else if (tabName === 'checklist') {
+        renderChecklist();
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('jumpCompareBtn').addEventListener('click', () => switchTab('compare'));
+
+    document.getElementById('typeFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-type]');
+      if (!btn) return;
+      state.typeFilter = btn.dataset.type;
+      document.querySelectorAll('#typeFilters .filter-chip').forEach(b => {
+        const isActive = b.dataset.type === state.typeFilter;
+        b.classList.toggle('active', isActive);
+        if (!isActive) {
+          b.classList.add('bg-white', 'text-slate-700');
+        } else {
+          b.classList.remove('bg-white', 'text-slate-700');
+        }
+      });
+      renderFacilityList();
+    });
+
+    document.getElementById('featureFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tag]');
+      if (!btn) return;
+      const tag = btn.dataset.tag;
+      if (state.featureTags.has(tag)) {
+        state.featureTags.delete(tag);
+        btn.classList.remove('bg-red-800', 'text-white', 'border-red-800');
+        btn.classList.add('bg-stone-50', 'text-slate-700');
+      } else {
+        state.featureTags.add(tag);
+        btn.classList.add('bg-red-800', 'text-white', 'border-red-800');
+        btn.classList.remove('bg-stone-50', 'text-slate-700');
+      }
+      renderFacilityList();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.typeFilter = 'all';
+      state.featureTags.clear();
+      state.sortBy = 'recommended';
+      document.getElementById('sortSelect').value = 'recommended';
+      document.querySelectorAll('#typeFilters .filter-chip').forEach(b => {
+        const isAll = b.dataset.type === 'all';
+        b.classList.toggle('active', isAll);
+        b.classList.toggle('bg-white', !isAll);
+        b.classList.toggle('text-slate-700', !isAll);
+      });
+      document.querySelectorAll('#featureFilters .feature-chip').forEach(b => {
+        b.classList.remove('bg-red-800', 'text-white', 'border-red-800');
+        b.classList.add('bg-stone-50', 'text-slate-700');
+      });
+      renderFacilityList();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sortBy = e.target.value;
+      renderFacilityList();
+    });
+
+    document.getElementById('facilityList').addEventListener('click', e => {
+      const compareBtn = e.target.closest('[data-compare]');
+      if (compareBtn) {
+        toggleCompare(compareBtn.dataset.compare);
+        return;
+      }
+      const detailBtn = e.target.closest('[data-detail]');
+      if (detailBtn) {
+        openDetailModal(detailBtn.dataset.detail);
+        return;
+      }
+      const mapBtn = e.target.closest('[data-focus-map]');
+      if (mapBtn && mapInstance) {
+        const f = facilities.find(item => item.id === mapBtn.dataset.focusMap);
+        if (f) {
+          mapInstance.setView([f.lat, f.lng], 14, { animate: true });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    });
+
+    document.getElementById('resetMapBtn').addEventListener('click', () => {
+      if (mapInstance) mapInstance.setView([34.395, 132.455], 11);
+    });
+
+    document.getElementById('clearCompareBtn').addEventListener('click', () => {
+      state.compareIds = [];
+      updateCompareBadges();
+      renderFacilityList();
+      renderCompareSection();
+    });
+
+    document.getElementById('yearsSlider').addEventListener('input', e => {
+      state.years = Number(e.target.value);
+      document.getElementById('yearsLabel').textContent = `${state.years}年`;
+      renderCompareSection();
+    });
+
+    document.getElementById('occupancySelect').addEventListener('change', e => {
+      state.occupancy = e.target.value;
+      renderCompareSection();
+    });
+
+    document.getElementById('checklistContainer').addEventListener('change', e => {
+      const cb = e.target.closest('[data-check-id]');
+      if (!cb) return;
+      const id = cb.dataset.checkId;
+      if (cb.checked) state.checkedIds.add(id);
+      else state.checkedIds.delete(id);
+      try {
+        localStorage.setItem('hiroshima_senior_checks', JSON.stringify([...state.checkedIds]));
+      } catch (err) {}
+      renderChecklist();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') {
+        document.getElementById('detailModal').classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderFacilityList();
+      updateCompareBadges();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
