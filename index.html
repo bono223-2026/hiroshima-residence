@@ -84,8 +84,8 @@
         <p class="text-2xl font-bold text-slate-900 mt-1">7<span class="text-sm font-normal text-slate-500 ml-1">施設（うちペット可1）</span></p>
       </div>
       <div class="bg-white rounded-xl border border-stone-200 p-4">
-        <p class="text-xs text-slate-500 font-medium">中区ペット可中古マンション</p>
-        <p class="text-2xl font-bold text-slate-900 mt-1">2,500<span class="text-sm font-normal text-slate-500 ml-1">万円〜（2LDK〜）</span></p>
+        <p class="text-xs text-slate-500 font-medium">戸建て向き低災害エリア</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">3<span class="text-sm font-normal text-slate-500 ml-1">エリア（牛田・西風新都・高須台）</span></p>
       </div>
     </section>
 
@@ -100,6 +100,22 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
           広島市内の高齢者施設はペット不可が大半（可の施設でも頭数上限あり）のため、<strong>最初は持ち家（ペット可分譲マンションまたは戸建て）で猫2匹と暮らし、将来的に第2段階の施設へ住み替える計画</strong>が最も現実的です。広島は花崗岩が風化した「まさ土」の山際で土砂災害が起きやすく、デルタ中心部は浸水リスクがあるため、<strong>「山際の急傾斜地を避け、外水氾濫・高潮リスクを地形または階数で回避できる生活利便エリア」</strong>を4つ厳選しました。
         </p>
+      </div>
+
+      <!-- Property Type Filter Bar -->
+      <div class="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">物件タイプで選択</span>
+            <div class="flex flex-wrap gap-2" id="propertyTypeFilters">
+              <button type="button" data-prop-type="detached" class="prop-filter-chip active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-red-800 bg-red-800 text-white transition cursor-pointer">🏠 戸建て中心</button>
+              <button type="button" data-prop-type="condo" class="prop-filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">🏢 ペット可 分譲マンション</button>
+              <button type="button" data-prop-type="all" class="prop-filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">すべて表示</button>
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 font-medium" id="areaResultCountText">戸建て向きの低災害エリア 3件を表示中</div>
+        </div>
+        <div id="propTypeTip" class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 leading-relaxed"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -125,36 +141,36 @@
 
       <!-- House vs Condo for 2 Cats -->
       <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">猫2匹とシニア期を暮らす「ペット可分譲マンション」vs「戸建て」比較</h3>
+        <h3 class="text-lg font-bold text-slate-900">猫2匹とシニア期を暮らす「戸建て」vs「ペット可分譲マンション」比較</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
             <thead>
               <tr class="border-b-2 border-stone-200 bg-stone-50">
                 <th class="p-3 w-36 font-semibold text-slate-600">比較ポイント</th>
+                <th class="p-3 font-bold text-emerald-950 bg-emerald-50/60">戸建て（平屋・1階完結型推奨）<span class="ml-1.5 inline-block px-1.5 py-0.5 text-[10px] rounded bg-emerald-800 text-white font-semibold">主軸</span></th>
                 <th class="p-3 font-bold text-slate-900">ペット可 分譲マンション（2階以上）</th>
-                <th class="p-3 font-bold text-slate-900">戸建て（平屋・1階完結型推奨）</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-100">
               <tr>
                 <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">水害・土砂対策</td>
+                <td class="p-3 text-slate-800 bg-emerald-50/20"><strong>土地そのものがハザード外（高台・微高地）であることが必須。</strong>西風新都や牛田・高須台の安全区画向け。</td>
                 <td class="p-3 text-slate-800"><strong>2階以上を選べば浸水被害を回避しやすい。</strong>電気設備・駐車場の浸水対策のみ確認。</td>
-                <td class="p-3 text-slate-800"><strong>土地そのものがハザード外（高台・微高地）であることが必須。</strong>西風新都や牛田・高須の安全区画向け。</td>
               </tr>
               <tr>
                 <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">猫2匹の飼育条件</td>
+                <td class="p-3 text-slate-800 bg-emerald-50/20"><strong>頭数制限や鳴き声への気兼ねなし。</strong>完全室内飼いの脱走対策（二重扉・キャットウォーク等）が自由。</td>
                 <td class="p-3 text-slate-800">「ペット可」でも<strong>「1匹まで」制限の規約がある</strong>ため、必ず<strong>「2匹以上可」</strong>を事前確認。</td>
-                <td class="p-3 text-slate-800"><strong>頭数制限や鳴き声への気兼ねなし。</strong>完全室内飼いの脱走対策（二重扉等）が自由。</td>
               </tr>
               <tr>
                 <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">70歳以降の暮らし</td>
+                <td class="p-3 text-slate-800 bg-emerald-50/20">2階建てだと将来の階段が負担に。<strong>平屋または1階で生活完結する間取り</strong>＋庭・外壁管理の手間を考慮。</td>
                 <td class="p-3 text-slate-800"><strong>ワンフロアで段差なし（バリアフリー）。</strong>ゴミ出し・修繕管理が楽で、防犯性も高い。</td>
-                <td class="p-3 text-slate-800">2階建てだと将来の階段が負担に。<strong>平屋または1階で生活完結する間取り</strong>＋庭・外壁管理の手間を考慮。</td>
               </tr>
               <tr>
                 <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">第2段階への売却</td>
+                <td class="p-3 text-slate-800 bg-emerald-50/20">郊外大型戸建ては売却に時間がかかる場合があるため、駅・商業施設至近の区画や再販しやすい規模が有利。</td>
                 <td class="p-3 text-slate-800">中区（白島等）や駅周辺は需要が厚く、将来の施設入居時に<strong>現金化しやすい。</strong></td>
-                <td class="p-3 text-slate-800">郊外大型戸建ては売却に時間がかかる場合があるため、駅・商業施設至近の区画が有利。</td>
               </tr>
             </tbody>
           </table>
@@ -372,79 +388,91 @@
   <script>
     const housingAreas = [
       {
-        id: 'hakushima',
-        name: '中区・白島〜新白島エリア',
-        badge: '最有力：都心平坦 × ペット可マンション',
-        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-        recommendedType: 'ペット可 分譲マンション（2階以上推奨）',
-        lat: 34.4075,
-        lng: 132.4615,
-        elevation: '約3〜5m（平坦地）',
-        disasterRisk: '外水氾濫想定外・土砂リスクなし',
-        disasterDetail: '本川沿いながら広島市の洪水ハザードマップ（外水氾濫）の対象区域外で、土砂災害警戒区域もなし。内水浸水のみハザード確認し、マンション2階以上を選べば水害リスクをほぼ遮断できます。',
-        livability: 'JR山陽本線＋アストラムライン「新白島駅」で広島駅へ1駅約3分。広電・バスで紙屋町・八丁堀もすぐ。スーパー、クリニック、縮景園や城北公園が徒歩圏に揃います。',
-        catPoint: '中区のペット可中古分譲マンションは流通が比較的多く（2LDK〜3LDKで2,500万〜5,300万円台中心）、管理規約の「猫2匹まで可」を条件に探しやすいエリアです。',
-        highlights: [
-          'JR・アストラム・広電・バスの4路線が使える抜群の交通利便',
-          '平坦地で70歳以降も徒歩・自転車での買い物や通院がしやすい',
-          '資産価値・流動性が高く、将来の施設住み替え時に売却しやすい'
-        ]
-      },
-      {
-        id: 'ushita',
-        name: '東区・牛田エリア（平坦〜微高地側）',
-        badge: '閑静な文教住宅街 × 治安トップクラス',
-        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-        recommendedType: '戸建て ／ ペット可 分譲マンション',
-        lat: 34.4148,
-        lng: 132.4682,
-        elevation: '約4〜15m（平坦〜微高地）',
-        disasterRisk: '浸水想定外区画あり（山裾のみ回避）',
-        disasterDetail: '牛田旭二丁目など公開データの浸水想定区域に入らないエリアが存在します。山側（牛田東・牛田新町奥など）の急傾斜地＝土砂災害警戒区域だけ避けて平坦〜微高地側を選べば、水害・土砂ともリスクを抑えられます。',
-        livability: '広島市内でも屈指の治安の良さと落ち着いた住宅街。アストラムライン「牛田駅」「白島駅」や広島駅・中心部へのバス便が充実し、スーパーや病院も身近です。',
-        catPoint: '静かな環境で猫たちも落ち着いて暮らしやすく、戸建て・ペット可マンションのどちらも選択肢があります。',
-        highlights: [
-          '繁華街から適度に離れつつ中心部へすぐ出られる文教エリア',
-          '牛田旭など浸水想定区域外の平地・微高地が狙い目',
-          '戸建て（平屋・バリアフリー）とマンションの両面で検討可能'
-        ]
-      },
-      {
         id: 'seifu',
         name: '安佐南区・西風新都（大塚西・伴南・こころ）',
-        badge: '最安全圏：標高約140m高台 × 広い戸建て',
+        propertyTypes: ['detached'],
+        propertyLabel: '🏠 戸建て特化',
+        badge: '戸建て最安全圏：標高約140m高台 × 広い敷地',
         badgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
-        recommendedType: '戸建て（車生活・多頭飼育向き）',
+        recommendedType: '戸建て（平屋・駐車場付き・車生活向き）',
         lat: 34.4446,
         lng: 132.3953,
         elevation: '約135〜150m（計画造成高台）',
         disasterRisk: '浸水・津波ゼロ／土砂警戒区域外が多い',
         disasterDetail: '標高約135〜150mの計画造成地で、洪水・高潮・津波のリスクはほぼゼロ。2014年安佐南区土砂災害の山域からも離れており、大塚西3丁目付近など土砂災害警戒区域外で安全性が極めて高いエリアです。',
         livability: 'フレスポ西風新都や大型スーパー、医療モール（メリィホスピタル等）が近接。ただし坂が多く車移動が前提で、冬場は凍結・降雪対策（スタッドレス等）が必要です。',
-        catPoint: '中古戸建て（3,000万〜4,000万円台中心）で庭や駐車場を確保でき、猫2匹の飼育規約を一切気にせず伸び伸び暮らせます。将来は同エリアの「メリィハウス西風新都」も近距離です。',
+        detachedPoint: '中古戸建て（3,000万〜4,000万円台中心）や平屋・バリアフリー戸建ての選択肢が豊富。庭や駐車場2台分を確保しやすく、猫2匹の飼育規約を気にせず二重扉やサンルーム等を自由に設けられます。将来は同エリアの「メリィハウス西風新都」も近距離です。',
+        condoPoint: '戸建て中心の計画ニュータウンのため、ペット可分譲マンションの流通はごく限られます。',
         highlights: [
           '水害・津波リスクが皆無で、地盤の安定した計画造成ニュータウン',
-          '広い土地と駐車場を確保しやすく、車・ペット中心の暮らしに最適',
-          '将来運転を手放す時期には、都心側への住み替え計画も立てやすい'
+          '広い土地と駐車場を確保しやすく、戸建て×猫2匹暮らしに最適',
+          '将来運転を手放す時期には、都心側や近隣施設への住み替え計画も立てやすい'
+        ]
+      },
+      {
+        id: 'ushita',
+        name: '東区・牛田エリア（平坦〜微高地側）',
+        propertyTypes: ['detached', 'condo'],
+        propertyLabel: '🏠🏢 戸建て・マンション両対応',
+        badge: '閑静な文教住宅街 × 治安トップクラス',
+        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        recommendedType: '戸建て（牛田旭・牛田本町等の平坦〜微高地）／ 分譲マンション',
+        lat: 34.4148,
+        lng: 132.4682,
+        elevation: '約4〜15m（平坦〜微高地）',
+        disasterRisk: '浸水想定外区画あり（山裾のみ回避）',
+        disasterDetail: '牛田旭二丁目など公開データの浸水想定区域に入らないエリアが存在します。山側（牛田東・牛田新町奥など）の急傾斜地＝土砂災害警戒区域だけ避けて平坦〜微高地側を選べば、水害・土砂ともリスクを抑えられます。',
+        livability: '広島市内でも屈指の治安の良さと落ち着いた住宅街。アストラムライン「牛田駅」「白島駅」や広島駅・中心部へのバス便が充実し、スーパーや病院も身近です。',
+        detachedPoint: '中心部に近く平坦〜微高地で移動が楽なため、70代以降も車なし・徒歩＋バスで生活しやすい戸建てが狙えます。山裾の急傾斜地を外した区画選定と、将来の売却を見据えた整形地選びがポイントです。',
+        condoPoint: '静かな環境で猫たちも落ち着いて暮らしやすく、アストラムライン沿線のペット可マンションも検討可能です。',
+        highlights: [
+          '繁華街から適度に離れつつ中心部へすぐ出られる文教エリア',
+          '牛田旭など浸水想定区域外の平地・微高地が戸建ての狙い目',
+          '利便性が高いため将来の戸建て売却・現金化もしやすい立地'
         ]
       },
       {
         id: 'takasu',
         name: '西区・高須〜高須台・古江台エリア',
+        propertyTypes: ['detached', 'condo'],
+        propertyLabel: '🏠🏢 戸建て・マンション両対応',
         badge: '西区の人気住宅地 × 商業施設充実',
         badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
-        recommendedType: '平地：マンション ／ 高台：戸建て',
+        recommendedType: '高台（高須台・古江台）：戸建て ／ 平地（高須）：マンション',
         lat: 34.3955,
         lng: 132.4045,
         elevation: '平地 約3m ／ 高台 約30〜70m',
-        disasterRisk: '高須平地は土砂外／高台は浸水ゼロ',
-        disasterDetail: '高須駅周辺の平地は土砂災害ハザードマップに入っていない平坦地。一方、高須台・古江台などの高台は浸水ゼロですが、高台縁辺に一部急傾斜地があるため物件ごとのハザード確認が有効です。',
-        livability: '広電宮島線・アストラムラインや西広島バイパスへのアクセスが良く、大型商業施設（LECT・アルパーク方面）やスーパーも利用しやすい暮らしやすい街です。',
-        catPoint: '高台側の戸建ては静かで猫と暮らしやすく、平地側は老後の買い物徒歩圏を重視する場合に向いています。',
+        disasterRisk: '高台は浸水ゼロ／高須平地は土砂外',
+        disasterDetail: '高須台・古江台などの高台は浸水・津波リスクがゼロですが、高台縁辺に一部急傾斜地があるため物件ごとの崖際ハザード確認が有効です。高須駅周辺の平地は土砂災害ハザードマップに入っていない平坦地です。',
+        livability: '広電宮島線や西広島バイパスへのアクセスが良く、大型商業施設（LECT・アルパーク方面）やスーパーも利用しやすい暮らしやすい街です。',
+        detachedPoint: '高須台・古江台は閑静な戸建て住宅地として人気が高く、高台で水害を完全に回避できます。坂道があるため車移動＋1階完結型のリフォーム／平屋検討が相性抜群です。',
+        condoPoint: '平地の高須駅周辺は買い物徒歩圏を重視する場合のペット可マンション探しに向いています。',
         highlights: [
           '買い物・交通・閑静さのバランスが取れた西区の定番住宅街',
-          '平地（高須）は土砂リスクなし、高台（高須台・古江台）は浸水リスクなし',
+          '高台（高須台・古江台）の戸建ては浸水リスクなし（崖際のみ要確認）',
           '宮島方面・広島市街地の双方へ車で出やすい立地'
+        ]
+      },
+      {
+        id: 'hakushima',
+        name: '中区・白島〜新白島エリア',
+        propertyTypes: ['condo'],
+        propertyLabel: '🏢 マンション向き',
+        badge: '都心平坦 × ペット可マンション最有力',
+        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        recommendedType: 'ペット可 分譲マンション（2階以上推奨）',
+        lat: 34.4075,
+        lng: 132.4615,
+        elevation: '約3〜5m（平坦地）',
+        disasterRisk: '外水氾濫想定外・土砂リスクなし',
+        disasterDetail: '本川沿いながら広島市の洪水ハザードマップ（外水氾濫）の対象区域外で、土砂災害警戒区域もなし。ただし平坦地で内水浸水の可能性はゼロではないため、戸建てよりもマンション2階以上が水害回避に有利です。',
+        livability: 'JR山陽本線＋アストラムライン「新白島駅」で広島駅へ1駅約3分。広電・バスで紙屋町・八丁堀もすぐ。スーパー、クリニック、縮景園や城北公園が徒歩圏に揃います。',
+        detachedPoint: '都心部のため土地単価が高く狭小3階建てになりやすく、70代以降の階段負担と1階の内水リスクを考えるとマンション向きエリアです。',
+        condoPoint: '中区のペット可中古分譲マンションは流通が比較的多く（2LDK〜3LDKで2,500万〜5,300万円台中心）、管理規約の「猫2匹まで可」を条件に探しやすいエリアです。',
+        highlights: [
+          'JR・アストラム・広電・バスの4路線が使える抜群の交通利便',
+          '平坦地で70歳以降も徒歩・自転車での買い物や通院がしやすい',
+          '資産価値・流動性が高く、将来の施設住み替え時に売却しやすい'
         ]
       }
     ];
@@ -782,7 +810,7 @@
         title: '① 第1段階：持ち家・防災・猫2匹',
         items: [
           { id: 'c1', text: '広島市の洪水・内水・土砂ハザードマップで候補物件の危険度を確認' },
-          { id: 'c2', text: 'マンションの場合は管理規約で「猫2匹まで飼育可」を必ず事前確認' },
+          { id: 'c2', text: '戸建ては平屋・1階完結型と脱走対策（二重扉等）、マンションは「猫2匹まで可」規約を確認' },
           { id: 'c3', text: 'かかりつけにできる動物病院と、シニア期（70代〜）の通院動線を確認' }
         ]
       },
@@ -806,6 +834,7 @@
 
     const state = {
       activeTab: 'areas',
+      propertyTypeFilter: 'detached',
       typeFilter: 'all',
       featureTags: new Set(),
       sortBy: 'recommended',
@@ -838,6 +867,11 @@
       lowDisaster: '災害リスク低（高台）'
     };
 
+    function getFilteredAreas() {
+      if (state.propertyTypeFilter === 'all') return housingAreas;
+      return housingAreas.filter(a => a.propertyTypes.includes(state.propertyTypeFilter));
+    }
+
     function initAreaMap() {
       if (areaMapInstance) return;
       areaMapInstance = L.map('areaMapContainer').setView([34.412, 132.442], 12);
@@ -845,6 +879,11 @@
         attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Esri Japan, TomTom'
       }).addTo(areaMapInstance);
       areaMarkerLayer = L.layerGroup().addTo(areaMapInstance);
+    }
+
+    function renderAreaMapMarkers(list) {
+      if (!areaMapInstance || !areaMarkerLayer) return;
+      areaMarkerLayer.clearLayers();
 
       const landmarks = [
         { name: 'JR広島駅', lat: 34.3977, lng: 132.4754 },
@@ -860,7 +899,7 @@
         }).bindPopup(`<strong>${lm.name}</strong>`).addTo(areaMarkerLayer);
       });
 
-      housingAreas.forEach(a => {
+      list.forEach(a => {
         L.circleMarker([a.lat, a.lng], {
           radius: 9,
           fillColor: '#047857',
@@ -868,8 +907,8 @@
           weight: 2,
           fillOpacity: 0.95
         }).bindPopup(`
-          <div style="min-width:180px;">
-            <div style="font-size:11px;color:#047857;font-weight:700;">${a.badge}</div>
+          <div style="min-width:190px;">
+            <div style="font-size:11px;color:#047857;font-weight:700;">${a.propertyLabel}</div>
             <div style="font-size:13px;font-weight:700;margin:2px 0;">${a.name}</div>
             <div style="font-size:11px;color:#475569;">標高: ${a.elevation}</div>
             <div style="font-size:11px;color:#065F46;margin-top:2px;">${a.disasterRisk}</div>
@@ -879,42 +918,69 @@
     }
 
     function renderAreaList() {
+      const list = getFilteredAreas();
+      const countLabelMap = {
+        detached: `戸建て向きの低災害エリア ${list.length}件を表示中`,
+        condo: `ペット可マンション向きの低災害エリア ${list.length}件を表示中`,
+        all: `全 ${list.length}エリアを表示中`
+      };
+      const tipMap = {
+        detached: '<strong>🏠 戸建て中心の選び方：</strong> 猫2匹の頭数制限がなく、二重扉やキャットウォークなど脱走・シニア猫対策も自由です。その代わり<strong>「土地そのものが浸水・土砂ハザード外」</strong>であることが必須条件。70代以降の階段負担を避けるため、<strong>平屋または1階完結型の間取り</strong>を基準に探すのがおすすめです。',
+        condo: '<strong>🏢 ペット可 分譲マンションの選び方：</strong> 2階以上を選べば水害リスクを下げられ、ワンフロアで修繕管理も楽な点が強みです。ただし「ペット可」でも1匹制限の規約が多いため、必ず<strong>管理規約で「猫2匹まで飼育可」</strong>を事前確認してください。',
+        all: '<strong>🏠🏢 戸建て・マンション比較表示：</strong> 広島市内の低災害×生活利便エリアを全件表示しています。上のボタンで「戸建て中心」「分譲マンション」に絞り込めます。'
+      };
+      document.getElementById('areaResultCountText').textContent = countLabelMap[state.propertyTypeFilter];
+      document.getElementById('propTypeTip').innerHTML = tipMap[state.propertyTypeFilter];
+
       const container = document.getElementById('areaList');
-      container.innerHTML = housingAreas.map(a => `
-        <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3 hover:border-emerald-300 transition">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold border ${a.badgeClass}">${a.badge}</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1.5">${a.name}</h3>
-              <p class="text-xs text-slate-500 mt-0.5">向いている住居: <strong>${a.recommendedType}</strong></p>
-            </div>
-            <button type="button" data-focus-area-map="${a.id}" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-slate-700 shrink-0 cursor-pointer">
-              地図で見る
-            </button>
-          </div>
+      container.innerHTML = list.map(a => {
+        const propertyFocusHtml = state.propertyTypeFilter === 'condo'
+          ? `<p><strong>🏢 マンション・猫2匹のポイント：</strong>${a.condoPoint}</p>`
+          : state.propertyTypeFilter === 'detached'
+            ? `<p><strong>🏠 戸建て・猫2匹のポイント：</strong>${a.detachedPoint}</p>`
+            : `<p><strong>🏠 戸建ての場合：</strong>${a.detachedPoint}</p><p><strong>🏢 マンションの場合：</strong>${a.condoPoint}</p>`;
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-lg bg-stone-50 border border-stone-100 text-xs">
-            <div>
-              <span class="text-slate-500 block">標高目安</span>
-              <strong class="text-slate-900">${a.elevation}</strong>
+        return `
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3 hover:border-emerald-300 transition">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold border ${a.badgeClass}">${a.badge}</span>
+                  <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-100 text-slate-700 border border-stone-200">${a.propertyLabel}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mt-1.5">${a.name}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">向いている住居: <strong>${a.recommendedType}</strong></p>
+              </div>
+              <button type="button" data-focus-area-map="${a.id}" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-slate-700 shrink-0 cursor-pointer">
+                地図で見る
+              </button>
             </div>
-            <div>
-              <span class="text-slate-500 block">防災面の強み</span>
-              <strong class="text-emerald-900">${a.disasterRisk}</strong>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-lg bg-stone-50 border border-stone-100 text-xs">
+              <div>
+                <span class="text-slate-500 block">標高目安</span>
+                <strong class="text-slate-900">${a.elevation}</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">防災面の強み</span>
+                <strong class="text-emerald-900">${a.disasterRisk}</strong>
+              </div>
             </div>
-          </div>
 
-          <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
-            <p><strong>🛡️ 災害・地盤の特徴：</strong>${a.disasterDetail}</p>
-            <p><strong>🚃 生活・医療・買い物：</strong>${a.livability}</p>
-            <p><strong>🐾 猫2匹との暮らし：</strong>${a.catPoint}</p>
-          </div>
+            <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+              <p><strong>🛡️ 災害・地盤の特徴：</strong>${a.disasterDetail}</p>
+              <p><strong>🚃 生活・医療・買い物：</strong>${a.livability}</p>
+              ${propertyFocusHtml}
+            </div>
 
-          <ul class="pt-2 border-t border-stone-100 space-y-1 text-xs text-slate-700">
-            ${a.highlights.map(h => `<li class="flex items-start gap-1.5"><span class="text-emerald-700 font-bold">•</span><span>${h}</span></li>`).join('')}
-          </ul>
-        </article>
-      `).join('');
+            <ul class="pt-2 border-t border-stone-100 space-y-1 text-xs text-slate-700">
+              ${a.highlights.map(h => `<li class="flex items-start gap-1.5"><span class="text-emerald-700 font-bold">•</span><span>${h}</span></li>`).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+
+      renderAreaMapMarkers(list);
     }
 
     function getFilteredFacilities() {
@@ -1397,6 +1463,25 @@
 
     document.getElementById('resetAreaMapBtn').addEventListener('click', () => {
       if (areaMapInstance) areaMapInstance.setView([34.412, 132.442], 12);
+    });
+
+    document.getElementById('propertyTypeFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-prop-type]');
+      if (!btn) return;
+      state.propertyTypeFilter = btn.dataset.propType;
+      document.querySelectorAll('#propertyTypeFilters .prop-filter-chip').forEach(b => {
+        const isActive = b.dataset.propType === state.propertyTypeFilter;
+        b.classList.toggle('active', isActive);
+        b.classList.toggle('bg-red-800', isActive);
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('border-red-800', isActive);
+        b.classList.toggle('font-semibold', isActive);
+        b.classList.toggle('bg-white', !isActive);
+        b.classList.toggle('text-slate-700', !isActive);
+        b.classList.toggle('border-stone-300', !isActive);
+        b.classList.toggle('font-medium', !isActive);
+      });
+      renderAreaList();
     });
 
     document.getElementById('typeFilters').addEventListener('click', e => {
