@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>広島シニアライフ 住まい・施設検討ガイド｜70歳からの長期・安心居住</title>
+  <title>広島シニアライフ 住まい・施設検討ガイド｜猫2匹と暮らす持ち家＆将来施設</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
     body {
@@ -38,21 +37,24 @@
 
   <!-- Header -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
-        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-red-800 uppercase">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-red-800 uppercase">
           <span>Hiroshima Senior Living Guide</span>
           <span class="text-stone-300">|</span>
-          <span>70歳からの長期・安心居住プラン</span>
+          <span>第1段階：猫2匹と暮らす持ち家 → 第2段階：将来施設</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">広島 住居・シニア施設 検討ガイド</h1>
       </div>
       <nav class="flex flex-wrap gap-1.5" aria-label="メインナビゲーション">
-        <button type="button" data-tab="list" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">
-          候補一覧・マップ
+        <button type="button" data-tab="areas" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">
+          持ち家エリア（猫2匹・防災）
+        </button>
+        <button type="button" data-tab="list" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
+          第2段階：施設候補・マップ
         </button>
         <button type="button" data-tab="compare" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
-          比較・費用試算 <span id="navCompareBadge" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-red-800 text-white">2</span>
+          施設比較・費用試算 <span id="navCompareBadge" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-red-800 text-white">2</span>
         </button>
         <button type="button" data-tab="strategy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 transition cursor-pointer">
           2段階戦略・相場
@@ -69,26 +71,103 @@
 
     <!-- Overview KPI Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-xl border border-stone-200 p-4">
-        <p class="text-xs text-slate-500 font-medium">厳選候補（すべて夫婦入居可）</p>
-        <p class="text-2xl font-bold text-slate-900 mt-1">7<span class="text-sm font-normal text-slate-500 ml-1">施設 + 分譲戦略</span></p>
+      <div class="bg-white rounded-xl border border-emerald-200 p-4">
+        <p class="text-xs text-emerald-800 font-semibold">第1段階：低災害・持ち家候補</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">4<span class="text-sm font-normal text-slate-500 ml-1">エリア（猫2匹可前提）</span></p>
       </div>
       <div class="bg-white rounded-xl border border-stone-200 p-4">
-        <p class="text-xs text-slate-500 font-medium">24時間看護・病院隣接</p>
-        <p class="text-2xl font-bold text-slate-900 mt-1">5<span class="text-sm font-normal text-slate-500 ml-1">拠点</span></p>
+        <p class="text-xs text-slate-500 font-medium">最安全圏の計画造成地</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">140<span class="text-sm font-normal text-slate-500 ml-1">m前後（西風新都標高）</span></p>
       </div>
       <div class="bg-white rounded-xl border border-stone-200 p-4">
-        <p class="text-xs text-slate-500 font-medium">ペット（猫・犬）同居可</p>
-        <p class="text-2xl font-bold text-slate-900 mt-1">1<span class="text-sm font-normal text-slate-500 ml-1">施設（南区段原）</span></p>
+        <p class="text-xs text-slate-500 font-medium">第2段階：将来施設候補</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">7<span class="text-sm font-normal text-slate-500 ml-1">施設（うちペット可1）</span></p>
       </div>
       <div class="bg-white rounded-xl border border-stone-200 p-4">
-        <p class="text-xs text-slate-500 font-medium">広島市 介護付き月額中央値</p>
-        <p class="text-2xl font-bold text-slate-900 mt-1">19.7<span class="text-sm font-normal text-slate-500 ml-1">万円〜（1名）</span></p>
+        <p class="text-xs text-slate-500 font-medium">中区ペット可中古マンション</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">2,500<span class="text-sm font-normal text-slate-500 ml-1">万円〜（2LDK〜）</span></p>
       </div>
     </section>
 
-    <!-- TAB 1: List & Map -->
-    <section id="tab-list" class="space-y-6">
+    <!-- TAB 1 (DEFAULT): Owned Home Areas for 2 Cats & Low Disaster Risk -->
+    <section id="tab-areas" class="space-y-6">
+      <div class="bg-white rounded-xl border border-emerald-200 p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold border border-emerald-200">🐾 5歳の猫2匹と同居必須</span>
+          <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-900 text-xs font-bold border border-sky-200">🛡️ 土砂・浸水ハザード重視</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">第1段階：猫2匹と安心して暮らせる「広島市内の低災害×生活利便」持ち家エリア</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          広島市内の高齢者施設はペット不可が大半（可の施設でも頭数上限あり）のため、<strong>最初は持ち家（ペット可分譲マンションまたは戸建て）で猫2匹と暮らし、将来的に第2段階の施設へ住み替える計画</strong>が最も現実的です。広島は花崗岩が風化した「まさ土」の山際で土砂災害が起きやすく、デルタ中心部は浸水リスクがあるため、<strong>「山際の急傾斜地を避け、外水氾濫・高潮リスクを地形または階数で回避できる生活利便エリア」</strong>を4つ厳選しました。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Area Map -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 overflow-hidden lg:sticky lg:top-24">
+          <div class="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">持ち家候補エリア マップ</h3>
+              <p class="text-[11px] text-slate-500">緑ピン：低災害×生活利便エリア／青ピン：主要拠点</p>
+            </div>
+            <button type="button" id="resetAreaMapBtn" class="text-xs px-2.5 py-1 rounded border border-stone-200 hover:bg-stone-50 text-slate-600 cursor-pointer">全体表示</button>
+          </div>
+          <div id="areaMapContainer" class="w-full h-[360px] sm:h-[420px]"></div>
+          <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block"></span> 持ち家おすすめエリア</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-700 inline-block"></span> JR広島駅 / マツダスタジアム</span>
+          </div>
+        </div>
+
+        <!-- Area Cards -->
+        <div id="areaList" class="lg:col-span-7 space-y-4"></div>
+      </div>
+
+      <!-- House vs Condo for 2 Cats -->
+      <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">猫2匹とシニア期を暮らす「ペット可分譲マンション」vs「戸建て」比較</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
+            <thead>
+              <tr class="border-b-2 border-stone-200 bg-stone-50">
+                <th class="p-3 w-36 font-semibold text-slate-600">比較ポイント</th>
+                <th class="p-3 font-bold text-slate-900">ペット可 分譲マンション（2階以上）</th>
+                <th class="p-3 font-bold text-slate-900">戸建て（平屋・1階完結型推奨）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              <tr>
+                <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">水害・土砂対策</td>
+                <td class="p-3 text-slate-800"><strong>2階以上を選べば浸水被害を回避しやすい。</strong>電気設備・駐車場の浸水対策のみ確認。</td>
+                <td class="p-3 text-slate-800"><strong>土地そのものがハザード外（高台・微高地）であることが必須。</strong>西風新都や牛田・高須の安全区画向け。</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">猫2匹の飼育条件</td>
+                <td class="p-3 text-slate-800">「ペット可」でも<strong>「1匹まで」制限の規約がある</strong>ため、必ず<strong>「2匹以上可」</strong>を事前確認。</td>
+                <td class="p-3 text-slate-800"><strong>頭数制限や鳴き声への気兼ねなし。</strong>完全室内飼いの脱走対策（二重扉等）が自由。</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">70歳以降の暮らし</td>
+                <td class="p-3 text-slate-800"><strong>ワンフロアで段差なし（バリアフリー）。</strong>ゴミ出し・修繕管理が楽で、防犯性も高い。</td>
+                <td class="p-3 text-slate-800">2階建てだと将来の階段が負担に。<strong>平屋または1階で生活完結する間取り</strong>＋庭・外壁管理の手間を考慮。</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-600 bg-stone-50/50">第2段階への売却</td>
+                <td class="p-3 text-slate-800">中区（白島等）や駅周辺は需要が厚く、将来の施設入居時に<strong>現金化しやすい。</strong></td>
+                <td class="p-3 text-slate-800">郊外大型戸建ては売却に時間がかかる場合があるため、駅・商業施設至近の区画が有利。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Facility List & Map -->
+    <section id="tab-list" class="hidden space-y-6">
+      <div class="bg-stone-100 border border-stone-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700">
+        <strong>第2段階（将来の住み替え先）の位置づけ：</strong> 猫2匹を見送った後や、医療・介護サポートが本格的に必要になった段階で検討する夫婦入居対応の7施設です。（※最初から施設入居を選ぶ場合のペット可候補は「サンライフ 段原東」のみ）
+      </div>
+
       <!-- Filter & Sort Bar -->
       <div class="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -131,7 +210,7 @@
         <div class="lg:col-span-5 bg-white rounded-xl border border-stone-200 overflow-hidden lg:sticky lg:top-24">
           <div class="px-4 py-3 border-b border-stone-100 flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-bold text-slate-900">広島エリア 候補地マップ</h2>
+              <h2 class="text-sm font-bold text-slate-900">広島エリア 施設候補マップ</h2>
               <p class="text-[11px] text-slate-500">ピンをクリックすると施設情報へ移動します</p>
             </div>
             <button type="button" id="resetMapBtn" class="text-xs px-2.5 py-1 rounded border border-stone-200 hover:bg-stone-50 text-slate-600 cursor-pointer">全体表示</button>
@@ -154,13 +233,13 @@
       </div>
     </section>
 
-    <!-- TAB 2: Compare & Cost Simulation -->
+    <!-- TAB 3: Compare & Cost Simulation -->
     <section id="tab-compare" class="hidden space-y-6">
       <div class="bg-white rounded-xl border border-stone-200 p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-slate-900">候補施設の横並び比較</h2>
-            <p class="text-xs text-slate-500">「候補一覧」から最大3施設まで選んで比較できます（初期選択：駅近最新 vs 公社自立型）</p>
+            <p class="text-xs text-slate-500">「第2段階：施設候補・マップ」から最大3施設まで選んで比較できます（初期選択：駅近最新 vs 公社自立型）</p>
           </div>
           <button type="button" id="clearCompareBtn" class="text-xs text-red-800 hover:underline self-start sm:self-auto cursor-pointer">選択をクリア</button>
         </div>
@@ -197,41 +276,40 @@
       </div>
     </section>
 
-    <!-- TAB 3: Two-Stage Strategy & Market Rates -->
+    <!-- TAB 4: Two-Stage Strategy & Market Rates -->
     <section id="tab-strategy" class="hidden space-y-6">
       <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-800 text-xs font-semibold">
-          資産に余裕があるご夫婦への戦略的アプローチ
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-semibold border border-emerald-200">
+          猫2匹との移住を前提とした2段階ライフプラン
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">「シニア向け分譲マンション」が少ない広島での2つの王道ルート</h2>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">「低災害の持ち家 → 将来の施設」が最も合理的な理由</h2>
         <p class="text-sm text-slate-600 leading-relaxed">
-          首都圏と異なり、広島市内では専業の「シニア向け分譲マンション」の新規供給は限られています。十分な資産をお持ちで70歳前後から広島へ移住される場合、以下の2ルートを比較検討するのが最も合理的です。
+          現在5歳の猫2匹は、移住を想定されている70歳過ぎには12歳前後のシニア期を迎えています。広島市内でペット可・夫婦入居可の施設が極めて限られる以上、最初は<strong>災害リスクの低いエリアで猫2匹と暮らせる持ち家</strong>を構え、猫たちを見送った後や介護度が高まった段階で施設へ住み替える2段階プランが、自由度・安全性・選択肢の広さのすべてで優れています。
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 space-y-3">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-800 text-white">ルートA：施設直行型（1回で完結）</span>
-              <span class="text-xs text-slate-500">引っ越し1回で終身安心</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-800 text-white">第1段階：70歳〜（猫2匹と同居）</span>
+              <span class="text-xs text-emerald-900 font-medium">災害回避＋生活利便</span>
             </div>
-            <h3 class="font-bold text-slate-900">自立型・介護付き有料ホームへ直接入居</h3>
+            <h3 class="font-bold text-slate-900">広島市内の低災害エリアで持ち家暮らし</h3>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
-              <li><strong>代表候補：</strong>サニーコート広島、グランダ広島東荒神、グッドタイムホーム・宮島</li>
-              <li><strong>メリット：</strong>食事・見守り・家事負担から即座に解放。将来どちらかに介護が必要になっても住み替え不要で看取りまで対応。</li>
-              <li><strong>向いているケース：</strong>70代前半から家事や住宅管理を手放し、医療・介護の安心を最優先したい場合。</li>
+              <li><strong>都市利便＋マンション派：</strong>中区白島〜新白島・東区牛田（2階以上・ペット2匹可規約）</li>
+              <li><strong>自然・広い戸建て＋車派：</strong>安佐南区西風新都（標高約140m）・西区高須台/高須</li>
+              <li><strong>ポイント：</strong>かかりつけ動物病院の確保と、将来の売却・住み替えを見据えた資産性の高い立地選び。</li>
             </ul>
           </div>
 
-          <div class="rounded-xl border border-red-200 bg-red-50/40 p-5 space-y-3">
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-800 text-white">ルートB：2段階住み替え型</span>
-              <span class="text-xs text-red-800 font-medium">70代の自由度を最大化</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-800 text-white">第2段階：将来〜（住み替え）</span>
+              <span class="text-xs text-slate-500">医療・介護・看取り</span>
             </div>
-            <h3 class="font-bold text-slate-900">市内バリアフリー分譲マンション → 将来施設へ</h3>
+            <h3 class="font-bold text-slate-900">持ち家を売却し、24時間看護・介護付き施設へ</h3>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
-              <li><strong>エリア例：</strong>JR広島駅周辺（南区・東区）、中区（白島・大手町・紙屋町周辺）の築浅バリアフリーマンション</li>
-              <li><strong>メリット：</strong>愛車（立体・平置き駐車場）やペット飼育、自由な外食・旅行・観戦を制約なく満喫できる。</li>
-              <li><strong>出口戦略：</strong>80歳前後や要介護認定を機にマンションを売却し、グランダ広島東荒神等へ住み替え。</li>
+              <li><strong>主な候補：</strong>グランダ広島東荒神、メリィハウス西風新都、ケアホーム ひらまつ等（もし猫と一緒の時期に住み替える場合はサンライフ 段原東を検討）</li>
+              <li><strong>メリット：</strong>介護や家事の負担から解放され、24時間看護・看取りまで住み替えなしで安心。</li>
             </ul>
           </div>
         </div>
@@ -240,7 +318,7 @@
       <!-- Market Price Chart -->
       <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">広島市の高齢者施設 費用相場（参考：公開統計）</h2>
+          <h2 class="text-lg font-bold text-slate-900">広島市の高齢者施設 費用相場（第2段階の参考：公開統計）</h2>
           <p class="text-xs text-slate-500">施設種別ごとの入居一時金・月額利用料の平均値と中央値（1名標準）</p>
         </div>
         <div class="relative h-72">
@@ -249,13 +327,13 @@
       </div>
     </section>
 
-    <!-- TAB 4: Checklist -->
+    <!-- TAB 5: Checklist -->
     <section id="tab-checklist" class="hidden space-y-6">
       <div class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">70歳からの広島移住・子なし夫婦の準備チェックリスト</h2>
-            <p class="text-xs text-slate-500 mt-0.5">お子様がいらっしゃらないご夫婦が、将来にわたり安心して暮らすための実務ステップ</p>
+            <h2 class="text-lg font-bold text-slate-900">猫2匹との広島移住・持ち家＆将来準備チェックリスト</h2>
+            <p class="text-xs text-slate-500 mt-0.5">第1段階の持ち家探し（防災・多頭飼育）から、子なし夫婦の法的備え・将来の住み替えまで</p>
           </div>
           <div class="text-right">
             <span id="progressText" class="text-sm font-bold text-red-800">0 / 9 完了</span>
@@ -272,7 +350,7 @@
   </main>
 
   <!-- Floating Compare Bar -->
-  <div id="floatingCompareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-4 text-xs sm:text-sm transition-all">
+  <div id="floatingCompareBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-4 text-xs sm:text-sm transition-all">
     <span>比較リスト: <strong id="floatingCount">2</strong> / 3 施設</span>
     <button type="button" id="jumpCompareBtn" class="px-3 py-1 rounded-full bg-red-700 hover:bg-red-600 font-semibold transition cursor-pointer">比較・試算を見る</button>
   </div>
@@ -292,6 +370,85 @@
   </div>
 
   <script>
+    const housingAreas = [
+      {
+        id: 'hakushima',
+        name: '中区・白島〜新白島エリア',
+        badge: '最有力：都心平坦 × ペット可マンション',
+        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        recommendedType: 'ペット可 分譲マンション（2階以上推奨）',
+        lat: 34.4075,
+        lng: 132.4615,
+        elevation: '約3〜5m（平坦地）',
+        disasterRisk: '外水氾濫想定外・土砂リスクなし',
+        disasterDetail: '本川沿いながら広島市の洪水ハザードマップ（外水氾濫）の対象区域外で、土砂災害警戒区域もなし。内水浸水のみハザード確認し、マンション2階以上を選べば水害リスクをほぼ遮断できます。',
+        livability: 'JR山陽本線＋アストラムライン「新白島駅」で広島駅へ1駅約3分。広電・バスで紙屋町・八丁堀もすぐ。スーパー、クリニック、縮景園や城北公園が徒歩圏に揃います。',
+        catPoint: '中区のペット可中古分譲マンションは流通が比較的多く（2LDK〜3LDKで2,500万〜5,300万円台中心）、管理規約の「猫2匹まで可」を条件に探しやすいエリアです。',
+        highlights: [
+          'JR・アストラム・広電・バスの4路線が使える抜群の交通利便',
+          '平坦地で70歳以降も徒歩・自転車での買い物や通院がしやすい',
+          '資産価値・流動性が高く、将来の施設住み替え時に売却しやすい'
+        ]
+      },
+      {
+        id: 'ushita',
+        name: '東区・牛田エリア（平坦〜微高地側）',
+        badge: '閑静な文教住宅街 × 治安トップクラス',
+        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        recommendedType: '戸建て ／ ペット可 分譲マンション',
+        lat: 34.4148,
+        lng: 132.4682,
+        elevation: '約4〜15m（平坦〜微高地）',
+        disasterRisk: '浸水想定外区画あり（山裾のみ回避）',
+        disasterDetail: '牛田旭二丁目など公開データの浸水想定区域に入らないエリアが存在します。山側（牛田東・牛田新町奥など）の急傾斜地＝土砂災害警戒区域だけ避けて平坦〜微高地側を選べば、水害・土砂ともリスクを抑えられます。',
+        livability: '広島市内でも屈指の治安の良さと落ち着いた住宅街。アストラムライン「牛田駅」「白島駅」や広島駅・中心部へのバス便が充実し、スーパーや病院も身近です。',
+        catPoint: '静かな環境で猫たちも落ち着いて暮らしやすく、戸建て・ペット可マンションのどちらも選択肢があります。',
+        highlights: [
+          '繁華街から適度に離れつつ中心部へすぐ出られる文教エリア',
+          '牛田旭など浸水想定区域外の平地・微高地が狙い目',
+          '戸建て（平屋・バリアフリー）とマンションの両面で検討可能'
+        ]
+      },
+      {
+        id: 'seifu',
+        name: '安佐南区・西風新都（大塚西・伴南・こころ）',
+        badge: '最安全圏：標高約140m高台 × 広い戸建て',
+        badgeClass: 'bg-sky-50 text-sky-900 border-sky-200',
+        recommendedType: '戸建て（車生活・多頭飼育向き）',
+        lat: 34.4446,
+        lng: 132.3953,
+        elevation: '約135〜150m（計画造成高台）',
+        disasterRisk: '浸水・津波ゼロ／土砂警戒区域外が多い',
+        disasterDetail: '標高約135〜150mの計画造成地で、洪水・高潮・津波のリスクはほぼゼロ。2014年安佐南区土砂災害の山域からも離れており、大塚西3丁目付近など土砂災害警戒区域外で安全性が極めて高いエリアです。',
+        livability: 'フレスポ西風新都や大型スーパー、医療モール（メリィホスピタル等）が近接。ただし坂が多く車移動が前提で、冬場は凍結・降雪対策（スタッドレス等）が必要です。',
+        catPoint: '中古戸建て（3,000万〜4,000万円台中心）で庭や駐車場を確保でき、猫2匹の飼育規約を一切気にせず伸び伸び暮らせます。将来は同エリアの「メリィハウス西風新都」も近距離です。',
+        highlights: [
+          '水害・津波リスクが皆無で、地盤の安定した計画造成ニュータウン',
+          '広い土地と駐車場を確保しやすく、車・ペット中心の暮らしに最適',
+          '将来運転を手放す時期には、都心側への住み替え計画も立てやすい'
+        ]
+      },
+      {
+        id: 'takasu',
+        name: '西区・高須〜高須台・古江台エリア',
+        badge: '西区の人気住宅地 × 商業施設充実',
+        badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+        recommendedType: '平地：マンション ／ 高台：戸建て',
+        lat: 34.3955,
+        lng: 132.4045,
+        elevation: '平地 約3m ／ 高台 約30〜70m',
+        disasterRisk: '高須平地は土砂外／高台は浸水ゼロ',
+        disasterDetail: '高須駅周辺の平地は土砂災害ハザードマップに入っていない平坦地。一方、高須台・古江台などの高台は浸水ゼロですが、高台縁辺に一部急傾斜地があるため物件ごとのハザード確認が有効です。',
+        livability: '広電宮島線・アストラムラインや西広島バイパスへのアクセスが良く、大型商業施設（LECT・アルパーク方面）やスーパーも利用しやすい暮らしやすい街です。',
+        catPoint: '高台側の戸建ては静かで猫と暮らしやすく、平地側は老後の買い物徒歩圏を重視する場合に向いています。',
+        highlights: [
+          '買い物・交通・閑静さのバランスが取れた西区の定番住宅街',
+          '平地（高須）は土砂リスクなし、高台（高須台・古江台）は浸水リスクなし',
+          '宮島方面・広島市街地の双方へ車で出やすい立地'
+        ]
+      }
+    ];
+
     const facilities = [
       {
         id: 'granda',
@@ -381,7 +538,7 @@
         tags: ['nurse24', 'independentOnly', 'parking', 'lowDisaster'],
         highlights: [
           '広島県住宅供給公社設立の安心感と充実の共用部（温泉プール等）',
-          '70歳過ぎの元気なうちに入居し、要介護時は介護専用居室・看取りまで一貫対応',
+          '元気なうちに入居し、要介護時は介護専用居室・看取りまで一貫対応',
           '居室が広くキッチン・浴室完備で自由度が高い',
           '有料駐車場・貸倉庫あり、近隣にショッピングセンター（フジグラン）'
         ],
@@ -474,7 +631,7 @@
         vacancy: '空室あり（2026年12月時点）',
         tags: ['parking', 'lowDisaster'],
         highlights: [
-          '医療法人社団八千代会が運営する大規模・複合型シニア拠点',
+          '西風新都エリアで持ち家生活を続けた後の第2段階住み替え先としても最有力',
           '初期費用（0〜100万円）を抑えつつ手厚い介護付体制を確保',
           '重度認知症まで対応可能で長期的な安心感が高い'
         ],
@@ -576,7 +733,7 @@
         id: 'danbara',
         petStatus: 'ペット可（犬・猫可）',
         petBadgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-        petDetail: '犬・猫との入居可（複合型のため対象フロア・飼育頭数やサイズ制限は要事前確認）',
+        petDetail: '犬・猫との入居可（複合型のため対象フロア・猫2匹の飼育可否やサイズ制限は要事前確認）',
         ratingScore: 3.74,
         ratingSummary: 'みんなの介護 3.74（50件）',
         reputationPros: ['居室が広く綺麗で、都心・再開発エリアの利便性が高い', '希少なペット可でスタッフの挨拶も明るい'],
@@ -614,7 +771,7 @@
         highlights: [
           '広島市内で極めて希少な「ペット（猫・犬）同居可」の二人部屋対応施設',
           'マツダスタジアムや広島駅にも近い段原の再開発エリア（商業施設充実）',
-          '終身利用・看取りにも対応しており、ペットと最後まで暮らしたい場合に有力'
+          '猫2匹が同居可能かは要確認だが、もし条件が合えば第1段階の選択肢にもなり得る'
         ],
         url: 'https://www.minnanokaigo.com/facility/000-7518066880/'
       }
@@ -622,33 +779,33 @@
 
     const checklistGroups = [
       {
-        title: '① 70歳前後の移住・住まい戦略',
+        title: '① 第1段階：持ち家・防災・猫2匹',
         items: [
-          { id: 'c1', text: '松戸市の持ち家の売却・査定タイミングと資金計画の整理' },
-          { id: 'c2', text: '「施設直行型」か「広島市内マンション→施設（2段階）」かの方針決定' },
-          { id: 'c3', text: '愛車（駐車場条件）やペット同居の有無など優先条件の確定' }
+          { id: 'c1', text: '広島市の洪水・内水・土砂ハザードマップで候補物件の危険度を確認' },
+          { id: 'c2', text: 'マンションの場合は管理規約で「猫2匹まで飼育可」を必ず事前確認' },
+          { id: 'c3', text: 'かかりつけにできる動物病院と、シニア期（70代〜）の通院動線を確認' }
         ]
       },
       {
         title: '② 子なし夫婦の法的・生活備え',
         items: [
-          { id: 'c4', text: '身元保証・緊急連絡先サービスの検討（子なし夫婦の入居要件対策）' },
+          { id: 'c4', text: '松戸市の持ち家の売却・査定タイミングと資金計画の整理' },
           { id: 'c5', text: '判断能力低下に備えた「任意後見契約」と「見守り契約」の準備' },
           { id: 'c6', text: '夫婦相互の「公正証書遺言」および「死後事務委任契約」の作成' }
         ]
       },
       {
-        title: '③ 施設見学・契約時の確認',
+        title: '③ 第2段階：将来の施設住み替え',
         items: [
-          { id: 'c7', text: '夫婦の介護度に差が出た場合、同室継続か住み替えかのルール確認' },
-          { id: 'c8', text: '体験入居・食事試食による雰囲気とスタッフ対応の確認' },
-          { id: 'c9', text: '看取り実績・夜間の医療連携（搬送先病院）と返還金規定の確認' }
+          { id: 'c7', text: '持ち家の売却目安と、第2段階施設への入居資金の試算' },
+          { id: 'c8', text: '身元保証・緊急連絡先サービスの検討（子なし夫婦の入居要件対策）' },
+          { id: 'c9', text: '夫婦の介護度に差が出た場合の同室継続・看取り体制の事前確認' }
         ]
       }
     ];
 
     const state = {
-      activeTab: 'list',
+      activeTab: 'areas',
       typeFilter: 'all',
       featureTags: new Set(),
       sortBy: 'recommended',
@@ -659,12 +816,14 @@
     };
 
     try {
-      const savedChecks = localStorage.getItem('hiroshima_senior_checks');
+      const savedChecks = localStorage.getItem('hiroshima_senior_checks_v2');
       if (savedChecks) {
         JSON.parse(savedChecks).forEach(id => state.checkedIds.add(id));
       }
     } catch (e) {}
 
+    let areaMapInstance = null;
+    let areaMarkerLayer = null;
     let mapInstance = null;
     let markerLayer = null;
     let costChartInstance = null;
@@ -678,6 +837,85 @@
       stationNear: '駅・市電徒歩圏',
       lowDisaster: '災害リスク低（高台）'
     };
+
+    function initAreaMap() {
+      if (areaMapInstance) return;
+      areaMapInstance = L.map('areaMapContainer').setView([34.412, 132.442], 12);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Esri Japan, TomTom'
+      }).addTo(areaMapInstance);
+      areaMarkerLayer = L.layerGroup().addTo(areaMapInstance);
+
+      const landmarks = [
+        { name: 'JR広島駅', lat: 34.3977, lng: 132.4754 },
+        { name: 'マツダスタジアム', lat: 34.3915, lng: 132.4846 }
+      ];
+      landmarks.forEach(lm => {
+        L.circleMarker([lm.lat, lm.lng], {
+          radius: 6,
+          fillColor: '#1D4ED8',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.9
+        }).bindPopup(`<strong>${lm.name}</strong>`).addTo(areaMarkerLayer);
+      });
+
+      housingAreas.forEach(a => {
+        L.circleMarker([a.lat, a.lng], {
+          radius: 9,
+          fillColor: '#047857',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.95
+        }).bindPopup(`
+          <div style="min-width:180px;">
+            <div style="font-size:11px;color:#047857;font-weight:700;">${a.badge}</div>
+            <div style="font-size:13px;font-weight:700;margin:2px 0;">${a.name}</div>
+            <div style="font-size:11px;color:#475569;">標高: ${a.elevation}</div>
+            <div style="font-size:11px;color:#065F46;margin-top:2px;">${a.disasterRisk}</div>
+          </div>
+        `).addTo(areaMarkerLayer);
+      });
+    }
+
+    function renderAreaList() {
+      const container = document.getElementById('areaList');
+      container.innerHTML = housingAreas.map(a => `
+        <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3 hover:border-emerald-300 transition">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold border ${a.badgeClass}">${a.badge}</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1.5">${a.name}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">向いている住居: <strong>${a.recommendedType}</strong></p>
+            </div>
+            <button type="button" data-focus-area-map="${a.id}" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-slate-700 shrink-0 cursor-pointer">
+              地図で見る
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-lg bg-stone-50 border border-stone-100 text-xs">
+            <div>
+              <span class="text-slate-500 block">標高目安</span>
+              <strong class="text-slate-900">${a.elevation}</strong>
+            </div>
+            <div>
+              <span class="text-slate-500 block">防災面の強み</span>
+              <strong class="text-emerald-900">${a.disasterRisk}</strong>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+            <p><strong>🛡️ 災害・地盤の特徴：</strong>${a.disasterDetail}</p>
+            <p><strong>🚃 生活・医療・買い物：</strong>${a.livability}</p>
+            <p><strong>🐾 猫2匹との暮らし：</strong>${a.catPoint}</p>
+          </div>
+
+          <ul class="pt-2 border-t border-stone-100 space-y-1 text-xs text-slate-700">
+            ${a.highlights.map(h => `<li class="flex items-start gap-1.5"><span class="text-emerald-700 font-bold">•</span><span>${h}</span></li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
 
     function getFilteredFacilities() {
       let list = facilities.filter(f => {
@@ -739,7 +977,7 @@
             <div style="font-size:11px;color:#991B1B;font-weight:700;">${f.type}</div>
             <div style="font-size:13px;font-weight:700;margin:2px 0;">${f.name}</div>
             <div style="font-size:11px;color:#475569;">${f.area}（標高 ${f.elevation}）</div>
-            <div style="font-size:11px;margin-top:4px;">入居時: ${f.initMinMan}万〜${f.initMaxMan}万円</div>
+            <div style="font-size:11px;margin-top:4px;">${f.petStatus} ／ 入居時: ${f.initMinMan}万〜${f.initMaxMan}万円</div>
             <button type="button" onclick="openDetailModal('${f.id}')" style="margin-top:6px;padding:3px 8px;background:#1E293B;color:#fff;border:none;border-radius:4px;font-size:11px;cursor:pointer;">詳細を見る</button>
           </div>
         `);
@@ -937,7 +1175,7 @@
       const wrap = document.getElementById('compareTableWrap');
 
       if (selected.length === 0) {
-        wrap.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center">比較対象の施設が選ばれていません。「候補一覧・マップ」から施設を追加してください。</p>`;
+        wrap.innerHTML = `<p class="text-sm text-slate-500 py-6 text-center">比較対象の施設が選ばれていません。「第2段階：施設候補・マップ」から施設を追加してください。</p>`;
         if (costChartInstance) {
           costChartInstance.destroy();
           costChartInstance = null;
@@ -1110,7 +1348,7 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['list', 'compare', 'strategy', 'checklist'].forEach(t => {
+      ['areas', 'list', 'compare', 'strategy', 'checklist'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1122,10 +1360,15 @@
           btn.classList.remove('bg-stone-100', 'text-slate-700');
         }
       });
-      document.getElementById('floatingCompareBar').classList.toggle('hidden', tabName === 'compare');
+      document.getElementById('floatingCompareBar').classList.toggle('hidden', tabName !== 'list');
 
-      if (tabName === 'list' && mapInstance) {
-        setTimeout(() => mapInstance.invalidateSize(), 100);
+      if (tabName === 'areas') {
+        initAreaMap();
+        setTimeout(() => areaMapInstance && areaMapInstance.invalidateSize(), 100);
+      } else if (tabName === 'list') {
+        initMap();
+        renderFacilityList();
+        setTimeout(() => mapInstance && mapInstance.invalidateSize(), 100);
       } else if (tabName === 'compare') {
         renderCompareSection();
       } else if (tabName === 'strategy') {
@@ -1140,6 +1383,21 @@
     });
 
     document.getElementById('jumpCompareBtn').addEventListener('click', () => switchTab('compare'));
+
+    document.getElementById('areaList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-focus-area-map]');
+      if (btn && areaMapInstance) {
+        const area = housingAreas.find(a => a.id === btn.dataset.focusAreaMap);
+        if (area) {
+          areaMapInstance.setView([area.lat, area.lng], 14, { animate: true });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    });
+
+    document.getElementById('resetAreaMapBtn').addEventListener('click', () => {
+      if (areaMapInstance) areaMapInstance.setView([34.412, 132.442], 12);
+    });
 
     document.getElementById('typeFilters').addEventListener('click', e => {
       const btn = e.target.closest('[data-type]');
@@ -1246,7 +1504,7 @@
       if (cb.checked) state.checkedIds.add(id);
       else state.checkedIds.delete(id);
       try {
-        localStorage.setItem('hiroshima_senior_checks', JSON.stringify([...state.checkedIds]));
+        localStorage.setItem('hiroshima_senior_checks_v2', JSON.stringify([...state.checkedIds]));
       } catch (err) {}
       renderChecklist();
     });
@@ -1262,8 +1520,8 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      initMap();
-      renderFacilityList();
+      initAreaMap();
+      renderAreaList();
       updateCompareBadges();
       renderChecklist();
     });
