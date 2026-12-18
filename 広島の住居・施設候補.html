@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>広島の住居・施設候補</title>
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1;
+  --ink:#1d2a28; --sub:#54655f; --line:#d8e0dc;
+  --accent:#14532d; --accent2:#0f766e; --warm:#b45309; --warm-bg:#fdf3e7;
+  --good:#166534; --good-bg:#e9f5ec;
+  --shadow:0 1px 3px rgba(20,40,35,.08),0 8px 24px rgba(20,40,35,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101614; --surface:#1a211f; --surface2:#222b28;
+    --ink:#e8efec; --sub:#a7b8b1; --line:#33403b;
+    --accent:#7fd1a8; --accent2:#5eead4; --warm:#fbbf24; --warm-bg:#2b2113;
+    --good:#86efac; --good-bg:#16281c;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;
+  font-size:17px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.4;margin:0}
+a{color:var(--accent2);text-underline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 72px}
+
+/* lead */
+.lead{padding:34px 0 8px}
+.lead .kicker{font-size:.82rem;letter-spacing:.14em;color:var(--accent2);font-weight:700;margin:0 0 8px}
+.lead h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:700}
+.lead p{color:var(--sub);max-width:44em;margin:14px 0 0}
+.premise{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;padding:0;list-style:none}
+.premise li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.axis{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0 0;box-shadow:var(--shadow)}
+.axis strong{color:var(--accent)}
+.axis p{margin:0}
+
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:20px}
+.sec-head .no{font-family:Georgia,serif;font-size:1.5rem;color:var(--accent2)}
+.sec-head h2{font-size:clamp(1.3rem,3.6vw,1.7rem)}
+.sec-note{color:var(--sub);margin:-8px 0 18px;font-size:.95rem}
+
+/* conclusion */
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.pick-grid{grid-template-columns:1fr}}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.pick .tag{display:inline-block;background:var(--good-bg);color:var(--good);font-weight:700;font-size:.82rem;border-radius:6px;padding:3px 10px;margin-bottom:10px}
+.pick.alt .tag{background:var(--warm-bg);color:var(--warm)}
+.pick h3{font-size:1.25rem;margin-bottom:4px}
+.pick .where{color:var(--sub);font-size:.92rem;margin:0 0 12px}
+.pick ul{margin:0;padding-left:1.2em}
+.pick li{margin:6px 0}
+.pick .price{margin-top:14px;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.pick .price b{font-size:1.08rem}
+
+/* comparison */
+.years{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.years span{font-size:.92rem;color:var(--sub)}
+.years button{
+  min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:.95rem;cursor:pointer;font-family:inherit;
+}
+.years button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.years button[aria-pressed="true"]{color:#0c1712}}
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface2);font-size:.85rem;letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.name{font-weight:700;min-width:9.5em}
+td.name small{display:block;font-weight:400;color:var(--sub)}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:5px;padding:1px 7px;background:var(--good-bg);color:var(--good);margin-left:6px;vertical-align:2px}
+.badge.warn{background:var(--warm-bg);color:var(--warm)}
+.total{font-weight:700;color:var(--accent);white-space:nowrap}
+.tbl-note{color:var(--sub);font-size:.88rem;margin:12px 2px 0}
+@media(max-width:820px){
+  .tbl-wrap{background:transparent;border:none;box-shadow:none;overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px 16px;margin-bottom:14px}
+  td{border-bottom:1px dashed var(--line);padding:10px 0}
+  td:last-child{border-bottom:none}
+  td::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--accent2);margin-bottom:2px}
+  td.name{font-size:1.08rem;padding-top:14px}
+  td.name::before{content:none}
+}
+
+/* detail cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:2px}
+.card-head .rank{font-family:Georgia,serif;font-size:1.6rem;color:var(--accent2)}
+.card-head h3{font-size:1.3rem}
+.type{font-size:.82rem;font-weight:700;background:var(--surface2);border-radius:6px;padding:3px 10px;color:var(--sub)}
+.addr{color:var(--sub);font-size:.93rem;margin:2px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--surface2);border-radius:10px;padding:11px 14px;font-size:.93rem;line-height:1.6}
+.fact b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--accent2);margin-bottom:2px}
+.card p{margin:10px 0}
+.weak{background:var(--warm-bg);border-radius:10px;padding:13px 16px;margin:14px 0}
+.weak b{color:var(--warm)}
+.weak ul,.check{margin:6px 0 0;padding-left:1.25em}
+.weak li{margin:4px 0}
+.rep{background:var(--surface2);border-radius:10px;padding:13px 16px;margin:14px 0}
+.rep b{color:var(--accent)}
+.rep ul{margin:6px 0 0;padding-left:1.25em}
+.rep li{margin:4px 0}
+.rep .meta{color:var(--sub);font-size:.88rem}
+.pet{background:var(--surface2);border-radius:10px;padding:13px 16px;margin:14px 0}
+.pet b{color:var(--accent)}
+.pet ul{margin:6px 0 0;padding-left:1.25em}
+.pet li{margin:4px 0}
+.pet .meta{color:var(--sub);font-size:.88rem}
+.haz{background:var(--warm-bg);border-radius:10px;padding:13px 16px;margin:14px 0}
+.haz b{color:var(--warm)}
+.haz ul{margin:6px 0 0;padding-left:1.25em}
+.haz li{margin:4px 0}
+.rep-summary{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.rep-summary h3{font-size:1.15rem;margin-bottom:8px}
+.rep-summary ul{margin:8px 0 0;padding-left:1.25em}
+.rep-summary li{margin:6px 0}
+.src{font-size:.9rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.src a{display:inline-block;padding:6px 4px;min-height:36px}
+
+/* two-stage plan */
+.timeline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:0 0 20px}
+.timeline .stage{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.timeline .stage b{display:block;font-size:1.05rem;margin:4px 0 6px}
+.timeline .stage p{margin:0;color:var(--sub);font-size:.93rem}
+.timeline .when{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--accent2)}
+.timeline .arrow{align-self:center;color:var(--accent2);font-size:1.4rem;font-weight:700}
+@media(max-width:720px){
+  .timeline{grid-template-columns:1fr}
+  .timeline .arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.plan .tag{display:inline-block;background:var(--good-bg);color:var(--good);font-weight:700;font-size:.82rem;border-radius:6px;padding:3px 10px;margin-bottom:10px}
+.plan.alt .tag{background:var(--warm-bg);color:var(--warm)}
+.plan h3{font-size:1.15rem;margin-bottom:12px}
+.plan .flow{margin:0 0 12px;padding:0;list-style:none}
+.plan .flow li{background:var(--surface2);border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:.95rem;line-height:1.6}
+.plan .flow b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--accent2)}
+.plan p{margin:10px 0;font-size:.96rem}
+.plan .cost{border-top:1px solid var(--line);padding-top:12px;font-size:.95rem}
+.plan .cost b{color:var(--accent);font-size:1.08rem}
+.sim-note{color:var(--sub);font-size:.88rem;margin:12px 2px 0}
+.trigger{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-top:20px}
+.trigger h3{font-size:1.12rem;margin-bottom:8px}
+.trigger p{margin:8px 0}
+.trigger ul{margin:8px 0 0;padding-left:1.25em}
+.trigger li{margin:6px 0}
+
+/* prepare / checklist / steps */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.12rem;margin-bottom:10px}
+.panel p,.panel li{font-size:.96rem}
+.panel ul{margin:0;padding-left:1.2em}
+.panel li{margin:7px 0}
+.checklist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow)}
+.checklist ul{list-style:none;margin:0;padding:0}
+.checklist li{padding:13px 0 13px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{
+  content:"";position:absolute;left:2px;top:19px;width:16px;height:16px;
+  border:2px solid var(--accent2);border-radius:4px;
+}
+.checklist b{display:block}
+.checklist span{color:var(--sub);font-size:.93rem}
+.steps{counter-reset:step;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 26px 56px}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+@media (prefers-color-scheme:dark){.steps li::before{color:#0c1712}}
+.steps li::after{content:"";position:absolute;left:18px;top:44px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:1.05rem}
+.steps p{margin:4px 0 0;color:var(--sub);font-size:.96rem}
+
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.area-grid{grid-template-columns:1fr}}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.area .tag{display:inline-block;background:var(--good-bg);color:var(--good);font-weight:700;font-size:.82rem;border-radius:6px;padding:3px 10px;margin-bottom:8px}
+.area.alt .tag{background:var(--warm-bg);color:var(--warm)}
+.area h3{font-size:1.15rem;margin-bottom:6px}
+.area p{margin:8px 0;font-size:.96rem}
+.area ul{margin:8px 0;padding-left:1.2em;font-size:.95rem}
+.area li{margin:5px 0}
+.detached{background:var(--surface2);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:.94rem;line-height:1.65}
+.detached b{color:var(--accent)}
+.footnote{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:.9rem}
+.footnote p{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="lead">
+  <p class="kicker">広島で暮らす ― 住まい選びの記録</p>
+  <h1>猫2匹と一緒に、<br>小さな戸建てを新築する</h1>
+  <p>前提を更新しました。第一段階は<strong>小さな戸建てを新築すること</strong>を想定します。必須条件は従来どおり<strong>5歳の猫2匹と一緒に暮らせること</strong>で、広島でペット可の施設は少ないため、介護施設は第二段階の参考として後半に残しています。土地探しの最優先は<strong>駅・電停に近くて便利なこと</strong>（目安は<strong>徒歩10分前後、長くても15分、買い物・病院も徒歩圏</strong>）で、あわせて災害リスクの低さを物件ごとに確認します。新築なら、脱走防止・猫の上下運動・将来の介護・浸水対策まで、最初から設計に組み込めるのが最大の利点です。</p>
+  <ul class="premise">
+    <li>必須：5歳の猫2匹と暮らせること</li>
+    <li>第一段階：小さな戸建てを新築（延床25坪前後）</li>
+    <li>土地：35〜55坪が現実帯（平屋なら45坪〜）</li>
+    <li>現在 63歳・妻66歳／移住は70歳過ぎを想定</li>
+    <li>最優先：駅・電停まで徒歩10分前後（長くても15分）</li>
+    <li>買い物・病院も徒歩圏／バス・車前提は優先度低め</li>
+    <li>広島市内・災害リスクは土地ごとに確認</li>
+    <li>子どもはいない</li>
+    <li>資産は十分にある</li>
+    <li>松戸の持ち家（ローン支払済）から移住</li>
+  </ul>
+  <div class="axis">
+    <p><strong>時間軸：</strong>本人が70歳過ぎで移る頃、猫は<strong>12歳前後</strong>になっています。室内飼いの猫の平均寿命は16歳前後とされ、15〜20年生きる子も珍しくありません（<a href="https://life.oricon.co.jp/rank_pet/special/keeping-cat/cat-lifespan/" target="_blank" rel="noopener">猫の平均寿命の解説</a>）。つまり新築する家は<strong>猫たちの一生に寄り添う住まい</strong>であり、介護施設への移行はその後、という順序になります。猫がいる間は施設移行が難しいため、新しい家に訪問介護・家事代行・見守りを入れて暮らす期間を長めに想定してください。</p>
+    <p style="margin-top:10px"><strong>新築前提で変わること：</strong>探す対象が「完成した物件」から「<strong>建てられる土地</strong>」に変わります。駅に近い平坦地ほど浸水想定に入りやすく土地値も上がり、丘陵地は水害に強い代わりに土砂災害警戒区域・大規模盛土・坂道と引き換えです。ただし新築なら、<strong>床を高くする、電気設備を上へ上げる、太陽光＋蓄電池で停電時も猫と籠城できるようにする</strong>といった対策を設計で打てます。坂と駅までの距離だけは後から変えられないため、そこを最優先に土地を選ぶのが今回の順位付けです。</p>
+    <p style="margin-top:10px"><strong>エリア名で安全とは断定できません。</strong>土地ごとに、国土地理院の<a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">重ねるハザードマップ</a>等で<strong>①洪水 ②高潮・津波 ③土砂災害警戒区域 ④大規模盛土造成地</strong>の4点確認が必須です（液状化の傾向もあわせて確認を）。安い土地ほど、安い理由（警戒区域・接道・擁壁・セットバック）を確認してください。</p>
+  </div>
+</header>
+
+<section id="conclusion">
+  <div class="sec-head"><span class="no">1</span><h2>結論 ― 小さな戸建てを新築する前提で、土地を探す</h2></div>
+  <p class="sec-note">2026年12月17日に前提を更新しました。第一段階の本命は<strong>「小さな戸建てを新築する」</strong>ことです。ペット可マンションは比較・代替として残し、施設比較は介護が必要になった後の第二段階の参考として後半に残しています。土地候補のランキングは<a href="#land">第2節</a>、マンション／中古戸建てを含むエリア候補は<a href="#areas">第3節</a>です。</p>
+  <div class="pick-grid">
+    <article class="pick">
+      <span class="tag">第一段階の本命</span>
+      <h3>小さな戸建てを新築 ― 延床25坪前後</h3>
+      <p class="where">2LDK〜3LDK／土地35〜55坪／駅・電停徒歩10分前後（長くても15分）／買い物・病院も徒歩圏</p>
+      <ul>
+        <li><strong>管理規約の制約がなく、猫2匹の自由度は最大</strong>です。脱走防止の二重玄関、キャットウォーク、猫用サンルーム、洗える床・壁を最初から設計できます。</li>
+        <li>形は土地の広さで決まります。<strong>平屋25坪なら建ぺい率60％で土地42坪以上</strong>、駐車場と猫のサンルーム／小庭まで入れると<strong>45〜55坪</strong>が現実的です。<strong>土地35坪前後なら「1階18〜22坪で生活完結＋2階は猫の上下運動・客間・収納」</strong>が合います。</li>
+        <li>将来の介護まで見据え、<strong>1階寝室に介護ベッドが入る広さ、段差なし、浴室・トイレの手すり下地</strong>を最初から入れておきます。</li>
+        <li>浸水対策も設計で打てます。床を高くし、給湯器・分電盤などの電気設備を上へ上げ、太陽光＋蓄電池で停電時も猫と籠城できる家にします。</li>
+      </ul>
+      <div class="price">総額の現実帯（2026年の目安・要再確認）：土地<b>2,500〜3,600万円</b>＋建築費（25坪でローコスト帯約1,500〜2,150万円、高性能大手約2,600〜3,200万円。土地・外構別）で、<b>総額5,000〜7,000万円</b>が現実帯です。内訳は第2節をご覧ください。</div>
+    </article>
+    <article class="pick alt">
+      <span class="tag">比較・代替として残す</span>
+      <h3>駅・電停徒歩圏のペット可マンション</h3>
+      <p class="where">駅・電停徒歩10分前後（長くても15分）／70〜90㎡目安／3階以上、または高台の低層階／管理規約で猫2匹可を確認</p>
+      <ul>
+        <li>土地が見つからない、建築の手間を避けたい場合の代替です。規約で猫2匹可が明記された物件なら、確実に一緒に暮らせます。</li>
+        <li>エレベーターとバリアフリーがあれば70代後半〜80代でも出入りが保ちやすく、維持管理の負担は戸建てより小さい形です。</li>
+        <li>二葉の里・光町のように、土地は買えなくてもマンションなら駅徒歩圏に住めるエリアもあります（第3節）。</li>
+        <li>弱みは管理規約の制約（頭数・体重・共用部ルール）と、猫仕様の自由度の低さです。</li>
+      </ul>
+      <div class="price">価格感の例（2026年12月時点の売出例・要再確認）：庚午南の築浅2SLDK <b>4,800万円</b>、光町2の猫2匹可93.75㎡・12階 <b>5,590万円</b>、紙屋町東の中心部1LDK <b>5,599万円</b>。詳細は第3節、物件の推奨ではありません。</div>
+    </article>
+  </div>
+  <div class="axis">
+    <p><strong>第二段階（介護が必要になった後）：</strong>既存の施設候補（グランダ広島東荒神／広島萬象園／レガロ・ヴィータ京橋／ほほえみエクセレント等）は参考として残します。候補施設はペット可がほぼないため、猫がいる間の移行先にはなりません。猫を見送った後、または飼い主の介護が持ち家では支えきれなくなった後の選択肢です。そのため第一段階では、訪問介護・訪問看護・家事代行・見守り・宅配食などを組み合わせて新しい家で長く暮らせる設計にし、飼い主入院時の猫の預け先（ペットシッター、動物病院、老猫ホーム等）も移住前に決めておいてください。施設の比較・評判・災害リスク・ペット可否は<a href="#compare">第5節以降</a>に残しています（料金は2026年12月時点の公表値、移行時期には再確認が必要です）。</p>
+  </div>
+</section>
+
+<section id="land">
+  <div class="sec-head"><span class="no">2</span><h2>小さな戸建て新築 ― 土地候補ランキング</h2></div>
+  <p class="sec-note">前提条件は従来どおりです。<strong>猫2匹必須、駅・電停徒歩10分前後（長くても15分）、買い物・病院徒歩圏、災害リスク低め。</strong>そのうえで「実際に小さい土地が流通しているか」「平屋／1階完結型が建つ広さか」「土地＋建築の総額が現実帯か」で順位を付けました。売出例はいずれも<strong>2026年12月時点の掲載例・要再確認</strong>で、成約価格ではなく、<strong>個別物件の推奨ではありません</strong>。掲載価格は調査の間にも下がっている例がありました（古江西町、山根町、井口3丁目）。出典は確認できた掲載URLのみを使っています。</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>家の想定 ― 延床25坪前後</h3>
+      <ul>
+        <li><b>小さな家＝延床25坪前後（2LDK〜3LDK）</b>を想定します。夫婦2人＋猫2匹なら十分で、掃除・冷暖房・維持費も抑えられます。</li>
+        <li><b>平屋25坪</b>なら、建ぺい率60％で土地42坪以上が必要です。駐車場と猫のサンルーム／小庭まで入れると、<b>土地45〜55坪</b>が現実的です。建ぺい率50％の地域（第一種低層住居専用地域など）では、同じ平屋に土地50坪以上が必要になります。</li>
+        <li><b>土地35坪前後</b>なら平屋は厳しく、<b>「1階18〜22坪で生活完結＋2階は猫の上下運動・客間・収納」</b>が合います。階段は日常の必須動線にしません。</li>
+        <li>土地24坪前後の狭小地でも、1階完結型の小さな2階建ては建ちます。ただし駐車場と庭はほぼ取れず、猫のサンルームも工夫が要ります。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>建築費と総額の目安（2026年）</h3>
+      <ul>
+        <li><b>ローコスト帯：</b>坪50〜70万円で、25坪の総額（付帯工事・諸費用込み、土地・外構別）は<b>約1,500〜2,150万円</b>が目安です（<a href="https://senmaida.wajima-kankou.jp/hiraya-1000man-dai/" target="_blank" rel="noopener">平屋の価格・総額の解説</a>）。</li>
+        <li><b>高性能大手：</b>坪80〜105万円で、25坪の総額は<b>約2,600〜3,200万円</b>が目安です。公的調査でも注文住宅の建設費は坪あたり約119万円（全国平均）まで上がっており、広告の坪単価とは含む範囲が違います（<a href="https://g-house.osaka.jp/staff_blog/27746" target="_blank" rel="noopener">平屋の建築費・坪数別の目安</a>）。</li>
+        <li><b>土地＋建築の総額：</b>土地2,500〜3,600万円と合わせると、<b>総額5,000〜7,000万円</b>が現実帯です。外構、地盤改良（80〜150万円の上振れあり）、登記・仲介手数料などの諸費用は別に見てください。</li>
+        <li>断熱・窓・耐震は削らないこと。平屋は屋根と床の面積が広く、性能を落とすと冷暖房と将来の改修費で取り返すことになります。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>新築ならではの設計 ― 猫と介護</h3>
+      <ul>
+        <li><b>脱走防止の二重玄関</b>（玄関ホールに扉をもう一枚）と、窓・サンルームの囲い。完全室内飼い前提で、猫用サンルーム／囲い付きテラスなら外の空気も安全に楽しめます。</li>
+        <li><b>キャットウォーク</b>と上下運動の場所、トイレ置場、爪とぎ壁。床・壁は傷と臭いに強く<b>洗える素材</b>にします。</li>
+        <li><b>将来の介護ベッドが入る1階寝室</b>、段差なし、廊下・トイレ・浴室の幅と手すり下地。訪問介護の動線も想定します。</li>
+        <li>猫の通院・避難を考え、玄関近くにキャリー置場と、餌・トイレ用品の備蓄スペースを確保します。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>新築ならではの設計 ― 災害対策</h3>
+      <ul>
+        <li><b>床を高く</b>し、給湯器・分電盤・蓄電池などの電気設備を浸水想定より上へ上げます。止水板の設置場所も設計段階で決めます。</li>
+        <li><b>太陽光＋蓄電池</b>で、停電時も冷暖房・冷蔵庫・照明を保ち、猫と自宅で籠城できるようにします。猫2匹を連れての避難は難しいため、「自宅で数日過ごせる家か」が基準です。</li>
+        <li>耐震等級と地盤調査は必須です。擁壁のある土地は、擁壁の状態と修繕費用の負担を契約前に確認します。</li>
+        <li>水・食料・猫の餌とトイレ用品の備蓄、停電時の暑さ寒さ対策まで含めて設計してください。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.2rem;margin:30px 0 14px">土地候補ランキング</h3>
+  <div class="area-grid">
+    <article class="area">
+      <span class="tag">土地候補1 本命 ― 駅近×小さい土地×価格のバランス</span>
+      <h3>庚午北・古江東町・古江西町・高須2丁目（西区・広電宮島線）</h3>
+      <p>電停徒歩2〜8分の小さい土地が実際に流通している範囲です。紙屋町・八丁堀へ直通で買い物も揃い、<strong>駅近×小さい土地×価格のバランスで本命</strong>です。坪単価は概ね45〜98万円と幅があり、平坦部は浸水想定の個別確認が必須です。</p>
+      <ul>
+        <li><b>庚午北3：</b>高須電停徒歩5分、115.71㎡（35.0坪）<b>3,150万円</b>（坪約90万円）、建築条件なし更地、建ぺい率60％・容積率200％（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz121588698.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。35坪なら1階完結型＋2階が合います。</li>
+        <li><b>古江西町：</b>古江電停徒歩8分、79.34㎡（24.0坪）<b>1,780万円</b>（坪約74万円。1,980万円の掲載もあり、価格は要再確認）、建築条件なし更地（<a href="https://house.goo.ne.jp/buy/la/detail/1/34104/080Z77664526/177921001/x1080Z77664526.html" target="_blank" rel="noopener">goo住宅掲載例</a>）。狭小地で、駐車場と庭はほぼ取れません。</li>
+        <li><b>古江東町：</b>古江電停徒歩8〜9分、154.89㎡（46.9坪）<b>2,180万円</b>（坪約47万円）、建築条件なし（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz178417514.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。46.9坪あれば平屋25坪＋駐車場＋小庭が狙えます。ただし掲載にはセットバックの記載があり、有効面積の確認が必要です。</li>
+        <li><b>高須2丁目：</b>高須電停徒歩2分、122.89㎡（37.2坪）<b>3,625万円</b>（坪約98万円）、建築条件なし整形地（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz175691290.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。電停最接近の代わりに坪単価は高めです。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>同じ範囲でも坪単価が2倍以上違うため、価格差の理由（接道・セットバック・浸水想定・形状）を土地ごとに確認してください。平坦で電停に近いほど浸水想定に入りやすいので、床を高くする設計とセットで検討します。</div>
+    </article>
+    <article class="area">
+      <span class="tag">土地候補2 土地が安く広い・買い物は最強</span>
+      <h3>井口1・3丁目（西区・JR新井口／広電井口）</h3>
+      <p>土地が安く広く、JR新井口駅から広島駅まで約12分、駅直結のアルパークで買い物が完結します。<strong>買い物の便利さは候補中最強</strong>です。平坦な低地のため浸水確認が前提で、床を高くする設計とセットになります。</p>
+      <ul>
+        <li><b>井口1丁目：</b>新井口駅徒歩6分、135.53㎡（41.0坪）<b>3,270万円</b>（坪79.8万円）、建築条件なし更地、アルパーク徒歩圏（<a href="https://www.homes.co.jp/tochi/hiroshima/hiroshima_nishi-city/38C7347D01-town/list/" target="_blank" rel="noopener">ホームズ掲載一覧の例</a>）。41坪なら平屋20坪前後＋駐車場、または1階完結型が合います。</li>
+        <li><b>井口1丁目：</b>新井口駅徒歩11分・井口電停徒歩10分、117.26㎡（35.5坪）<b>2,480万円</b>（坪約70万円）、建築条件なし（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz121958731.html?utm_source=facebook&utm_medium=display&utm_campaign=02_retargeting&vos=ab3211fabkrm206000000zzz_00000000000003" target="_blank" rel="noopener">SUUMO掲載例</a>）。</li>
+        <li><b>井口3丁目：</b>井口電停徒歩8分、125.97㎡（38.1坪）<b>2,490万円</b>（坪65.4万円。2,390万円の掲載もあり、価格は要再確認）、建築条件なし更地（<a href="https://www.homes.co.jp/tochi/b-1416420011792/" target="_blank" rel="noopener">ホームズ掲載例</a>）。建ぺい率50％・容積率100％のため、38坪でも平屋は19坪までで、1階完結型の2階建て向きです。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>井口台・鈴が峰の上部はバス・坂が前提になるため優先度を下げ、駅・電停徒歩圏の井口1・3丁目に限定します。建ぺい率50％の区画では平屋の広さが制限される点に注意してください。</div>
+    </article>
+    <article class="area">
+      <span class="tag">土地候補3 広島駅に歩ける丘陵縁</span>
+      <h3>山根町・尾長西・光が丘（東区・広島駅北の丘陵縁）</h3>
+      <p><strong>広島駅に歩ける距離で土地が買える数少ない範囲</strong>です。ただし坂の勾配と土砂災害警戒区域の個別確認が必須で、安い土地ほど理由を確認してください。</p>
+      <ul>
+        <li><b>山根町：</b>広島駅徒歩14分、112.43㎡（34.0坪）<b>2,980万円</b>（坪87.7万円。2,880万円の掲載もあり、価格は要再確認）、建築条件なし（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz121507005.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。私道の共有持分があるため、接道と負担の確認が必要です。</li>
+        <li><b>尾長西1丁目：</b>矢賀駅・広島駅とも徒歩17分、138.7㎡（42.0坪）<b>3,980万円</b>（坪94.9万円）、建築条件なし（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz121589153.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。42坪で平屋も狙えますが、徒歩17分は駅近の目安（15分）を超えます。</li>
+        <li><b>光が丘：</b>広島駅徒歩12〜15分、231.3㎡（70.0坪）<b>4,350万円</b>（坪62.2万円）（<a href="https://www.athome.co.jp/tochi/6976614685/?DOWN=8&SEARCHDIV=2&RECOFLG=1&sref=member_rec" target="_blank" rel="noopener">アットホーム掲載例</a>）。ただしこの掲載には<b>土砂災害特別警戒区域</b>の記載があり、この例自体は避けるか、区域との位置関係を厳密に確認すべき土地です。安さの理由を確認する典型例として挙げます。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>広島駅徒歩圏という一点で候補に残りますが、坂の勾配を実際に歩いて確かめることと、警戒区域・擁壁の確認が条件です。買い物帰りの上り坂を70代の日常として想定してください。</div>
+    </article>
+    <article class="area">
+      <span class="tag">土地候補4 中心部最接近・ただし狭小高額が中心</span>
+      <h3>比治山本町（南区・比治山麓）</h3>
+      <p>中心部に最も近く、電停徒歩圏の土地が出る範囲です。ただし段原・比治山町側は坪160万円超と高く、15〜27坪の狭小地が中心で平屋には向きません。安い区画は斜面・接道・警戒区域の確認が前提です。</p>
+      <ul>
+        <li><b>比治山本町：</b>比治山橋電停徒歩5分、141.58㎡（42.8坪）<b>2,950万円</b>（坪約69万円）、建築条件なし、解体更地渡し（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz122228577.html?utm_source=facebook&utm_medium=display&utm_campaign=02_retargeting&vos=ab3211fabkrm206000000zzz_00000000000003" target="_blank" rel="noopener">SUUMO掲載例</a>）。私道負担4.66㎡があり、有効面積は約132㎡とされています。42.8坪・建ぺい率60％なら建築面積25.7坪までで、駐車場を入れると平屋25坪は厳しく、1階完結型か平屋20坪前後が現実的です。</li>
+        <li><b>狭小地の例：</b>比治山本町、南区役所前電停徒歩3分、59.0㎡（17.8坪）<b>2,860万円</b>（坪160.3万円）（<a href="https://www.athome.co.jp/tochi/1061796298/" target="_blank" rel="noopener">アットホーム掲載例</a>）。中心部に近いほど坪単価が跳ね上がる例です。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>比治山麓は麓の平坦部が浸水、斜面が土砂という境目です。安い区画ほど接道・斜面・警戒区域を確認し、土地値＋建築費の総額で他の候補と比べてください。</div>
+    </article>
+    <article class="area alt">
+      <span class="tag">土地候補5 流通は多いが駅徒歩圏を外れる</span>
+      <h3>牛田旭2丁目（東区・アストラムライン牛田）</h3>
+      <p>土地の流通は多い範囲ですが、牛田駅徒歩17〜18分の区画が中心で、駅近の目安（15分）を外れるため、新築前提でも優先度は下です。</p>
+      <ul>
+        <li><b>牛田旭2丁目：</b>牛田駅徒歩17分、136.9〜149.1㎡（41.4〜45.1坪）<b>3,380〜4,280万円</b>、建築条件なし（<a href="https://suumo.jp/tochi/__JJ_JJ010FJ100_arz1080z2bsz1030z2ncz122069069.html?utm_source=facebook&utm_medium=display&utm_campaign=02_retargeting&vos=ab3211fabkrm206000000zzz_00000000000003" target="_blank" rel="noopener">SUUMO掲載例</a>）。45坪前後あれば平屋25坪＋駐車場＋小庭が狙える広さです。</li>
+        <li>スーパーは徒歩圏にありますが、駅まではバス前提になりやすく、土砂災害警戒区域の確認も必要です。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>「平屋の広さ」を駅近より優先する場合の候補です。駅徒歩15分以内を守るなら、候補1〜3が上になります。</div>
+    </article>
+    <article class="area alt">
+      <span class="tag">新築候補地からは除外／優先度低め</span>
+      <h3>二葉の里・光町／西風新都・大塚</h3>
+      <p><b>二葉の里・光町は新築候補地から除外</b>します。土地は坪218万円水準で、35坪でも土地だけで7,600万円超となり、小さな戸建ての現実帯を超えます。このエリアはペット可マンションの候補としてのみ残します（第3節）。</p>
+      <ul>
+        <li><b>西風新都・大塚</b>は土地が買いやすく災害にも強い一方、中心部までアストラムラインで約35分かかるため、駅近・便利さを最優先する今回の順位では優先度が下です。災害の強さを最優先に切り替えるなら本命に戻ります（第3節）。</li>
+        <li>己斐東・己斐の斜面側も、駅まで徒歩20分超・バス前提の範囲が多く、土地候補としては優先度を下げます。</li>
+      </ul>
+      <div class="detached"><b>見方：</b>除外は「住む場所として悪い」という意味ではありません。二葉の里・光町はマンション、西風新都は災害最優先の場合、という形で残しています。</div>
+    </article>
+  </div>
+
+  <div class="checklist" style="margin-top:22px">
+    <ul>
+      <li><b>接道幅員とセットバック</b><span>前面道路が4m未満ならセットバックで有効面積が減ります。掲載面積ではなく「建てられる有効面積」で平屋／1階完結型が入るか確認してください。</span></li>
+      <li><b>私道負担</b><span>私道の共有持分の有無、通行・掘削の承諾、将来の修繕負担。山根町の例のように共有持分がある土地は、権利関係を契約前に確認します。</span></li>
+      <li><b>建ぺい率・容積率と北側斜線</b><span>建ぺい率50％の地域では平屋の広さが制限されます。北側斜線・日影規制で2階の形が制限される場合もあります。</span></li>
+      <li><b>擁壁の有無と状態</b><span>丘陵地・斜面の土地は擁壁修繕が高額になります。誰の擁壁か、検査済証の有無、修繕費用の負担を確認してください。</span></li>
+      <li><b>地盤改良費</b><span>地盤調査の結果次第で80〜150万円の上振れがあります。総額試算に予備費として入れておいてください。</span></li>
+      <li><b>上下水道・都市ガスの引込</b><span>引込の有無と費用、浄化槽が必要かどうか。給排水の引込がない土地は追加費用がかかります。</span></li>
+      <li><b>建築条件の有無</b><span>建築条件付き土地は、指定の建築会社で一定期間内に請負契約を結ぶことが条件です。自由に建築会社を選びたい場合は「建築条件なし」を優先してください。</span></li>
+      <li><b>古家付きなら解体費</b><span>解体費と、解体後の地盤・境界の確認。更地渡しか現況渡しかで総額が変わります。</span></li>
+      <li><b>ハザード4点の個別確認</b><span>①洪水 ②高潮・津波 ③土砂災害警戒区域・特別警戒区域 ④大規模盛土造成地を、<a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">重ねるハザードマップ</a>で住所ごとに確認し、液状化の傾向、標高、駅・電停までの勾配も現地で歩いて確かめてください。</span></li>
+    </ul>
+  </div>
+  <p class="tbl-note">土地の売出例は2026年12月時点の掲載例で、要再確認、個別物件の推奨ではありません。同じ土地でも掲載サイトや時期で価格が違う例がありました。契約前には最新の掲載・重要事項説明で、価格・面積・接道・災害リスクを必ず確認してください。</p>
+</section>
+
+<section id="areas">
+  <div class="sec-head"><span class="no">3</span><h2>参考 ― マンション／中古戸建てを含むエリア候補（駅近・便利さ順）</h2></div>
+  <p class="sec-note">新築する土地の候補は<a href="#land">第2節</a>が本命です。ここでは、ペット可マンションや中古戸建てまで含めたエリア候補を、比較・代替として残しています。<strong>最優先条件は「駅に近くて便利」です。</strong>目安は<strong>駅・電停まで徒歩10分前後（長くても15分）、買い物・病院も徒歩圏</strong>。この基準で順位を組み替え、バス前提・車前提のエリアは理由を明記して優先度を下げました。あわせて洪水・高潮・津波の浸水想定、土砂災害警戒区域、大規模盛土、液状化、坂の勾配は物件ごとに確認します。以下は「探し始めるエリア」であって、エリア全体が安全という意味ではありません。各エリアに<strong>駅徒歩圏の売出例・価格感・向き不向き</strong>を併記しました（売出例はいずれも2026年12月時点・要再確認、個別物件の推奨ではありません）。同じ町内でも低地と斜面で想定が変わるため、<strong>物件ごとに重ねるハザードマップで4点（洪水・高潮／津波・土砂・盛土）確認が必須</strong>です。</p>
+  <div class="axis" style="margin:0 0 20px">
+    <p><strong>駅近の代償：</strong>駅に近いほど平坦な低地＝浸水想定に入りやすく、土地値も上がります。<strong>「駅徒歩10分・浸水想定外・土砂警戒外・平坦」の4条件が重なる物件は希少</strong>で、どれを緩めるかが選択になります。優先順位の提案は、<strong>浸水は上層階マンション／止水対策で下げられるが、坂と駅距離は後から変えられない</strong>、という視点です。戸建て（平屋／1階完結）では上層階で逃げられない分、浸水想定の深さそのものをより厳しく見てください。</p>
+    <p style="margin-top:10px"><strong>順位の概要：</strong>①タイ 二葉の里・光町（JR広島駅北側）／庚午・高須・古江（広電宮島線）③段原・比治山麓（広電皆実線）④新井口・井口（JR＋広電）⑤牛田旭・山根町・尾長（アストラム牛田／JR広島・矢賀）⑥己斐東・己斐（JR西広島／広電己斐）⑦西風新都・大塚（大塚駅徒歩圏に限定）。<strong>便利さ優先なら二葉の里・光町が1位タイ、災害の低さまで含めると庚午側が上</strong>という整理です。</p>
+  </div>
+  <div class="area-grid">
+    <article class="area">
+      <span class="tag">候補1タイ 駅近・便利さは最上位クラス</span>
+      <h3>二葉の里・光町（東区・JR広島駅北側）</h3>
+      <p><strong>結論：駅近・便利さでは最上位クラスです。ただし戸建てではなく、ペット可マンションの上層階が前提で、災害は建物対策で下げるタイプ</strong>です。便利さ優先なら庚午・高須・古江と並ぶ<strong>1位タイ</strong>、災害の低さまで含めると庚午側が上、という位置づけにします。</p>
+      <ul>
+        <li><strong>便利さ：</strong>JR広島駅まで徒歩5〜10分圏で、<a href="https://www.izumi.jp/tenpo/hutabanosato" target="_blank" rel="noopener">ゆめマート二葉の里</a>、駅ビル・南口の商業施設も徒歩圏です。坂がほぼない平坦な日常動線は、70代以降に大きな利点です。</li>
+        <li><strong>医療は将来さらに強くなります：</strong>二葉の里3丁目に、県立広島病院・県立二葉の里病院・中電病院等を統合した<strong>1,000床規模の新病院が2030年度開院予定</strong>です。県は用地について、南海トラフ地震時に津波浸水のおそれがない立地と説明しています（<a href="https://www.pref.hiroshima.lg.jp/site/koudoiryou-jinzai/shinbyouin-gaiyou.html" target="_blank" rel="noopener">広島県 新病院の概要</a>）。ただしこれは新病院用地の説明で、周辺住宅すべてが浸水想定外という意味ではありません。</li>
+        <li><strong>ペット可マンションの実例（2026年12月時点の売出例・要再確認）：</strong>光町2「フローレンス光町グランドアーク」は広島駅徒歩9〜11分・93.75㎡・12階<b>5,590万円</b>で「犬または猫いずれか2匹迄」と明記（<a href="https://suumo.jp/chukomansion/__JJ_JJ010FJ100_arz1080z2bsz1011z2ncz120326781.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。二葉の里1「コープ野村二葉の里」は広島駅徒歩10分・61.89㎡3LDKリノベ済<b>2,398万円</b>・ペット可（細則あり、2匹可否は要確認）（<a href="https://suumo.jp/chukomansion/__JJ_JJ010FJ100_arz1080z2bsz1011z2ncz121637220.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。二葉の里3「クラース二葉の里テラス」は徒歩10分・91.01㎡・<b>8,480万円</b>・ペット飼育可（規約有）、光町2「ザ・プレイス広島」は徒歩5分・80.18㎡・<b>9,480万円</b>・ペット相談可（<a href="https://suumo.jp/chukomansion/__JJ_JJ010FJ100_arz1080z2bsz1011z2ncz120563932.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）。価格帯は築古リノベ約2,400万円〜新築約9,500万円と幅が大きく、<strong>候補エリア中では最高水準</strong>です。</li>
+        <li><strong>その他の注意：</strong>駅近ゆえの騒音・人通り、駐車場代の高さや機械式駐車場、再開発・新病院工事が2030年頃まで続く騒音と交通変化。反面、駅徒歩圏のため資産価値は下がりにくい立地です。</li>
+      </ul>
+      <div class="haz" style="background:var(--warm-bg);border-radius:10px;padding:13px 16px;margin:14px 0">
+        <b style="color:var(--warm)">災害 ― 南の平坦部は水、北の斜面は土砂：</b>
+        <ul>
+          <li>三角州・海岸低地で液状化しやすい地形です。光町には1919年の浸水記録もあります。二葉の里2丁目は想定最大規模の洪水で町の約42％が浸水想定に入ります（0.5〜3mが27％、3〜5mが14％、5〜10mが1％。<a href="https://hazard-db.com/hiroshima/34102/futabanosatonichoume/" target="_blank" rel="noopener">ハザードDB 二葉の里二丁目</a>）。北側の二葉山麓には急傾斜地の警戒区域がかかります。</li>
+          <li>対策は立地で避けるのではなく<strong>建物で下げる</strong>ことです：<strong>3階以上、できれば5階以上</strong>、止水板・非常用発電の有無と設置階、管理組合の防災備蓄、エレベーター停止時に階段で移動できる階数かを確認します。</li>
+          <li><strong>猫2匹を連れての避難は難しいため、「自宅で籠城できる建物か」が選定基準になります。</strong>水・食料・猫の餌とトイレ用品の備蓄スペース、停電時の暑さ寒さ対策まで含めて見てください。</li>
+        </ul>
+      </div>
+      <div class="detached"><b>戸建て：</b>現実的な候補にはなりません。光町は住宅のうち一戸建てが2％しかなく、地価公示は坪218万円水準です（<a href="https://crestia.jp/area/hiroshima/hiroshima-shi-higashi-ku/hikarimachi" target="_blank" rel="noopener">光町の不動産価格・生活環境データ</a>）。このエリアを選ぶなら、形は<strong>ペット可マンション上層階に一本化</strong>されます。戸建て（平屋／1階完結）を残したい場合は、庚午・高須・古江など他の候補が上になります。</div>
+    </article>
+    <article class="area">
+      <span class="tag">候補1タイ 駅近×便利×災害バランスの本命</span>
+      <h3>庚午・高須・古江（西区・広電宮島線）</h3>
+      <p>広電宮島線の電停徒歩圏に戸建て・マンションとも流通があり、紙屋町・八丁堀へ直通、買い物も揃います。<strong>駅近×便利の本命</strong>です。高須駅周辺はスーパーや病院、公園が点在する住宅街と紹介されています（<a href="https://www.athome.co.jp/town-library/hiroshima/takasu-st/" target="_blank" rel="noopener">アットホーム 高須駅周辺</a>）。</p>
+      <ul>
+        <li><strong>電停徒歩圏の例：</strong>庚午中3の2LDK・1995年築・古江電停徒歩6分が3,240万円、庚午北1の6LDK・2005年築・東高須徒歩6分が6,500万円（詳細は下の戸建て欄）。</li>
+        <li>低地部には浸水想定があるため、電停に近い平坦部ほど<strong>浸水確認が必須</strong>です。丘陵側・緩斜面は坂と土砂警戒区域の確認と引き換えになります。</li>
+        <li>実例として庚午南に、2023年築・2SLDK・64.18㎡・ペット2匹まで可（小型に限る）・4,800万円の売出例がありました（<a href="https://suumo.jp/ms/chuko/hiroshima/sc_hiroshimashinishi/nc_22320015/" target="_blank" rel="noopener">SUUMO掲載例</a>、2026年12月時点・要再確認）。</li>
+        <li>坂の勾配と土砂災害警戒区域・盛土の確認が必須。電停まで下り坂か平坦な立地を狙います。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>流通は多いエリアです。売出例として、庚午中3の2LDK・1995年築・古江電停徒歩6分が<b>3,240万円</b>（<a href="https://www.rehouse.co.jp/buy/kodate/bkdetail/F8BAUA0D/" target="_blank" rel="noopener">三井のリハウス掲載例</a>）、庚午北1の6LDK・2005年築・東高須徒歩6分が<b>6,500万円</b>、高須2の平屋1SLDK・土地約100坪が<b>9,300万円</b>（<a href="https://www.athome.co.jp/kodate/1150720737/" target="_blank" rel="noopener">アットホーム掲載例</a>。価格は土地値が主です）。駅近平坦部は浸水確認、丘陵側は坂・警戒区域確認が条件で、平屋は希少な分だけ高額になりがちです。いずれも2026年12月時点の売出例・要再確認。</div>
+    </article>
+    <article class="area">
+      <span class="tag">候補3 便利さ上位・中心部最接近</span>
+      <h3>段原・比治山麓（南区・広電皆実線）</h3>
+      <p>中心部に最も近く、<strong>便利さでは最上位</strong>の候補です。電停徒歩圏の戸建て例として、比治山下徒歩4分・4DK・1983年築が5,800万円、比治山橋徒歩7分・5LDK・1989年築が4,380万円あります（詳細は下の戸建て欄）。課題は価格の高さと築古です。高台候補でもあります。比治山公園周辺には標高18m前後で洪水・高潮・土砂とも想定区域外とされる地点があります（<a href="https://map.tokyofengshui.com/fengshui/%E5%BA%83%E5%B3%B6%E7%9C%8C/%E5%BA%83%E5%B3%B6%E5%B8%82%E5%8D%97%E5%8C%BA/%E6%AF%94%E6%B2%BB%E5%B1%B1%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">地点データの例</a>）。</p>
+      <ul>
+        <li>一方、比治山周辺には急傾斜地崩壊に関する警戒区域の指定もあります（<a href="https://www.pref.hiroshima.lg.jp/soshiki/100/keikaikuiki20230622.html" target="_blank" rel="noopener">広島県 土砂災害警戒区域等の指定</a>）。麓の平坦部は浸水、斜面は土砂、という境目を物件ごとに確認します。</li>
+        <li>価格は高めになりやすく、電停・バスまでの坂とのバランスが論点です。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>少なく、高額です。売出例として、比治山町4DK・1983年築・比治山下徒歩4分が<b>5,800万円</b>（<a href="https://suumo.jp/chukoikkodate/__JJ_JJ010FJ100_arz1080z2bsz1021z2ncz178985662.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）、比治山本町5LDK・1989年築RC3階建・比治山橋徒歩7分が<b>4,380万円</b>（<a href="https://house.goo.ne.jp/buy/uh/detail/1/34103/080Z22253444/086506000/x1080Z22253444.html" target="_blank" rel="noopener">goo住宅掲載例</a>）。都心近接の土地値が価格を押し上げ、築古・階段が課題です。建て替え前提なら「土地として見る」視点（解体費・建築費込みの総額）も必要になります。2026年12月時点の売出例・要再確認。</div>
+    </article>
+    <article class="area">
+      <span class="tag">候補4 駅近・アルパーク徒歩圏</span>
+      <h3>新井口・井口（西区・JR＋広電）</h3>
+      <p>JR新井口駅から広島駅まで約12分、駅直結のアルパークで買い物が完結します。<strong>駅近の井口・草津側を前面</strong>に置く候補です。</p>
+      <ul>
+        <li><strong>駅徒歩圏の例：</strong>井口1の5DK・1979年築が<b>2,700万円</b>（新井口駅徒歩4分、<a href="https://www.athome.co.jp/kodate/6986445278/?DOWN=2&BKLISTID=002LPC&SEARCHDIV=1&sref=list_simple&SPCD=20150400006202" target="_blank" rel="noopener">アットホーム掲載例</a>）、井口1の5DK・1963年築が<b>1,500万円</b>（新井口駅徒歩8分、<a href="https://house.goo.ne.jp/buy/uh/detail/1/34104/080Z22026580/106642001/x1080Z22026580.html" target="_blank" rel="noopener">goo住宅掲載例</a>）。後者は築63年で、建て替え前提の土地値として見る例です。いずれも2026年12月時点の売出例・要再確認。</li>
+        <li><strong>優先度を下げる範囲：</strong>井口台・鈴が峰の上部は丘陵地の計画住宅地で、駅へはバス・坂が前提になるため、駅近条件では優先度を下げます（下の戸建て欄の例はその範囲です）。</li>
+      </ul>
+      <ul>
+        <li>井口台・鈴が峰側は水害に強い一方、駅から住宅地へは坂・バスが前提です。駅近を取るなら井口・草津側の平坦部が対象になります。</li>
+        <li>駅近の平坦部は浸水想定の確認が必要です。「駅近＝平坦＝低地」の落とし穴に注意してください。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>計画住宅地で敷地が広く、戸建て向きのエリアです。売出例として、井口鈴が台1の6LDK・2000年築・土地238.68㎡が<b>4,280万円</b>（<a href="https://suumo.jp/chukoikkodate/__JJ_JJ010FJ100_arz1080z2bsz1021z2ncz121838389.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO掲載例</a>）、井口台3の5LDK・1989年築リフォーム済が<b>3,280万円</b>（<a href="https://house.goo.ne.jp/buy/uh/detail/1/34104/080Z20892033/169224001/x1080Z20892033.html" target="_blank" rel="noopener">goo住宅掲載例</a>）、井口台3の4LDK+Sリフォーム済が<b>3,599万円</b>（<a href="https://house.goo.ne.jp/buy/uh/detail/1/34104/080Z22308333/086506000/x1080Z22308333.html" target="_blank" rel="noopener">goo住宅掲載例</a>）。駅へはバス・坂が前提で、車があるうちは快適です。大きな家は1階完結にできる間取りかを確認してください。2026年12月時点の売出例・要再確認。</div>
+    </article>
+    <article class="area">
+      <span class="tag">候補5 駅徒歩15分前後なら候補入り</span>
+      <h3>牛田旭・山根町・尾長（東区）</h3>
+      <p>広島駅北側で、アストラムライン牛田駅やフジグラン広島が生活圏になります。駅徒歩10分前後の物件は少ないものの、<strong>徒歩15分前後なら候補に入る</strong>エリアです。</p>
+      <ul>
+        <li><strong>駅徒歩圏の例：</strong>牛田旭2の4SLDK・2025年築が<b>4,598万円</b>（牛田駅徒歩14分、<a href="https://house.ocn.ne.jp/sp/ikkodate/area_hiroshima/34102/007.html" target="_blank" rel="noopener">goo住宅 掲載一覧</a>）、山根町の4LDK・2025年築が<b>4,180万円</b>（JR広島駅徒歩14分、スーパー・クリニック徒歩10分、<a href="https://www.athome.co.jp/kodate/1149637111" target="_blank" rel="noopener">アットホーム掲載例</a>）、尾長東1の4LDK・2006年築が<b>3,999万円</b>（JR矢賀駅徒歩14分・広島駅徒歩19分、<a href="https://house.ocn.ne.jp/sp/ikkodate/special/3005/ensen/620/6620440.html" target="_blank" rel="noopener">goo住宅 掲載一覧</a>）。いずれも2026年12月時点の売出例・要再確認。</li>
+        <li><strong>優先度を下げる範囲：</strong>牛田東・牛田早稲田の上部はバス前提になりやすく、土砂災害警戒区域も広いため、駅近条件では優先度を下げます。</li>
+      </ul>
+      <ul>
+        <li>牛田早稲田方面は土砂災害警戒区域が広く、牛田旭・牛田東にも急傾斜地崩壊の警戒区域指定があります（<a href="https://www.pref.hiroshima.lg.jp/soumu/soumu/kenpo/pdf501/09gatsu/071/20190912050624.pdf" target="_blank" rel="noopener">広島県告示の例</a>）。<strong>上の団地は避け、警戒区域外の緩斜面に限定</strong>してください。</li>
+        <li>駅周辺の低地は浸水想定が残るため、標高と浸水深を物件ごとに確認します。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>売出例として、牛田旭2の5LDK・2005年築が<b>2,980万円</b>（<a href="https://www.athome.co.jp/kodate/6985655036" target="_blank" rel="noopener">アットホーム掲載例</a>）、牛田東4「牛田台」の4LDKが<b>3,680万円</b>（広島駅からバス19分＋徒歩4分）などがあります。<strong>教訓：</strong>牛田東2の1,500万円のような安い物件には、土砂災害特別警戒区域に触れるものがあります（<a href="https://www.athome.co.jp/kodate/6991574636/" target="_blank" rel="noopener">アットホーム掲載例</a>）。安さの理由（警戒区域・接道・再建築可否）の確認が必須です。駅徒歩圏の戸建ては少なく、バス前提になりやすいエリアです。2026年12月時点の売出例・要再確認。</div>
+    </article>
+    <article class="area">
+      <span class="tag">候補6 平屋の希少性で残す</span>
+      <h3>己斐東・己斐（西区・JR西広島／広電己斐）</h3>
+      <p>JR西広島駅・広電西広島（己斐）が玄関口です。駅周辺は標高約3.9mで洪水浸水想定3〜5mとされる一方、斜面側の住宅地では水害を避けられます（<a href="https://eki-shinsui.com/eki/008027/" target="_blank" rel="noopener">西広島駅周辺の浸水データ例</a>）。</p>
+      <ul>
+        <li>己斐東2の新築平屋は西広島駅徒歩16分で、駅近の目安（15分）をやや超えますが、<strong>平屋の希少性で候補に残します</strong>。</li>
+        <li><strong>優先度を下げる範囲：</strong>己斐上の上部は駅まで徒歩20〜36分・バス前提になるため、駅近条件では優先度を下げます。坂の勾配が70代の日常に合うか、買い物帰りの上り坂を想定して歩いてください。</li>
+        <li>斜面では土砂災害警戒区域と大規模盛土の確認も必須です。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>売出例として、己斐上2の3SLDK・積水ハウス施工・西広島駅徒歩20分が<b>2,500万円</b>（<a href="https://sumusite.sekisuihouse.co.jp/chushikoku/kodate/detail/C60010058666/" target="_blank" rel="noopener">積水ハウス不動産掲載例</a>）、己斐上5の高台4LDK+2Sが<b>2,630万円</b>（己斐団地電停徒歩1分）など、斜面側は価格が抑えられます。注目例は己斐東2の<b>新築平屋4LDK・土地212.59㎡・西広島駅徒歩16分で4,330万円</b>（<a href="https://suumo.jp/ikkodate/__JJ_JJ010FJ100_arz1080z2bsz1020z2ncz121350845.html" target="_blank" rel="noopener">SUUMO掲載例</a>）で、「新築平屋」が現実の選択肢にある証拠です。斜面の勾配と警戒区域確認が条件になります。2026年12月時点の売出例・要再確認。</div>
+    </article>
+    <article class="area alt">
+      <span class="tag">候補7 大塚駅徒歩圏に限定</span>
+      <h3>西風新都・大塚（安佐南区）― 大塚駅徒歩圏に限定</h3>
+      <p>西風新都は標高概ね60m以上で、デルタ市街地に比べて津波・高潮等の影響を受けにくく、市も防災拠点の代替機能を検討する位置づけを示しています（<a href="https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/013/480/55463.pdf" target="_blank" rel="noopener">広島市 西風新都推進計画資料</a>）。アストラムラインで本通まで約35分、商業施設も充実しています。</p>
+      <ul>
+        <li><strong>駅近条件では「大塚駅徒歩圏に限定」</strong>して候補に残します。例として大塚西1の4LDK・2024年築が<b>4,480万円</b>（アストラムライン大塚駅徒歩14分、<a href="https://suumo.jp/chukoikkodate/hiroshima/sc_hiroshimashiasaminami/nc_22037287/" target="_blank" rel="noopener">SUUMO掲載例</a>、2026年12月時点・要再確認）があります。</li>
+        <li><strong>優先度を下げる範囲：</strong>こころ（石内北）側は駅へバス14〜16分・スーパー徒歩17分超とバス／車前提のため、駅近条件では優先度を下げます。中心部まではアストラムラインで本通まで約35分という距離も、便利さの面では不利です。中心部より2〜3℃寒く雪・凍結もあります。</li>
+        <li>災害の強さは維持しますが、駅近・便利さを最優先にする今回の順位では最下位です。災害最優先に切り替えるなら本命に戻ります。</li>
+      </ul>
+      <div class="detached"><b>戸建て：</b>築浅戸建てが3,000万円台で出るエリアです。売出例として、こころ（佐伯区石内北2）の3LDK+S・2021年築・土地175.1㎡が<b>3,965万円</b>（<a href="https://www.rehouse.co.jp/buy/kodate/bkdetail/FV7ARA09/" target="_blank" rel="noopener">三井のリハウス掲載例</a>）、石内北1の4LDK・2015年築が<b>3,350万円</b>（<a href="https://www.athome.co.jp/kodate/1150974728/" target="_blank" rel="noopener">アットホーム掲載例</a>）。敷地50坪超が普通で、猫・庭には最適です。ただし大塚駅へバス14〜16分、スーパー徒歩17〜19分と車前提で、<strong>災害の強さと車返納後の生活が最大のトレードオフ</strong>になります。2026年12月時点の売出例・要再確認。</div>
+    </article>
+</div>
+  <div class="rep-summary" style="margin-top:18px">
+    <h3>参考 ― 中心部ペット可マンション（紙屋町・大手町・舟入など）</h3>
+    <p>猫2匹可の物件は中心部にも実在し、生活は最も便利です。例えば紙屋町東電停徒歩圏でペット可・1LDK・5,599万円の売出例がありました（<a href="https://realestate.yahoo.co.jp/used/mansion/detail_corp/b0025516576/" target="_blank" rel="noopener">Yahoo!不動産掲載例</a>、2026年12月時点・要再確認）。ただし三角州の浸水想定区域内であることが前提です。上層階で、非常用発電・止水対策・電気設備の設置階がしっかりした建物なら実害は下げられますが、「浸水想定外」を条件にするなら優先順位は下がります。便利さを取るか、浸水想定外を取るかの比較軸として残します。</p>
+    <h3 style="margin-top:20px">価格感の目安（売出例・物件の推奨ではありません）</h3>
+    <ul>
+      <li>庚午南：築浅2SLDK・64.18㎡・ペット2匹まで可 ― <b>4,800万円</b>（<a href="https://suumo.jp/ms/chuko/hiroshima/sc_hiroshimashinishi/nc_22320015/" target="_blank" rel="noopener">SUUMO</a>）</li>
+      <li>矢賀：ペット可3LDK・66.83㎡ ― <b>約3,290万円</b>（<a href="https://suumo.jp/chukomansion/__JJ_JJ010FJ100_arz1080z2bsz1011z2ncz121288857.html?vos=hrh211fabkfm102000000zzz" target="_blank" rel="noopener">SUUMO</a>）</li>
+      <li>紙屋町東：中心部ペット可1LDK ― <b>5,599万円</b>（<a href="https://realestate.yahoo.co.jp/used/mansion/detail_corp/b0025516576/" target="_blank" rel="noopener">Yahoo!不動産</a>）</li>
+    </ul>
+    <p>いずれも2026年12月時点の売出例で、成約価格ではありません。移住時期には相場が変わっているため、要再確認です。エリアで価格差が大きいことを示す程度に留めます。</p>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>持ち家の形 ― ペット可マンション（比較・代替）</h3>
+      <ul>
+        <li><b>規約確認が最重要：</b>猫2匹可か、体重・体長制限、共用部の移動方法（抱っこ／ケージ）、届出・飼育細則、将来の規約変更リスク。</li>
+        <li>エレベーター、段差の少なさ、浴室・トイレの広さなど、80代でも住めるバリアフリー性。</li>
+        <li>管理費・修繕積立金、長期修繕計画、大規模修繕の履歴と積立残高。</li>
+        <li>駅・電停徒歩圏なら、将来の売却・賃貸でも需要が見込めます。</li>
+        <li>猫向けに、脱走防止（玄関・窓・バルコニー）、爪とぎ・トイレ置場、上下運動の場所を確保できる間取りか。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>持ち家の形 ― 戸建て 平屋／1階完結型（新築が本命）</h3>
+      <ul>
+        <li><b>猫の自由度は最高</b>で、頭数制限も管理規約もありません。庭や日当たり、上下運動の場所を自由に作れます。</li>
+        <li><b>条件は平屋か1階完結型</b>（寝室・浴室・トイレが1階）。2階は猫の上下運動と来客・収納に回します。築古の大きな家（5〜6LDK）は安くても階段・掃除・維持費が負担で、リフォーム前提の総額で比較してください。</li>
+        <li>庭は<strong>完全室内飼い前提</strong>で、サンルーム／キャットラン（囲い付きテラス）なら外の空気も安全に楽しめます。脱走防止は玄関・窓・バルコニー／テラスの囲いまで含めて設計を。</li>
+        <li>維持管理（屋根・外壁・庭・擁壁・給排水）は自己責任です。業者に任せる費用も含めて考える必要があります。坂の上の戸建ては日常の出入りそのものが課題になるため、駅・買い物まで平坦か下り坂の立地が条件です。</li>
+        <li>将来の売却は立地次第で、駅徒歩圏かバス圏かで買い手の幅が大きく変わります。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>猫仕様の費用感（戸建ては自由に施工できる）</h3>
+      <ul>
+        <li>脱走防止ゲート・ペットドア：<b>3〜15万円</b>程度。</li>
+        <li>キャットウォーク：<b>10〜40万円</b>程度。例としてLIXIL「猫壁」セット（小）は取付け工事費込で19.36万円〜と公表されています（<a href="https://www.lixil.co.jp/lineup/s/catwall" target="_blank" rel="noopener">LIXIL 猫壁</a>、2026年12月時点・要再確認）。</li>
+        <li>床・壁のペット対応（傷・臭い対策）：<b>数十万円</b>程度。</li>
+        <li>全面ペット対応リフォーム：<b>100〜300万円</b>程度。サンルーム／キャットラン（囲い付きテラス）を足す場合は別途見積もりを。</li>
+        <li>マンションでは管理規約・管理組合の工事申請が前提になりますが、戸建てはその制約なく自由にできるのが最大の利点です。金額は目安で、範囲と壁・床の状態で変わります。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>15年総額の見方 ― マンション対戸建て</h3>
+      <ul>
+        <li><b>マンション：</b>管理費・修繕積立金が月2〜4万円かかる代わり、維持の手間は小さい形です。15年で管理費・積立金だけで360万〜720万円になります。</li>
+        <li><b>戸建て：</b>月額固定費は小さい代わり、10〜15年ごとに屋根・外壁で100〜200万円級の支出が来ます。庭・樹木の外注、擁壁修繕が重なるとさらに上振れます。</li>
+        <li>購入価格が同水準なら、<strong>15年総額で並べると大差ないことが多い</strong>のが実情です。固定資産税、火災保険、駐車場代（マンション）も含めて物件ごとに試算してください。</li>
+        <li>したがって決め手は金額よりも、<strong>「猫の自由度と庭」対「維持の手間と売却しやすさ」</strong>、そして坂・駅までの距離という日常の負担です。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="axis">
+    <p><strong>戸建て固有の確認項目：</strong>擁壁の状態と費用負担（丘陵地は擁壁修繕が高額）／前面道路の幅と勾配・車の出入り／土砂災害警戒・特別警戒区域と大規模盛土／耐震（1981年以前は旧耐震）／屋根・外壁の修繕履歴と次の周期／庭・樹木の維持を外注した場合の費用／固定資産税／将来の売却しやすさ（駅徒歩圏かバス圏か）／空き家になった場合の管理（子どもがいないため、施設移行後の売却・賃貸・解体の段取りを先に決める）。</p>
+    <p style="margin-top:10px"><strong>物件選びの必須チェック：</strong>①洪水浸水想定（想定最大規模）②高潮・津波浸水想定 ③土砂災害警戒区域・特別警戒区域 ④大規模盛土造成地 ― この4点を<a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">重ねるハザードマップ</a>で住所ごとに確認し、あわせて液状化の傾向、標高、駅・電停までの勾配、買い物・病院・動物病院までの距離を現地で歩いて確かめてください。重要事項説明でも災害リスクの説明を受けること。</p>
+  </div>
+</section>
+
+<section id="two-stage">
+  <div class="sec-head"><span class="no">4</span><h2>二段階プラン ― 猫と暮らす持ち家から、介護施設へ</h2></div>
+  <p class="sec-note">第一段階は猫2匹と暮らす小さな戸建て（新築）、第二段階は介護施設です。猫がいる間は施設移行が難しいため、持ち家に介護サービスを入れる期間を長めに想定し、移行は猫を見送った後、または持ち家では支えきれなくなった時点を目安にします。</p>
+  <div class="timeline" aria-label="二段階プランの流れ">
+    <div class="stage"><span class="when">段階0｜いま〜移住まで</span><b>エリアを歩いて、試して備える</b><p>候補エリアで試し暮らしをし、坂・買い物・病院・動物病院を実際に確認。猫の移動と預け先、身元保証・任意後見・死後事務の相談先も先に決めます。</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="stage"><span class="when">第一段階｜猫と暮らす持ち家</span><b>新築した小さな戸建てで長く暮らす</b><p>70歳過ぎに移住する頃、猫は12歳前後。訪問介護・訪問看護・家事代行・見守り・宅配食を組み合わせ、介護が必要になっても持ち家で支える期間を延ばします。</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="stage"><span class="when">第二段階｜介護施設へ</span><b>既存候補から選ぶ</b><p>グランダ、萬象園の介護棟、ほほえみエクセレント、ラヴィーレ平和大通り等。片方だけ先に移り、もう片方が持ち家に残る形も含みます。</p></div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>第一段階を長くするための設計</h3>
+      <ul>
+        <li><b>住まい：</b>段差が少なく、浴室・トイレに手すりを後付けできること。介護ベッドを置ける部屋、訪問介護の動線を想定した間取り。</li>
+        <li><b>サービス：</b>要介護認定、訪問介護・訪問看護、デイサービス、福祉用具レンタル、家事代行、見守り・緊急通報、宅配食の組み合わせを、元気なうちに地域包括支援センター等で把握しておく。</li>
+        <li><b>医療：</b>かかりつけ医、訪問診療に対応する医療機関、救急搬送先、薬局（配達可否）を確認。</li>
+        <li><b>猫の備え：</b>飼い主入院時の預け先（ペットシッター、動物病院、老猫ホーム）、餌・薬・かかりつけ動物病院の引き継ぎメモ、猫の医療費の備え、万一のときの引き取り手。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>第二段階へ移る目安</h3>
+      <ul>
+        <li>転倒や外出の億劫さが増えた／調理・掃除・服薬管理が難しくなった／認知症の症状で一人での留守番が難しくなった／片方の介護負担で、もう片方が疲弊し始めた、といった変化が重なってきたら検討を始めます。</li>
+        <li>猫がいる場合は、預け先・引き取り手が確保できるかも移行条件になります。猫の年齢と体調、飼い主の介護度を合わせて判断してください。</li>
+        <li>第二段階の候補は元気なうちに見学し、料金・空室・身元保証の条件を把握しておくと、移行時が慌ただしくなりません。施設比較は<a href="#compare">第5節以降</a>をご覧ください。</li>
+        <li>持ち家の売却・賃貸の時期は、第二段階の入居費用の原資と合わせて考えます。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sec-head"><span class="no">5</span><h2>第二段階の参考 ― 施設比較表</h2></div>
+  <p class="sec-note"><strong>ここから先は第二段階（介護が必要になった後）の参考です。</strong>第一段階は猫2匹と暮らす持ち家が前提で、以下の施設は猫がいる間の移行先にはなりません。施設は広島駅・中心部に近い順に並べています。夫婦2人で入居した場合の代表的なプランで比べています。介護保険の自己負担・医療費・日用品などの実費は別途です。評判は2026年12月13日時点で確認できた公開口コミの要約で、件数が少なく偏りやすいため、順位付けには使えません。詳細は各候補の「評判」欄をご覧ください。災害リスクの要約は、洪水浸水想定（想定最大規模）の町丁目単位の集計を中心に示しています。施設敷地そのものの浸水深とは異なる場合があるため、詳細と読み方は<a href="#hazard">第7節</a>をご覧ください。ペット列は2026年12月時点の公開情報です。「公開情報なし」は不可と断定するものではありませんが、原則不可の可能性が高く、要確認です。</p>
+  <div class="years" role="group" aria-label="総額目安の年数">
+    <span>総額目安（入居時費用＋月額の単純合計）：</span>
+    <button type="button" data-years="10" aria-pressed="false">10年</button>
+    <button type="button" data-years="15" aria-pressed="true">15年</button>
+    <button type="button" data-years="20" aria-pressed="false">20年</button>
+  </div>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>候補</th><th>類型・立地</th><th>広さ（夫婦想定）</th><th>入居時費用</th><th>夫婦の月額目安</th><th>介護への移行</th><th>償却期間</th><th>評判（要約）</th><th>災害リスク（要約）</th><th>ペット</th><th><span id="totalHead">15年</span>総額目安</th></tr>
+    </thead>
+    <tbody>
+      <tr data-init="2680" data-monthly="67.53">
+        <td class="name">メディカルホームグランダ<br>広島東荒神<span class="badge">第二段階候補</span><small>南区東荒神町</small></td>
+        <td data-label="類型・立地">住宅型有料老人ホーム<br>広島駅南口 徒歩7分</td>
+        <td data-label="広さ">2人部屋<br>40.3〜60.4㎡</td>
+        <td data-label="入居時費用">2,680万円<br><small>（40.3㎡・75歳以上対象の公表値）</small></td>
+        <td data-label="夫婦の月額目安">675,308円<br><small>（40.3㎡・2名利用）</small></td>
+        <td data-label="介護への移行">自立〜要介護5、24時間看護職員。住み替え不要</td>
+        <td data-label="償却期間">初期償却30%＋<br>60か月</td>
+        <td data-label="評判（要約）">みんなの介護 4.34点（件数表示なし）／Google集計とみられる情報では2.3点・3件。評価は未確定</td><td data-label="災害リスク（要約）">三角州の低地。東荒神町は全域が洪水3.0〜5.0m想定（想定最大規模）。土砂は区域外、液状化しやすい地形</td><td data-label="ペット"><strong>相談可・要確認</strong><br>ベネッセ公式FAQでは一部の居室で相談可。東荒神が該当するか未確認</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr data-init="30" data-monthly="34.1">
+        <td class="name">レガロ・ヴィータ京橋<span class="badge">駅徒歩4分</span><small>南区京橋町</small></td>
+        <td data-label="類型・立地">サービス付き高齢者向け住宅（64戸）<br>広島駅 徒歩4分</td>
+        <td data-label="広さ">18.01〜26.50㎡<br><small>夫婦同室には狭く2室前提</small></td>
+        <td data-label="入居時費用">敷金15万円/室<br><small>＋家賃・管理費の前払い分</small></td>
+        <td data-label="夫婦の月額目安">約17.05万〜17.55万円/人<br><small>2室で約34.1万〜35.1万円＋電気代（2024年4月料金表）</small></td>
+        <td data-label="介護への移行">公式FAQで終身（看取り）対応。要介護5・認知症の入居実績あり</td>
+        <td data-label="償却期間">なし（敷金方式）</td>
+        <td data-label="評判（要約）">公開口コミほぼなし。判断材料が乏しい</td><td data-label="災害リスク（要約）">京橋町内に洪水最大5.0〜10mの区域。ただし居室は6〜9階で、居室自体の浸水リスクは低い</td><td data-label="ペット">公開情報なし（原則不可の可能性が高く、要確認）</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr data-init="80" data-monthly="51.456">
+        <td class="name">ほほえみ有料老人ホーム<br>エクセレント<small>中区西平塚町</small></td>
+        <td data-label="類型・立地">介護付85室＋住宅型35名が同建物<br>広島駅から車で約5分</td>
+        <td data-label="広さ">夫婦部屋5室あり<br><small>（介護付）</small></td>
+        <td data-label="入居時費用">夫婦部屋 80万円<br><small>（一時金50万円＋敷金30万円）</small></td>
+        <td data-label="夫婦の月額目安">夫婦部屋 514,560円<br><small>一人部屋 266,190円</small></td>
+        <td data-label="介護への移行">概ね65歳以上・自立〜要介護。24時間看護師常駐（住宅型）</td>
+        <td data-label="償却期間">一時金は<br>24か月日割償却</td>
+        <td data-label="評判（要約）">ケアスル介護 4.8点だが1件のみ。第三者評価なし</td><td data-label="災害リスク（要約）">西平塚町は76%が洪水3.0〜5.0m想定。介護付居室は6〜10階（住宅型は3〜4階）</td><td data-label="ペット">公開情報なし（原則不可の可能性が高く、要確認）</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr data-init="1371" data-monthly="29">
+        <td class="name">広島萬象園<br>シルバーマンション<span class="badge">第二段階候補</span><small>中区羽衣町</small></td>
+        <td data-label="類型・立地">自立型シルバーマンション<br>街なか、バス便</td>
+        <td data-label="広さ">1LDK 41.0㎡〜<br>2LDK 61.2㎡</td>
+        <td data-label="入居時費用">1LDK 1,180.2万円<br>2LDK 1,371.3万円<br><small>（2人目 +420万円含む）</small></td>
+        <td data-label="夫婦の月額目安">約26万〜32万円<br><small>＋電気代実費</small></td>
+        <td data-label="介護への移行">同建物に介護付ホーム・グループホーム併設</td>
+        <td data-label="償却期間">初年度15%＋<br>15年（180か月）月割</td>
+        <td data-label="評判（要約）">Google集計とみられる情報で3.7点・21件／介護棟は3.86点・1件</td><td data-label="災害リスク（要約）">羽衣町は56%が洪水3.0〜5.0m、22%が0.5〜3.0m想定。シルバーマンションは5〜9階</td><td data-label="ペット">公開情報なし（原則不可の可能性が高く、要確認）</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr data-init="0" data-monthly="68.67">
+        <td class="name">SOMPOケア<br>ラヴィーレ平和大通り<small>西区都町</small></td>
+        <td data-label="類型・立地">介護付有料老人ホーム<br>西観音町電停 徒歩2分</td>
+        <td data-label="広さ">個室 28.3〜29.2㎡<br><small>夫婦同室は未確認</small></td>
+        <td data-label="入居時費用">0円（月払い）〜<br>756万円/人（前払い）<br><small>前払いは85歳以上・自立除く</small></td>
+        <td data-label="夫婦の月額目安">258,334〜363,334円/人<br><small>2室なら約51.7万〜72.7万円</small></td>
+        <td data-label="介護への移行">自立〜要介護5。介護付なので移行不要</td>
+        <td data-label="償却期間">前払いプランは<br>要確認</td>
+        <td data-label="評判（要約）">開設直後で口コミほぼなし（3.0点・2件）。他施設はばらつき大</td><td data-label="災害リスク（要約）">都町は65%が洪水3.0〜5.0m、35%が5.0〜10m想定と候補中もっとも深い。過去の浸水記録も複数</td><td data-label="ペット">当施設の公開情報なし（他施設に相談可の例あり。要確認）</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr data-init="36.3" data-monthly="31.55">
+        <td class="name">Sグラン高須<span class="badge warn">優先度低め</span><small>西区高須</small></td>
+        <td data-label="類型・立地">サービス付き高齢者向け住宅<br>高台、西広島駅からバス10分＋徒歩5分</td>
+        <td data-label="広さ">1LDK 47.65㎡<br><small>キッチン・浴室付き、夫婦入居可</small></td>
+        <td data-label="入居時費用">敷金 36.3万円<br><small>（家賃3か月分）</small></td>
+        <td data-label="夫婦の月額目安">約31.5万円（試算）<br><small>内訳は詳細参照</small></td>
+        <td data-label="介護への移行">24時間スタッフ常駐、デイサービス併設、看取り相談可</td>
+        <td data-label="償却期間">なし（敷金方式）</td>
+        <td data-label="評判（要約）">入居者インタビュー記事は好評（取材記事）。口コミ件数は乏しい</td><td data-label="災害リスク（要約）">標高約38mの高台で、洪水・高潮・津波の心配はほぼない唯一の候補。土砂警戒区域との関係は要確認</td><td data-label="ペット">公開情報なし（原則不可の可能性が高く、要確認）</td><td data-label="総額目安" class="total">—</td>
+      </tr>
+      <tr>
+        <td class="name">一般マンション／戸建て＋<br>外部サービス<small>第3節のエリア候補で、猫2匹と暮らす持ち家</small></td>
+        <td data-label="類型・立地">ペット可マンション、または平屋／1階完結型戸建てを購入<br>＋食事・家事・見守りの外部サービス</td>
+        <td data-label="広さ">物件次第<br><small>最も広く取れる</small></td>
+        <td data-label="入居時費用">物件次第</td>
+        <td data-label="夫婦の月額目安">家賃＋サービス料<br><small>自由度は最高</small></td>
+        <td data-label="介護への移行"><span class="badge warn">弱点</span>重度介護では転居が必要</td>
+        <td data-label="償却期間">—</td>
+        <td data-label="評判（要約）">評判の対象外（物件ごとに判断）</td><td data-label="災害リスク（要約）">中心部なら同じ三角州の水害リスク。3階以上の住戸と建物の浸水対策で選ぶ</td><td data-label="ペット"><strong>ペット可マンション／戸建てなら可</strong><br>確実に一緒に暮らせる選択肢。マンションは管理規約、戸建ては脱走防止を確認</td><td data-label="総額目安" class="total">物件次第</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">総額目安は代表プラン（萬象園は2LDK・月額29万円仮置き、ラヴィーレは月払い2室、レガロは2室）で、入居時費用＋月額×年数の単純合計です。退去時の返還金、介護保険の自己負担、料金改定は含みません。金額の大小だけでなく、「元気な年月にいくら払うか」を見るための目安です。</p>
+</section>
+
+<section id="details">
+  <div class="sec-head"><span class="no">6</span><h2>第二段階の参考 ― 各施設の詳細と弱み</h2></div>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">1</span><h3>メディカルホームグランダ広島東荒神</h3><span class="type">住宅型有料老人ホーム</span></div>
+    <p class="addr">広島市南区東荒神町4-23（JR広島駅南口 徒歩7分）／ベネッセスタイルケア、2024年10月開設</p>
+    <div class="facts">
+      <div class="fact"><b>入居対象</b>原則65歳以上、自立〜要介護5。保証人必要</div>
+      <div class="fact"><b>居室</b>20.1〜60.4㎡の10タイプ71室。夫婦向け2人部屋40.3〜60.4㎡（ミニキッチン・ユニットバス）</div>
+      <div class="fact"><b>代表料金</b>40.3㎡・2名利用・入居金型基本方式：入居金2,680万円＋月額675,308円</div>
+      <div class="fact"><b>償却</b>初期償却30%、残り70%を60か月で償却。5年以内の退去は一部返還</div>
+    </div>
+    <p>24時間365日看護職員を配置する「メディカルホーム」シリーズで、医療・介護の安心感は候補中いちばん高い部類です。広島駅に近く、街の暮らしも続けられます。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>みんなの介護では4.34点（口コミ件数の表示なし）。一方、Google口コミの集計とみられる情報では2.3点・3件で、「接客や対応が不適切」「施設は清潔だがサービスに不信感」という声があります。2024年10月開設で実績が浅く、評価はまだ固まっていません。判断材料は乏しい段階です。</li>
+        <li><strong>運営会社全体（ベネッセスタイルケア）：</strong>みん評で3.12点・52件（料金3.24／スタッフ3.17／衛生3.29／ケア3.11、カテゴリ平均2.99）。「料金が高い」「スタッフの当たり外れ」という声が目立ちます。これは全国の施設全体の評価で、当施設そのものの評価ではありません。</li>
+        <li><strong>見学時の確認点：</strong>接客・スタッフの様子を重点的に見ること。相談対応の丁寧さ、入居者への声かけ、スタッフ同士の連携を自分の目で確かめてください。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://www.minnanokaigo.com/facility/000-1459606752/" target="_blank" rel="noopener">みんなの介護 施設ページ</a>／<a href="https://exa.ai/library/place/pd24hjylgfr" target="_blank" rel="noopener">Google口コミ集計とみられる情報</a>／<a href="https://minhyo.jp/benesse-style-care" target="_blank" rel="noopener">みん評 ベネッセスタイルケア（運営会社全体）</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>相談可・要確認。</strong>ベネッセスタイルケア公式FAQでは「基本的に敷地内での動物の飼育はご遠慮いただいておりますが、一部の居室ではペットの飼育をご相談いただけます」とされています。</li>
+        <li>広島東荒神の居室（特に夫婦向け2人部屋）がその「一部の居室」に該当するかは未確認です。種類・大きさ・頭数の制限や追加費用も含め、直接確認してください。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://kaigo.benesse-style-care.co.jp/faq/life/9" target="_blank" rel="noopener">ベネッセスタイルケア 公式FAQ（ペットの飼育について）</a></p>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li><strong>割高です。</strong>夫婦で月67.5万円＋入居金2,680万円。元気なうちから入ると、15年で総額1.4億円超の目安になります。</li>
+        <li>公表の入居金は<strong>入居時75歳以上が対象</strong>。70歳前半で入る場合は金額が変わる（高くなる）ため、年齢別の提示を受けること。</li>
+        <li>住宅型のため、介護サービスは外部事業者との契約。介護度が上がったときの自己負担の増え方を確認。</li>
+        <li>一人残った場合、2人部屋に住み続けられるか・1人部屋へ移る場合の入居金の扱い。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://kaigo.benesse-style-care.co.jp/area_hiroshima/hiroshima/home_gd-hiroshimahigashikojin" target="_blank" rel="noopener">ベネッセスタイルケア 公式ページ</a>／<a href="https://kaigo.benesse-style-care.co.jp/area_hiroshima/hiroshima/home_gd-hiroshimahigashikojin/fee" target="_blank" rel="noopener">公式 料金ページ</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">2</span><h3>レガロ・ヴィータ京橋</h3><span class="type">サービス付き高齢者向け住宅</span></div>
+    <p class="addr">広島市南区京橋町6-4（JR広島駅 徒歩4分）／64戸</p>
+    <div class="facts">
+      <div class="fact"><b>立地</b>候補中いちばん駅に近い。街の暮らしを続けるなら最有力</div>
+      <div class="fact"><b>居室</b>18.01〜26.50㎡。夫婦同室には狭く、実質2室前提</div>
+      <div class="fact"><b>料金（2024年4月表）</b>月額170,500〜175,500円/人（食事込み）＋電気代実費。敷金15万円/室＋家賃・管理費</div>
+      <div class="fact"><b>介護</b>公式FAQで終身（看取り）対応。要介護5・認知症の方の入居実績あり</div>
+    </div>
+    <p>訪問介護・デイサービス併設、介護職員常駐と医療連携で、サ高住としては手厚い体制です。「広島駅のそばで暮らす」ことを最優先するなら、ここが軸になります。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>公開口コミはほぼ見つかりませんでした。LIVELY LIFEの施設ページにも「公開されている口コミはまだありません」とあります。</li>
+        <li>評判情報が乏しいこと自体が現状です。良し悪しを口コミから判断する材料がないため、<strong>見学・体験での確認が必須</strong>です。食事、スタッフの対応、入居者の雰囲気、夜間の体制を直接確かめてください。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://www.lively-life.co.jp/kaigo/2762" target="_blank" rel="noopener">LIVELY LIFE 施設ページ</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>公開情報なし（原則不可の可能性が高く、要確認）。</strong>公式サイト・紹介サイトにペット可の記載はなく、紹介サイトの特徴タグにもありません。</li>
+        <li>居室は18〜26.5㎡と狭く、同じ建物に保育園も併設されています。小型犬・猫でも同居が認められるか、直接確認してください。</li>
+      </ul>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li>部屋が狭く、夫婦で2室になると「隣同士で別々に暮らす」形になる。夫婦部屋（26.5㎡）の有無と現行料金を確認。</li>
+        <li>公式料金表は2024年4月時点のもの。その後の改定で上がっている可能性があるため、最新料金の提示を受けること。</li>
+        <li>自炊スペースや生活の自由度（門限・来客・外出）は、元気なうちの暮らしとして合うか見学で確認。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://regalo-vita.jp/" target="_blank" rel="noopener">レガロ・ヴィータ 公式サイト</a>／<a href="https://regalo-vita.jp/pages/64/" target="_blank" rel="noopener">公式 料金ページ</a>／<a href="https://regalo-vita.jp/pages/57/" target="_blank" rel="noopener">公式 よくあるご質問</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">3</span><h3>ほほえみ有料老人ホームエクセレント</h3><span class="type">介護付＋住宅型・同建物</span></div>
+    <p class="addr">広島市中区西平塚町4-15（広電 稲荷町電停 徒歩6分、広島駅から車で約5分）／医療法人ほほえみ会</p>
+    <div class="facts">
+      <div class="fact"><b>構成</b>介護付85室（夫婦部屋5室）＋住宅型35名が同じ建物</div>
+      <div class="fact"><b>入居対象</b>概ね65歳以上、自立〜要支援・要介護</div>
+      <div class="fact"><b>料金（公式）</b>一人部屋 月266,190円／夫婦部屋 月514,560円。入居時：一時金30万円（夫婦50万円）＋敷金15万円（夫婦30万円）</div>
+      <div class="fact"><b>体制</b>住宅型は重度介護専用フロアで24時間365日看護師常駐</div>
+    </div>
+    <p>元気なうちの「住まい」というより、<strong>介護が必要になってからの候補</strong>として位置づけるのが合っています。夫婦部屋があること、入居時費用が小さいこと、医療法人が母体であることが強みです。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>ケアスル介護で総合評価4.8点ですが、口コミは1件のみ（入居済みの方で「広島駅から近く、通院にも便利」という声）。1件では判断材料として乏しく、高い点数をそのまま受け取ることはできません。</li>
+        <li>第三者評価はなし（LIFULL介護の施設情報）。事業所側の記述では、年齢層の若い職員が多く活気のある雰囲気とされていますが、これは事業所の自己紹介です。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://caresul-kaigo.jp/facilities/basic/60893/" target="_blank" rel="noopener">ケアスル介護 施設ページ</a>／<a href="https://kaigo.homes.co.jp/facility/basic/f=40650/" target="_blank" rel="noopener">LIFULL介護 施設情報</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>公開情報なし（原則不可の可能性が高く、要確認）。</strong>公式サイト等にペット可の記載はありません。介護付・住宅型の複合施設のため、原則不可の可能性が高いと考えられます。</li>
+      </ul>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li>2007年開設。居室の広さ・設備（浴室・キッチンの有無）は公式ページに明記がなく、見学確認が必要。</li>
+        <li>夫婦部屋は5室のみ。空きのタイミングに左右される。</li>
+        <li>片方だけ介護が重くなった場合、介護付と住宅型の間でどう住み分けるか。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://hohoemi-gr.jp/group/hiro_ex_kaigo_honkan/" target="_blank" rel="noopener">ほほえみグループ 公式（介護付）</a>／<a href="https://hohoemi-gr.jp/group/hiro_ex_jutaku_honkan/" target="_blank" rel="noopener">公式（住宅型）</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">4</span><h3>広島萬象園 シルバーマンション</h3><span class="type">自立型・複合施設</span></div>
+    <p class="addr">広島市中区羽衣町1-26（広島駅からバス約15分・吉島停留所徒歩1分）／母体：医療法人広島厚生病院</p>
+    <div class="facts">
+      <div class="fact"><b>入居対象</b>概ね65歳以上、自立して生活できる方。時間的制約なし</div>
+      <div class="fact"><b>居室と一時金</b>1LDK 41.0㎡ 760.2万円／2LDK 61.2㎡ 951.3万円。2人入居は一時金に+420万円</div>
+      <div class="fact"><b>月額の内訳</b>居室料は部屋により月約9.5万〜15.3万円、レストラン77,700円/人（3食・30日）、共益管理費5,500円、水道1,650円、電気は実費</div>
+      <div class="fact"><b>償却</b>一時金は初年度15%＋15年（180か月）月割償却。中途退去時は残金返却</div>
+    </div>
+    <p>5〜9階がシルバーマンション、3〜4階に介護付有料老人ホーム（42名）、2階にグループホーム、1階にデイサービスとレストラン。展望浴場やシニアジムもあり、「施設に入る」というより「マンションに住み替える」感覚に一番近い候補です。生活支援が必要になれば訪問介護も受けられます。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>Google口コミの集計とみられる情報で3.7点・21件。安心介護紹介センターでは介護棟（有料老人ホーム広島萬象園）が3.86点・1件で、内訳は雰囲気・スタッフ・環境・設備が4.0、料金の妥当性が3.0でした。</li>
+        <li>2005年開設で20年以上運営が続いている点は、実績として評価できます。ただしシルバーマンション自体の口コミは乏しく、介護棟の評価1件で全体を判断することはできません。</li>
+        <li><strong>見学時の確認点：</strong>料金の妥当性への評価が相対的に低かった点。月額の実額と、レストラン費用をどこまで調整できるかを確かめてください。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://exa.ai/library/place/ws1kdgz3gbl" target="_blank" rel="noopener">Google口コミ集計とみられる情報</a>／<a href="https://i.ansinkaigo.jp/shokai/facility/7209" target="_blank" rel="noopener">安心介護紹介センター（介護棟）</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>公開情報なし（原則不可の可能性が高く、要確認）。</strong>公式サイト・紹介サイトにペット可の記載はありません。</li>
+        <li>同じ建物に介護付有料老人ホーム・グループホーム・デイサービスが併設される複合施設のため、原則不可の可能性が高いと考えられます。自立型のシルバーマンション部分だけでも認められるか、直接確認してください。</li>
+      </ul>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li>介護棟（42名）への移行に優先枠があるのか、空室待ちになるのかは公表資料では不明。<strong>最重要の確認事項</strong>です。</li>
+        <li>2005年開設で、建物・設備の経年は見学で確かめたいところ。</li>
+        <li>レストラン利用が前提の料金体系か、自炊・外食中心でもよいか（食費をどこまで落とせるか）。</li>
+        <li>一時金の償却が15年と長い。短期で退去した場合の返還額の試算をもらうこと。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://banshoen.hiroshimakosei.or.jp/" target="_blank" rel="noopener">広島萬象園 公式サイト</a>／<a href="http://banshoen.hiroshimakosei.or.jp/wp-content/uploads/ryokin_202604.pdf" target="_blank" rel="noopener">料金表PDF（2026年4月1日改定）</a>／<a href="https://banshoen.hiroshimakosei.or.jp/information02.html" target="_blank" rel="noopener">シルバーマンション案内</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">5</span><h3>SOMPOケア ラヴィーレ平和大通り</h3><span class="type">介護付有料老人ホーム</span></div>
+    <p class="addr">広島市西区都町42-2（広電 西観音町電停 徒歩2分、西広島駅 徒歩約13分）／2026年3月1日開設</p>
+    <div class="facts">
+      <div class="fact"><b>入居対象</b>原則65歳以上、自立〜要介護5。身元引受人（保証人）が必要</div>
+      <div class="fact"><b>居室</b>個室28.04〜29.15㎡・62室。全室ミニキッチン・浴室付き、睡眠測定センサー</div>
+      <div class="fact"><b>料金</b>月払い：前払金0円・月額343,334〜363,334円/人。前払い：612万〜756万円＋月額258,334円/人</div>
+      <div class="fact"><b>注意</b>前払いプランは85歳以上（自立の方を除く）が対象。70代では月払いが前提になる可能性</div>
+    </div>
+    <p>開設したばかりの新しい介護付ホームで、平和大通り沿いの立地も良い候補です。ただし設計は「一人で入る個室」で、夫婦の暮らし向きではありません。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>2026年3月開設のため、口コミはほぼありません。Google口コミの集計とみられる情報では3.0点・2件で、温かい雰囲気という声と、スタッフの振る舞いへの指摘が混在しています。2件では判断材料が乏しい段階です。</li>
+        <li>地元の老人ホーム相談センターの内覧レポート（2026年2月）は好印象で、全室に浴室・ミニキッチン・洗濯機置場があり自宅の生活スタイルを続けやすいこと、地域住民も使えるコミュニティルームがあることが挙げられています。ただし開設前の内覧に基づく紹介記事です。</li>
+        <li><strong>運営ブランド全体（ラヴィーレ）：</strong>他施設のケアスル介護評価はおおむね3.5〜4.7点と、施設によりばらつきが大きいのが実情です。ブランド名だけで当施設の質は判断できません。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://exa.ai/library/place/rkpb2s83xvs" target="_blank" rel="noopener">Google口コミ集計とみられる情報</a>／<a href="https://hiroshima-roujinhome.jp/staffblog/sompo%e3%82%b1%e3%82%a2%e3%80%80%e3%83%a9%e3%83%b4%e3%82%a3%e3%83%bc%e3%83%ac%e5%b9%b3%e5%92%8c%e5%a4%a7%e9%80%9a%e3%82%8a/" target="_blank" rel="noopener">ひろしま高齢者施設相談センター 内覧レポート</a>／<a href="https://caresul-kaigo.jp/brands/187/" target="_blank" rel="noopener">ケアスル介護 ラヴィーレ他施設</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>当施設の公開情報なし（要確認）。</strong>ラヴィーレ平和大通り自体のペット可否は公開情報では確認できませんでした。</li>
+        <li>ラヴィーレの他施設には「ペット相談可」と紹介されている例がありますが、対応は施設ごとに異なります。他施設の例をもって当施設も可とは言えないため、直接確認してください。</li>
+      </ul>
+      <p class="meta">参考（他施設の例）：<a href="https://r-guide.jp/facility/1605/" target="_blank" rel="noopener">ロイヤル介護 SOMPOケア ラヴィーレ武蔵浦和（ペット相談可と掲載）</a></p>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li><strong>夫婦同室の可否が未確認。</strong>定員62室62名のため、夫婦では2室利用になる可能性が高く、その場合月額は約68.7万〜72.7万円（月払い）と跳ね上がります。</li>
+        <li>介護付のため、元気なうちは「介護施設の暮らし」になる。食事・入浴などの生活リズムの自由度を確認。</li>
+        <li>身元引受人が必要。保証会社・身元保証団体で代替できるか。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://www.sompocare.com/service/home/kaigo/H000487/price" target="_blank" rel="noopener">SOMPOケア 公式 料金ページ</a>／<a href="https://www.sompocare.com/service/home/kaigo/H000487/about" target="_blank" rel="noopener">公式 ホーム紹介</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">6</span><h3>Sグラン高須</h3><span class="type">サービス付き高齢者向け住宅</span></div>
+    <p class="addr">広島市西区高須4-12-22（西広島駅からバス10分＋徒歩5分、高台）／株式会社L.S.I.</p>
+    <div class="facts">
+      <div class="fact"><b>入居対象</b>60歳以上、自立〜要支援・要介護、認知症相談可</div>
+      <div class="fact"><b>居室</b>47.65㎡・1LDK（5戸）がキッチン・浴室完備で夫婦入居可。他は22〜23.5㎡の1R</div>
+      <div class="fact"><b>夫婦月額の試算</b>家賃121,000円＋共益費24,000円＋生活支援38,500円＋食事66,000円×2人 ＝ <strong>約315,500円</strong></div>
+      <div class="fact"><b>入居時</b>敷金36.3万円（家賃3か月分）。一時金なし</div>
+    </div>
+    <p><strong>中心部からは離れますが、高台で水害リスクが小さい点は第二段階の候補として意味があります。</strong>費用対効果の比較対象として残しています。</p>
+    <p>24時間スタッフ常駐、自社調理の食事、デイサービス併設、看取り相談可。敷金のみで入れて月額も抑えられるため、費用対効果では有力です。</p>
+    <div class="rep"><b>評判</b> <span class="meta">（2026年12月13日時点）</span>
+      <ul>
+        <li><strong>当施設：</strong>入居者・家族へのインタビュー記事（広島ママpikabu）では、「スタッフが家族的で親切」「一人ひとりの要望に柔軟に対応」「自由気ままに過ごせる今が一番幸せ」と好評です。持病や要介護があっても受け入れが幅広い点が、選ばれる理由として挙がっています。</li>
+        <li>ただし、これは取材記事であり宣伝色があります。口コミサイトの評価件数も乏しいため、好印象をそのまま確定評価とはせず、見学で裏付けを取る前提で読んでください。</li>
+      </ul>
+      <p class="meta">出典：<a href="https://www.bm-peekaboo.com/information/67950/" target="_blank" rel="noopener">広島ママpikabu 入居者インタビュー記事</a></p>
+    </div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>公開情報なし（原則不可の可能性が高く、要確認）。</strong>公式サイト・登録情報等にペット可の記載はありません。47.65㎡の1LDKで夫婦入居が可能でも、ペット同居が認められるかは別途確認が必要です。</li>
+      </ul>
+    </div>
+    <div class="weak"><b>弱み・要確認</b>
+      <ul>
+        <li>中心部から離れた高台。車を手放したあとの外出・通院の足をどうするか。</li>
+        <li>公式サイトの現行表示（1R：賃料55,000〜58,000円・共益費50,000円・生活サポート費9,900円・食費60,000円）と、サ高住登録情報（2025年2月更新）の金額・項目が異なります。<strong>47.65㎡夫婦向けの現行料金と、生活支援費が2人分になるか</strong>は要確認。</li>
+        <li>建物・土地は賃借で、登録情報上の権原期間は2044年7月まで。長期入居の場合、その先の扱いを確認。</li>
+        <li>特定施設の指定はないため、介護は外部サービス契約。重度化・看取りの実績を確認。</li>
+      </ul>
+    </div>
+    <p class="src">出典：<a href="https://lsi-kk.co.jp/facilities/s_takasu/" target="_blank" rel="noopener">Sグラン高須 公式ページ</a>／<a href="https://www.satsuki-jutaku.jp/search/detail.php?house_id=27032" target="_blank" rel="noopener">サービス付き高齢者向け住宅情報提供システム 登録情報</a></p>
+  </article>
+
+  <article class="card">
+    <div class="card-head"><span class="rank">7</span><h3>一般マンション／戸建て＋外部サービス</h3><span class="type">比較の軸</span></div>
+    <p class="addr">第3節のエリア候補で、猫2匹と暮らす持ち家（小さな戸建ての新築が本命、ペット可マンションは比較・代替）</p>
+    <p>自由度は最高で、広さも取れます。食事は宅配・外食、家事は家事代行、見守りは緊急通報・安否確認サービスで組み立てられます。元気なうちは、これが一番「普通の暮らし」です。</p>
+    <div class="rep"><b>評判</b><ul><li>一般マンション／戸建ては特定の施設ではないため、評判の対象外です。物件・管理組合（マンションの場合）・利用する外部サービスごとに個別に判断することになります。</li></ul></div>
+    <div class="pet"><b>ペット</b> <span class="meta">（2026年12月時点）</span>
+      <ul>
+        <li><strong>ペット可マンション、または戸建てなら、確実に一緒に暮らせます。</strong>候補の施設はいずれも明確なペット可の公開がありませんが、持ち家なら物件選びの段階で猫2匹可を条件にでき、戸建ては管理規約の制約自体がありません。</li>
+        <li>マンションは管理規約で頭数・体重制限、共用部での抱っこ／ケージ移動のルールを確認してください。戸建ては脱走防止（玄関・窓・庭の囲い）と、完全室内飼い前提のサンルーム／キャットランの可否を確認してください。</li>
+      </ul>
+    </div>
+    <div class="weak"><b>弱み</b>
+      <ul>
+        <li>重度介護・認知症が進んだ段階では、結局どこかへ転居が必要になります。その転居先を元気なうちに決めておけるかどうかが鍵です。</li>
+        <li>高齢夫婦のみ世帯への賃貸は、保証会社・緊急連絡先の条件で断られる場合があります。購入なら売却・相続の手間が残ります。</li>
+        <li>「萬象園やサ高住に移る前の10年」として使うなら有力。試し暮らしの受け皿にもなります。</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="rep-summary">
+    <h3>評判を踏まえた見方</h3>
+    <p>介護施設の口コミは、どの候補も件数が少なく、満足した人・不満な人に偏りやすいものです。今回確認できた範囲では、<strong>評判だけで候補の順位を付け替える材料にはなりません</strong>。第二段階候補として見た場合、グランダ広島東荒神と広島萬象園の評価は、評判を加えても変わりません。</p>
+    <ul>
+      <li><strong>グランダ広島東荒神：</strong>評価が割れており、接客・スタッフ面が見学時の重点確認点です。料金の高さに見合う対応かどうかを、相談の段階から見極めてください。</li>
+      <li><strong>広島萬象園：</strong>長年の運営実績は安心材料ですが、料金の妥当性への評価は相対的に低めでした。月額の実額と食費の調整可否が確認点です。</li>
+      <li><strong>レガロ・ヴィータ京橋とラヴィーレ平和大通り：</strong>情報不足そのものが課題です。口コミに頼れない分、見学・体験入居・食事の試食で自分たちの目で確かめることが欠かせません。</li>
+      <li><strong>ほほえみエクセレントとSグラン高須：</strong>好意的な声はありますが、件数の少なさ・取材記事という性質から、裏付けは見学で取る前提です。</li>
+    </ul>
+  </div>
+
+  <div class="rep-summary" id="pet" style="margin-top:18px">
+    <h3>ペット可・不可 ― 候補の中にペット可のところはあるか</h3>
+    <p><strong>結論：候補の中で、明確にペット可と公開している施設はありません</strong>（2026年12月時点）。グランダ広島東荒神は、ベネッセ公式FAQで「一部の居室ではペットの飼育をご相談いただけます」とされているため相談の余地がありますが、東荒神の居室が該当するかは未確認です。その他の施設は公開情報がなく、「不可」と断定はできませんが、介護施設・複合施設では原則不可の可能性が高く、いずれも要確認です。ペットと確実に一緒に暮らすことを優先するなら、<strong>ペット可マンション、または戸建て（平屋／1階完結型）</strong>が確実な選択肢になります。</p>
+    <ul>
+      <li><strong>メディカルホームグランダ広島東荒神：</strong>相談可・要確認（<a href="https://kaigo.benesse-style-care.co.jp/faq/life/9" target="_blank" rel="noopener">ベネッセスタイルケア 公式FAQ</a>）。</li>
+      <li><strong>広島萬象園／レガロ・ヴィータ京橋／ほほえみエクセレント／Sグラン高須：</strong>公開情報なし（原則不可の可能性が高く、要確認）。</li>
+      <li><strong>SOMPOケア ラヴィーレ平和大通り：</strong>当施設の公開情報なし。他施設に「ペット相談可」の例はありますが、施設ごとに異なるため要確認。</li>
+      <li><strong>一般マンション／戸建て：</strong>ペット可マンションなら規約確認のうえ可、戸建ては制約なく可。マンションは管理規約（頭数・体重制限、共用部ルール）、戸建ては脱走防止と庭の囲いを確認すること。</li>
+    </ul>
+    <p style="margin-top:14px"><strong>二段階プランとの関係：</strong>第一段階は猫2匹と暮らす持ち家（小さな戸建ての新築が本命、ペット可マンションは比較・代替）です。第二段階の介護付き施設ではペット同居が認められない可能性が高いため、移行は猫を見送った後、または預け先・引き取り手が確保できた時点が目安になります。猫の年齢・寿命と移行時期の見通しを合わせて考えてください。</p>
+    <h3 style="margin-top:22px">参考 ― 広島市内でペット可を公開している代替例（中心部ではありません）</h3>
+    <p>中心部からは外れますが、広島市内でペット可を公開している例として、次の2件があります。料金・条件は紹介サイト等の情報であり、最新情報の再確認が必要です。</p>
+    <ul>
+      <li><strong>サービス付き高齢者向け住宅 ネクストビューふじ川内</strong>（安佐南区川内1-15-1、アストラムライン古市駅 徒歩約14分）：紹介情報ではペット入居可（2階・4階に限るとの記載あり）、月額14.8〜18.8万円、入居一時金20.7万円とされています。出典：<a href="https://i.ansinkaigo.jp/shokai/facility/19593" target="_blank" rel="noopener">安心介護紹介センター ネクストビューふじ川内</a>／<a href="https://jos-senior.com/facilities/911916/" target="_blank" rel="noopener">いいケアネット ネクストビューふじ川内</a></li>
+      <li><strong>ルネッサンス可部 ポチの家とたまの家</strong>（安佐北区可部）：ペット共生型のサービス付き高齢者向け住宅として紹介されています。出典：<a href="http://hayashimedical.or.jp/post-1152/" target="_blank" rel="noopener">医療法人社団 林医院 ルネッサンス可部 ポチの家とたまの家</a></li>
+    </ul>
+    <h3 style="margin-top:22px">ペットと暮らす場合の確認項目</h3>
+    <ul>
+      <li><b>種類・大きさ・頭数の制限：</b>犬・猫の別、体重や犬種の上限、飼える頭数、去勢・避妊やワクチン接種の条件。</li>
+      <li><b>追加費用・敷金：</b>ペット飼育による月額の上乗せ、敷金の追加、退去時の原状回復・クリーニング費用の範囲。</li>
+      <li><b>散歩・給餌の代行：</b>体調不良や入院のときに、散歩・給餌・トイレ掃除を施設や外部サービスに任せられるか、その料金。</li>
+      <li><b>飼い主が入院・要介護化したときの預け先：</b>一時預かりの可否、引き取り手（親族・保証団体・ペット信託等）を誰にするか。</li>
+      <li><b>ペットの看取り後の新規飼育：</b>今のペットが亡くなったあと、新たに飼い始めることが認められるか。</li>
+      <li><b>共用部のルール：</b>抱っこ／ケージでの移動、エレベーターの利用、足洗い場やドッグランの有無、鳴き声・臭いへの配慮。</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="hazard">
+  <div class="sec-head"><span class="no">7</span><h2>災害リスク ― 過去の天災・浸水と、立地・標高から見た被害リスク</h2></div>
+  <p class="sec-note">2026年12月13日時点で確認できた公的ハザード情報等をもとにまとめました。洪水の浸水深は、原則として<strong>「想定最大規模」＝おおむね1,000年に1回程度の降雨</strong>で河川が氾濫した場合の想定です。毎年のように起きる水位ではなく、「最悪級の雨が降ったらどこまで浸かるか」を見るための数字です。あわせて、数値の多くは<strong>町丁目単位の面積集計</strong>であり、施設の敷地ピンポイントの浸水深とは限りません。同じ町の中でも場所により差があるため、断定できないものは「要確認」と書いています。契約前には、広島市・広島県の最新のハザードマップで住所を入れて確認してください。</p>
+
+  <div class="axis" style="margin-top:0">
+    <p><strong>全体像：</strong>広島駅・中心部の候補5件（グランダ、レガロ・ヴィータ京橋、ほほえみエクセレント、萬象園、ラヴィーレ平和大通り）はいずれも<strong>太田川三角州の低地</strong>にあり、地盤標高はおおむね1〜2mです（平和大通り沿いでも区間により最低標高1.0〜2.0m程度）。平地なので<strong>土砂崩れの心配はほぼない</strong>代わりに、<strong>洪水・内水氾濫・高潮・津波・液状化</strong>が共通のリスクになります。率直に言えば、<strong>「広島駅・中心部で暮らしたい」という希望と、水害リスクは表裏一体</strong>です。中心部で水害想定区域を完全に避けることは難しく、代わりに「居室が上層階にあるか」「建物と運営の備えがどうか」で実害リスクを下げる、という考え方が現実的です。例外は標高約38mの高台にあるSグラン高須で、水害リスクは最小ですが、中心部から離れる弱みと引き換えになります。</p>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>過去の災害 ― この地域で何が起きてきたか</h3>
+      <ul>
+        <li><b>1919年7月：</b>浸水の記録が東荒神町・都町などに残っています（国土調査・土地履歴調査）。</li>
+        <li><b>1943年・1945年（枕崎台風など）：</b>都町に浸水記録があり、市街地が水没級の被害を受けた時期です。</li>
+        <li><b>1991年台風19号、1999年台風18号、2004年台風16号・18号：</b>高潮による浸水が繰り返し発生しました。被害の中心は南区出島・西区観音など沿岸部で、満潮と重なると潮位が大きく上がるのが広島湾の特徴です。</li>
+        <li><b>2014年8月広島土砂災害：</b>被害が集中したのは安佐南区・安佐北区の山際で、中心部の候補地周辺ではありません。中心部の平地候補については、土砂災害警戒区域外であることを町丁目単位で確認できています（Sグラン高須のみ要確認）。</li>
+        <li><b>近年の中心部：</b>太田川放水路やダム等の整備後は、中心部で大規模な河川氾濫は起きていません。ただし想定最大規模の降雨では、次表のように深い浸水が想定されています。「最近浸かっていない」ことと「浸からない土地である」ことは別です。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>地震・津波・液状化</h3>
+      <ul>
+        <li><b>南海トラフ巨大地震：</b>広島市では最大震度6弱が想定されています。津波は、広島県の2025年10月公表の浸水想定で<strong>最高津波水位・海抜3.6m</strong>（うち津波の高さ1.4m、最高潮位の影響を含む）、最大波到達は約4時間後（242分）、ただし影響が出始めるのは早い所で約30分後とされています。「最大波まで4時間ある」ではなく、揺れたらまず上階・高台へ、が前提です。</li>
+        <li><b>直下型地震：</b>己斐―広島西縁断層帯による地震では、市内で最大震度6強の区域が想定されています（広島市地震被害想定調査）。</li>
+        <li><b>液状化：</b>三角州・干拓地・海岸低地は地形分類上「液状化しやすい」場所が多く、東荒神町や都町も該当します。建物自体が耐震でも、周辺道路・上下水道・配管の損傷で生活が止まる可能性があります。</li>
+        <li>したがって中心部候補では、建物の耐震性だけでなく、<strong>非常用発電・水と食料の備蓄・エレベーター停止時の移動手段</strong>まで含めて確認することが重要です。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.15rem;margin:28px 0 12px">施設別 ― 標高・浸水想定・過去の記録</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>候補</th><th>標高・立地</th><th>洪水浸水想定（想定最大規模）</th><th>過去の記録・その他のリスク</th><th>居室の階と見方</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name">メディカルホームグランダ<br>広島東荒神<small>南区東荒神町</small></td>
+        <td data-label="標高・立地">三角州の低地（地盤標高おおむね1〜2m）。干拓地の地形分類</td>
+        <td data-label="洪水浸水想定">東荒神町の<strong>面積100%が3.0〜5.0m</strong>の区域（町丁目集計）</td>
+        <td data-label="過去の記録・その他">1919年7月の浸水記録あり。地形から「液状化しやすい」。土砂災害警戒区域外。洪水時の指定緊急避難場所は荒神町小学校が近距離（町中心から約170m）</td>
+        <td data-label="居室の階と見方">居室が何階から何階かは<strong>要確認</strong>。1〜2階の居室は避け、3階以上を条件にしたいところです</td>
+      </tr>
+      <tr>
+        <td class="name">レガロ・ヴィータ京橋<small>南区京橋町</small></td>
+        <td data-label="標高・立地">三角州の低地。京橋川・猿猴川に近い駅前立地</td>
+        <td data-label="洪水浸水想定">京橋町内に<strong>最大5.0〜10m</strong>の区域を含み、浸水想定区域は町の面積の73%（町丁目集計）。近隣建物の地点目安は0.5〜3.0m〜3.0〜5.0mと場所により差があり、敷地ピンポイントは要確認</td>
+        <td data-label="過去の記録・その他">土砂災害警戒区域外。液状化・高潮・内水も中心部共通のリスクとして想定</td>
+        <td data-label="居室の階と見方">サ高住は21階建て複合ビルの<strong>6〜9階</strong>で、居室自体の浸水リスクは低い部類。論点は低層階の共用部・設備と、停電・断水時のライフラインです（設備の配置は要確認）</td>
+      </tr>
+      <tr>
+        <td class="name">ほほえみ有料老人ホーム<br>エクセレント<small>中区西平塚町</small></td>
+        <td data-label="標高・立地">三角州の低地。比治山に近いが敷地は平地</td>
+        <td data-label="洪水浸水想定">西平塚町の<strong>76%が3.0〜5.0m</strong>、13%が0.5〜3.0m、2%が5.0〜10mの区域（町丁目集計）。近傍地点の目安は情報源により幅があり、敷地ピンポイントは要確認</td>
+        <td data-label="過去の記録・その他">土砂災害警戒区域外（町丁目単位）。高潮・津波・液状化は中心部共通のリスク</td>
+        <td data-label="居室の階と見方">介護付は<strong>6〜10階</strong>で垂直避難の面では有利。ただし住宅型（重度介護専用）は<strong>3〜4階</strong>のため、移行先の階数も含めて確認を</td>
+      </tr>
+      <tr>
+        <td class="name">広島萬象園<br>シルバーマンション<small>中区羽衣町</small></td>
+        <td data-label="標高・立地">近傍の標高は海抜約2m。旧太田川と元安川に挟まれた立地</td>
+        <td data-label="洪水浸水想定">羽衣町の<strong>56%が3.0〜5.0m</strong>、22%が0.5〜3.0mの区域（町丁目集計）。近傍地点の目安では洪水3〜5m・高潮5〜10m・津波0.5〜3m</td>
+        <td data-label="過去の記録・その他">土砂災害警戒区域外。川に挟まれる分、高潮・津波時の水の入り方は要確認。2005年開設以降、建物が浸水した記録は今回確認できていません</td>
+        <td data-label="居室の階と見方">シルバーマンションは<strong>5〜9階</strong>で、居室の浸水リスクは低い部類。介護棟（3〜4階）・グループホーム（2階）へ移った後の階数と避難方法も確認を</td>
+      </tr>
+      <tr>
+        <td class="name">SOMPOケア<br>ラヴィーレ平和大通り<small>西区都町</small></td>
+        <td data-label="標高・立地">近傍の標高は海抜約2m。平和大通り沿いの低地</td>
+        <td data-label="洪水浸水想定">都町の<strong>65%が3.0〜5.0m、35%が5.0〜10m</strong>の区域（町丁目集計）で、<strong>候補中もっとも深い想定</strong></td>
+        <td data-label="過去の記録・その他"><strong>1919年・1943年・1945年の浸水記録</strong>あり。地形は三角州・海岸低地で、町の67%が「液状化しやすい」分類</td>
+        <td data-label="居室の階と見方">7階建て。浸水想定が深い分、<strong>居室の階数（できれば3階以上、深い想定ではより上階）</strong>と止水・発電設備の確認が特に重要です</td>
+      </tr>
+      <tr>
+        <td class="name">Sグラン高須<small>西区高須4-12-22</small></td>
+        <td data-label="標高・立地"><strong>標高約38mの高台</strong></td>
+        <td data-label="洪水浸水想定">高さの面で、<strong>洪水・高潮・津波の心配はほぼない唯一の候補</strong></td>
+        <td data-label="過去の記録・その他">ただし高須4丁目には<strong>急傾斜地崩壊の土砂災害警戒区域</strong>の指定があり、施設敷地が区域内かどうかは<strong>要確認</strong>。高台ゆえ、災害時に周辺道路が寸断されると孤立する可能性も</td>
+        <td data-label="居室の階と見方">水害リスクは最小。中心部から離れる弱みと引き換えに、災害面では最も安心できる立地です。土砂警戒区域との関係だけは契約前に必ず確認を</td>
+      </tr>
+      <tr>
+        <td class="name">一般マンション／戸建て＋<br>外部サービス<small>第3節のエリア候補／中心部</small></td>
+        <td data-label="標高・立地">中心部なら同じ三角州の低地。第3節の丘陵縁・高台なら水害は避けやすい一方、土砂・盛土・擁壁の確認が必要</td>
+        <td data-label="洪水浸水想定">物件ごとにハザードマップで確認。中心部では3m以上の想定区域も珍しくありません</td>
+        <td data-label="過去の記録・その他">高潮・津波・液状化も同様。管理組合の防災体制は物件により大きな差があります</td>
+        <td data-label="居室の階と見方">マンションは<strong>3階以上の住戸</strong>と止水・発電・電気設備の設置階を確認。戸建ては平屋／1階完結が条件になる分、<strong>浸水想定外の立地であること自体</strong>が必須で、警戒区域・盛土・擁壁も合わせて確認すること</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">浸水深の割合は、国土数値情報「洪水浸水想定区域（想定最大規模）」を町丁目境界と重ねた集計（ハザードDB）によるものです。施設の敷地そのものの浸水深ではありません。標高は近傍地点の目安を含むため、敷地の正確な標高・浸水深は、広島市洪水ハザードマップや国土地理院「重ねるハザードマップ」で住所を入れて確認してください。</p>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>見学・問い合わせで確認すること（災害編）</h3>
+      <ul>
+        <li><b>居室の階数：</b>3階以上か。介護棟へ移った場合の階数も含めて。</li>
+        <li><b>建物の浸水対策：</b>止水板の有無、電気設備・受水槽・非常用発電機が何階に置かれているか（1階・地下だと浸水で止まります）。</li>
+        <li><b>非常用発電機：</b>容量と燃料備蓄日数。停電時にエレベーター・照明・医療機器のどこまでが動くか。</li>
+        <li><b>備蓄：</b>水・食料・医薬品の備蓄日数と、入居者全員分があるか。</li>
+        <li><b>避難計画と訓練：</b>施設の避難計画（垂直避難か、外部避難か）、訓練の実施状況、夜間スタッフ人数での対応可否。</li>
+        <li><b>浸水時緊急退避施設：</b>指定の有無。指定されていれば、地域の避難先としての備えがある程度整っている目安になります。</li>
+        <li><b>エレベーター停止時：</b>上層階の居室から、車椅子・ストレッチャーでどう上下移動するか。</li>
+        <li><b>災害時の医療連携：</b>協力医療機関が被災した場合の代替、透析・酸素など継続治療が必要な場合の搬送先。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>判断の軸 ― リスクをどう受け止めるか</h3>
+      <ul>
+        <li>中心部の候補は、<strong>水害想定区域内であること自体は避けられません</strong>。これは広島駅・中心部で暮らす以上、受け入れる前提の条件です。</li>
+        <li>ただし、<strong>居室が上層階（3階以上）で、建物の止水・発電・備蓄と運営の避難計画がしっかりしていれば、実害リスクは大きく下げられます</strong>。レガロ（6〜9階）、萬象園（5〜9階）、ほほえみ介護付（6〜10階）は、この点で構造的に有利です。</li>
+        <li>逆に、<strong>1〜2階の居室は避ける</strong>こと。想定最大規模で3〜5mの浸水が示される地域では、1階は天井近くまで、2階も床上浸水の可能性があります。</li>
+        <li>浸水想定が最も深いラヴィーレ平和大通り（都町）は、新しい建物である分、止水・発電設備の説明を求める価値があります。説明が具体的かどうかが、運営の備えを見る材料になります。</li>
+        <li>水害リスクを最優先するならSグラン高須ですが、中心部希望との両立はできません。「便利さ」と「水害の安心」のどちらをどれだけ重く見るか、夫婦で一度話し合っておくことをおすすめします。</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="src">出典：
+    <a href="https://www.city.hiroshima.lg.jp/saigaiinfo/saigai/1021035/1003240.html" target="_blank" rel="noopener">広島市 洪水ハザードマップ</a>／
+    <a href="https://www.city.hiroshima.lg.jp/saigaiinfo/saigai/1021035/1003244.html" target="_blank" rel="noopener">広島市 土砂災害ハザードマップ</a>／
+    <a href="https://www.city.hiroshima.lg.jp/saigaiinfo/saigai/1021035/1013472.html" target="_blank" rel="noopener">広島市 地震防災マップの活用</a>／
+    <a href="https://www.pref.hiroshima.lg.jp/uploaded/attachment/643460.pdf" target="_blank" rel="noopener">広島県 津波浸水想定について（2025年10月31日）</a>／
+    <a href="https://www.city.hiroshima.lg.jp/shobou/takashio/gaiyou.html" target="_blank" rel="noopener">広島市 台風による高潮浸水区域図（過去の台風）</a>／
+    <a href="https://www.cgr.mlit.go.jp/ootagawa/topics/news/pdf-R7/20251028press-tenmagawa_teiboukouji.pdf" target="_blank" rel="noopener">国土交通省太田川河川事務所 高潮対策事業・過去の高潮被害</a>／
+    <a href="https://www.fdma.go.jp/publication/hakusho/h26/31/1604.html" target="_blank" rel="noopener">総務省消防庁 平成26年版消防白書（2014年広島土砂災害）</a>／
+    <a href="https://www.pref.hiroshima.lg.jp/soshiki/100/keikaikuiki20240125.html" target="_blank" rel="noopener">広島県 土砂災害警戒区域等の指定について</a>／
+    <a href="https://hazard-db.com/hiroshima/34103/higashikoujinmachi/" target="_blank" rel="noopener">ハザードDB 東荒神町</a>／
+    <a href="https://hazard-db.com/hiroshima/34101/hagoromochou/" target="_blank" rel="noopener">ハザードDB 羽衣町</a>／
+    <a href="https://hazard-db.com/hiroshima/34101/nishidairatsukamachi/" target="_blank" rel="noopener">ハザードDB 西平塚町</a>／
+    <a href="https://hazard-db.com/hiroshima/34104/miyakochou/" target="_blank" rel="noopener">ハザードDB 都町</a>／
+    <a href="https://hazard-db.com/hiroshima/34103/flood/" target="_blank" rel="noopener">ハザードDB 南区洪水リスク（京橋町ほか）</a>／
+    <a href="https://crestia.jp/area/hiroshima/hiroshima-shi-minami-ku/higashikojimmachi" target="_blank" rel="noopener">土地履歴・液状化傾向 東荒神町</a>／
+    <a href="https://crestia.jp/area/hiroshima/hiroshima-shi-nishi-ku/miyakomachi" target="_blank" rel="noopener">土地履歴・液状化傾向 都町</a>／
+    <a href="https://www.mapion.co.jp/phonebook/M09029/34104/100000080009_125hk/" target="_blank" rel="noopener">Sグラン高須 標高（マピオン）</a>
+  </p>
+</section>
+
+<section id="prepare">
+  <div class="sec-head"><span class="no">8</span><h2>子どもがいない夫婦の備え</h2></div>
+  <p class="sec-note">住まい選びと並行して決めておくことです。施設ごとに扱いが違うため、見学・問い合わせのたびに確認してください。</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>身元保証人の代替</h3>
+      <ul>
+        <li>多くの施設が身元保証人・身元引受人を求めます（グランダ、ラヴィーレ平和大通りなど）。</li>
+        <li><strong>保証会社や身元保証団体（高齢者等終身サポート事業者）で代替できるか</strong>を施設ごとに確認すること。提携先の指定がある場合もあります。</li>
+        <li>保証団体の契約は「入院・入居の保証」「死後事務」「葬儀・納骨」まで含むかで費用が大きく変わります。複数社を比べ、預託金の保全方法まで確認を。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>任意後見・死後事務・遺言</h3>
+      <ul>
+        <li><strong>任意後見契約</strong>：判断能力が落ちたとき、財産管理と身上保護を誰に任せるか。夫婦で互いに受任者になる形は、二人同時に倒れるリスクに弱いので、第三者（専門家・法人）も含めて検討を。</li>
+        <li><strong>死後事務委任契約</strong>：葬儀、納骨、住まいの明け渡し、各種解約を誰がするか。</li>
+        <li><strong>遺言</strong>：子どもがいない場合、残った財産の行き先（配偶者、親族、寄付など）を公正証書遺言で明確に。</li>
+        <li>エンディングノートに医療・介護の希望（延命治療、看取りの場所）を書き、施設と共有しておくこと。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>一人残った場合</h3>
+      <ul>
+        <li>夫婦部屋・2人部屋に一人で住み続けられるか。その場合の月額（食費1人分が減るだけか、家賃が変わるか）。</li>
+        <li>1人部屋へ移る場合、入居一時金の再支払いや返還金の扱いはどうなるか。</li>
+        <li>萬象園のように一時金が15年償却の場合、残った一人が退去する際の返還額の計算方法。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>片方だけ介護が必要になった場合</h3>
+      <ul>
+        <li>同じ建物内で「一人は自立棟、一人は介護棟」という住み分けができるか。食事を一緒に取る、自由に行き来できるか。</li>
+        <li>介護棟への移行に優先枠・予約制度があるか。空室待ちの間、訪問介護でどこまで支えられるか。</li>
+        <li>認知症が進んだ場合、グループホームへの移行条件（萬象園は広島市在住・要支援2以上など）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="sec-head"><span class="no">9</span><h2>見学・問い合わせ時の確認リスト</h2></div>
+  <div class="checklist">
+    <ul>
+      <li><b>介護棟・介護サービスへの移行</b><span>優先入居の有無、空室待ちの平均期間、待つ間の支援体制（萬象園は最重要）</span></li>
+      <li><b>二段階プランの移行条件</b><span>自立型から介護棟へ移る際の一時金の返還・充当、介護棟の月額、片方だけ先に移る場合の手続きと費用</span></li>
+      <li><b>夫婦の住み方</b><span>同室可否、片方だけ介護棟の場合の行き来・食事、一人残った場合の部屋と月額</span></li>
+      <li><b>身元保証人の代替</b><span>保証会社・身元保証団体が使えるか、提携先はあるか、緊急連絡先の条件</span></li>
+      <li><b>年齢による料金差</b><span>70歳前半で入る場合の入居金（グランダは75歳以上が公表値、ラヴィーレ前払いは85歳以上対象）</span></li>
+      <li><b>月額の実額</b><span>食費を減らした場合、電気・水道・日用品・介護保険自己負担を含めた実際の請求例</span></li>
+      <li><b>退去時の返還金</b><span>1年・3年・5年・10年で退去した場合の返還額シミュレーションを書面でもらう</span></li>
+      <li><b>生活の自由度</b><span>外出・外泊・来客・飲酒・自炊・車の保有（駐車場）と、門限の有無</span></li>
+      <li><b>医療連携と看取り</b><span>協力医療機関、夜間の看護体制、看取りの実績、入院時の部屋の保持条件</span></li>
+      <li><b>運営の安定性</b><span>母体の経営状況、建物・土地の所有形態（賃借の場合は期間）、料金改定の頻度と直近の改定幅</span></li>
+      <li><b>災害対策と避難計画</b><span>居室の階数（3階以上か）、止水板や電気設備の設置階、非常用発電機の容量と燃料備蓄日数、水・食料の備蓄、避難計画と訓練の実施状況、浸水時緊急退避施設の指定有無、エレベーター停止時の上下移動手段。詳しくは<a href="#hazard">第7節</a></span></li>
+      <li><b>持ち家（第一段階）の確認</b><span>マンションは管理規約で猫2匹可か（体重制限・共用部ルール）と管理費・修繕積立金・長期修繕計画、戸建ては平屋／1階完結か。共通して、駅・電停まで徒歩10分前後（長くても15分）かとその勾配、買い物・病院・動物病院も徒歩圏か、重ねるハザードマップで洪水・高潮／津波・土砂・大規模盛土の4点</span></li>
+      <li><b>戸建て固有の確認</b><span>平屋／1階完結か（寝室・浴室・トイレが1階）、擁壁の状態と費用負担、前面道路の幅・勾配と車の出入り、土砂災害警戒／特別警戒区域と大規模盛土、耐震（1981年以前は旧耐震）、屋根・外壁の修繕履歴と次の周期、庭・樹木の外注費用、固定資産税、売却しやすさ（駅徒歩圏かバス圏か）、施設移行後の売却・賃貸・解体の段取り</span></li>
+      <li><b>猫の預け先と引き継ぎ</b><span>飼い主入院時のペットシッター・動物病院・老猫ホーム、餌・薬・かかりつけ動物病院のメモ、万一のときの引き取り手</span></li>
+      <li><b>施設のペット同居の可否（第二段階）</b><span>種類・大きさ・頭数制限、追加費用・敷金、給餌・トイレ掃除の代行可否、入院・要介護化したときの預け先。詳しくは<a href="#pet">「ペット可・不可」</a></span></li>
+      <li><b>体験入居・試し暮らし</b><span>体験入居の可否と料金、食事の試食、入居者との交流の機会。泊まる場合の確認点は<a href="#trial">第10節「試し入居のチェックポイント」</a>にまとめています</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="sec-head"><span class="no">10</span><h2>試し入居のチェックポイント ― 見学では分からない「夜・食事・音・人」</h2></div>
+  <p class="sec-note">見学は昼間の数時間で、案内する側もいちばん良い顔を見せます。実際に暮らして合うかどうかを決めるのは、夜の静かさ、毎日の食事、スタッフの素の対応、入居者の雰囲気といった、泊まらないと分からない部分です。試し入居（体験入居）の可否・期間・料金は施設ごとに違うため、まず各候補に確認してください。可能なら<strong>平日と週末を含む数泊〜1週間</strong>、少なくとも夕食から翌朝までを通して体験し、<strong>夫婦そろって、実際に検討する間取りに近い部屋</strong>に泊まるのが理想です。</p>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h3>予約前に確認すること</h3>
+    <ul>
+      <li><b>部屋の条件：</b>実際に住む候補と同じ広さ・階・向きの部屋か。モデルルーム仕様の部屋では、音・日当たり・眺めの実感が変わります。夫婦2人で泊まれるか、ベッドの配置も確認を。</li>
+      <li><b>費用の内訳：</b>宿泊・食事・入浴・リネン・洗濯・駐車場まで含むのか、別料金は何か。キャンセル料の条件も書面で。</li>
+      <li><b>通常運転かどうか：</b>食事は入居者と同じ通常メニューか、スタッフ配置は通常どおりか。試し入居者向けに特別に整えた状態では判断を誤ります。</li>
+      <li><b>体験できる範囲：</b>食事・入浴・活動への参加、入居者と話す機会があるか。外出・来客・飲酒・自炊など、本入居と同じ条件で過ごせるか（体験中だけの制限があるか）。</li>
+      <li><b>健康面の手続き：</b>健康状態の申告や診断書が要るか、常備薬の持ち込み、滞在中に体調を崩した場合の対応と搬送先、事故時の責任・保険の扱い。</li>
+      <li><b>即決を求められないこと：</b>退去日に契約の話を迫らないよう、先に伝えておくと落ち着いて体験できます。</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>夜と睡眠</h3>
+      <ul>
+        <li>ベッドの硬さ・枕の高さ、二つのベッドの間隔。いびきや早起きなど、夫婦の生活リズムの違いが響かないか。</li>
+        <li>夜の音：廊下の足音、巡回の気配、配膳・清掃カート、隣室のテレビ、空調、道路や電車の音。</li>
+        <li>夜中にトイレへ行くときの距離・照明・段差。暗い中でも安全に歩けるか。</li>
+        <li>ナースコール等の呼び出しボタンの位置と、夜間のスタッフ人数・巡回頻度（実際に試す場合は施設の許可を得て）。</li>
+        <li>朝の光と音、起床・朝食の時刻。今の生活リズムを無理なく合わせられるか。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>食事</h3>
+      <ul>
+        <li>味付け・塩分・量・温度。数日続けて食べて飽きないか、献立の回転はどうか。</li>
+        <li>朝食・夕食の時刻、席は自由か固定か、配膳の待ち時間、食堂の会話の雰囲気。</li>
+        <li>苦手な食材や体調不良のときに代替食が出るか。減塩などの対応範囲。</li>
+        <li>自炊・外食・弁当の持ち込み・飲酒の可否と、冷蔵庫の使い勝手。</li>
+        <li>食費を抑える運用（食事を減らす等）が実際にできるか。萬象園のようにレストラン前提の料金体系では特に確認を。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>部屋と水回り</h3>
+      <ul>
+        <li>広さの実感：持ち込みたい家具を置いた想定で、二人が同時に身支度できるか。収納は足りるか。</li>
+        <li>入浴：個浴か大浴場か、利用できる時間帯、湯量・温度、脱衣スペース、床の滑りやすさ、手すりの位置。</li>
+        <li>トイレ・洗面：朝の二人同時利用で混まないか、水圧、臭い、清掃の行き届き具合。</li>
+        <li>日当たり、眺め、窓の開閉、空調の効き、乾燥・結露。廊下や食堂の臭いも含めて。</li>
+        <li>Wi-Fiと携帯電話の電波、テレビ、コンセントの位置と数。日常の道具がそのまま使えるか。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>スタッフと入居者の雰囲気</h3>
+      <ul>
+        <li>営業担当以外の素顔：食堂・清掃・夜間・介護スタッフの挨拶と対応。スタッフ同士の連携や空気感。</li>
+        <li>小さな困りごとや質問への反応の速さ。たらい回しにならないか、答えが曖昧でないか。</li>
+        <li>入居者の年齢・介護度の構成。元気な夫婦が自然に過ごせる雰囲気か、介護中心の空気に圧倒されないか。</li>
+        <li>食堂・共用部での会話、活動への参加のしやすさ。派閥や孤立感がないか、入居者本人に話を聞けるか。</li>
+        <li>プライバシーへの配慮：部屋への出入りのノックや声かけ、郵便物の扱い。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>自由度と夫婦の暮らし</h3>
+      <ul>
+        <li>外出の届け出、帰宅時刻、外泊、来客の条件。「施設の時間割に生活を合わせる」ストレスがどの程度か。</li>
+        <li>一人ずつの外出や別行動、趣味の継続、車の保有と駐車場。夫婦それぞれの時間が保てるか。</li>
+        <li>洗濯・掃除・ゴミ出し・郵便や宅配の受け取りの手間と費用。誰がどこまでやるのか。</li>
+        <li>片方が体調を崩したとき、もう片方の食事や支援はどうなるか。別々に休める場所があるか。</li>
+        <li>将来、片方だけ介護棟へ移った場合の行き来のしやすさも、滞在中に動線を歩いて確かめる。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>立地を実際に歩く</h3>
+      <ul>
+        <li>駅・バス停・スーパー・薬局・病院まで、昼と夕方〜夜の両方で実際に歩いてみる。</li>
+        <li>坂、段差、信号待ち、街灯の明るさ。雨の日や荷物を持った帰り道を想像できるか。</li>
+        <li>バスの本数と終バスの時刻、タクシーの捕まりやすさ。車を手放したあとの足が成り立つか。</li>
+        <li>周辺の騒音と治安の感覚。夜に窓を開けたときの音も含めて。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.15rem;margin:28px 0 12px">候補ごとに、特に確かめたいこと</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>候補</th><th>試し入居で特に確かめたいこと</th><th>合わないサイン</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name">広島萬象園<br>シルバーマンション</td>
+        <td data-label="特に確かめたいこと">「時間的制約なし」が実感できるか。レストランの食事が毎日続いて合うか、食費を減らす運用ができるか。広島駅までのバス移動を実際にやってみる。同じ建物の介護棟の雰囲気と、将来そこへ移るイメージが持てるか</td>
+        <td data-label="合わないサイン">食事時刻やバス便に生活が縛られる感覚が強い／建物・設備の経年が気になる</td>
+      </tr>
+      <tr>
+        <td class="name">メディカルホームグランダ<br>広島東荒神</td>
+        <td data-label="特に確かめたいこと">評判が割れていた接客・スタッフ対応を、営業担当以外も含めて見る。介護度の高い入居者が多い中で、元気な夫婦の暮らしが自然に成り立つか。高い月額に見合うと感じられるか</td>
+        <td data-label="合わないサイン">スタッフの当たり外れが大きい／「介護施設に住む」感覚が強く、元気な時期の暮らしとして窮屈</td>
+      </tr>
+      <tr>
+        <td class="name">レガロ・ヴィータ京橋</td>
+        <td data-label="特に確かめたいこと">狭い部屋（夫婦2室想定）での生活の実感。隣り合う2室の行き来、食事・入浴の時間帯、駅近ゆえの音。公開口コミがほぼないため、入居者との会話の機会を必ず取る</td>
+        <td data-label="合わないサイン">部屋の狭さが数日でストレスになる／夫婦で別々に暮らす形に寂しさや不便を感じる</td>
+      </tr>
+      <tr>
+        <td class="name">ほほえみエクセレント／<br>ラヴィーレ平和大通り</td>
+        <td data-label="特に確かめたいこと">介護付ホームの生活リズム（食事・入浴・消灯感覚）が自立状態で耐えられるか。夫婦部屋・2室利用の実感。将来「第二段階」で入る前提なら、弱った自分たちがここで過ごす姿を想像できるか</td>
+        <td data-label="合わないサイン">元気なうちに入るには自由度が足りない（その場合は第二段階候補として位置づけ直す）</td>
+      </tr>
+      <tr>
+        <td class="name">Sグラン高須</td>
+        <td data-label="特に確かめたいこと">高台からの外出・通院を車なしで実際にやってみる。47.65㎡1LDKでの夫婦生活の実感と、現行料金の最終確認</td>
+        <td data-label="合わないサイン">外出のたびに坂とバスが負担になる／中心部への用事が億劫になる</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">試し入居ができない施設では、食事の試食、朝夕を含む長時間の見学、入居者との懇談の機会で代替してください。できないこと自体が即マイナスではありませんが、その分「分からないまま契約する範囲」が広がることは意識しておく必要があります。</p>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>記録の残し方と判断のコツ</h3>
+      <ul>
+        <li><b>その日のうちに、夫婦別々にメモを。</b>同じ項目（夜・食事・音・スタッフ・自由度・立地）で○△×を付けると、候補同士を比べられます。写真は施設の許可範囲で。</li>
+        <li><b>「良かった点」より「毎日続いたら耐えられるか」。</b>食事の時刻、夜の音、部屋の狭さ、バス移動のように、繰り返される小さな不便が長期の満足度を決めます。</li>
+        <li><b>特別対応を割り引いて見る。</b>滞在中は通常より丁寧な対応になりがちです。入居者本人の声と、営業担当以外のスタッフの様子を重く見てください。</li>
+        <li><b>即決しない。</b>帰宅して数日置き、他の候補の記録と並べて判断を。本命が絞れたら、季節を変えて（夏・冬）や期間を延ばして2回目の試し入居も有効です。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>赤信号 ― こういう様子は慎重に</h3>
+      <ul>
+        <li>入居者と話す機会を避ける、共用部の様子を見せたがらない。</li>
+        <li>料金や返還金の説明が口頭のみで、書面を出したがらない。質問への答えが曖昧なまま進む。</li>
+        <li>「空室は今だけ」と契約を急かす、試し入居の退去日に結論を求める。</li>
+        <li>夜間スタッフの人数や緊急時対応がはっきりしない。</li>
+        <li>清掃の行き届かない臭い、スタッフ同士の刺々しい空気、入居者への声かけの雑さ。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="sec-head"><span class="no">11</span><h2>進め方</h2></div>
+  <ol class="steps">
+    <li><b>まず広島に1〜3か月、試し暮らし</b>
+      <p>マンスリーマンションや一般賃貸で、庚午・高須・古江、段原・比治山麓、新井口・井口など、駅・電停徒歩圏の気になるエリアに実際に住んでみる。駅・電停までの実際の徒歩時間と勾配、買い物・病院・動物病院までの距離、夏の暑さ、電車・電停の使い勝手は、住んでみないと分かりません。猫同伴が難しい場合は、まず夫婦だけでエリアを歩き、猫の移動方法を別途計画してください。</p></li>
+    <li><b>試し暮らしの間に土地候補と第二段階の施設を見る</b>
+      <p>土地は接道・セットバック・私道負担・建ぺい率・擁壁・地盤を、ハザード4点確認とセットで。比較としてペット可マンションの管理規約（猫2匹可か）も確認します。あわせて第二段階の参考としてグランダ、萬象園、ほほえみエクセレント等も見学し、料金は書面でもらっておきます。</p></li>
+    <li><b>第二段階の候補2〜3件は試し入居する</b>
+      <p>見学で絞れた候補には、夫婦そろって数泊〜1週間泊まってみる。<a href="#trial">第10節のチェックポイント</a>を持参し、夜の音・食事・スタッフの素顔・入居者の雰囲気を記録して比べます。退去日に即決せず、帰宅してから判断してください。</p></li>
+    <li><b>身元保証・任意後見・死後事務の相談先を決める</b>
+      <p>住まいと並行して、司法書士・弁護士や身元保証団体に相談。夫婦そろって元気なうちに契約しておくことが前提の制度です。</p></li>
+    <li><b>入居時期の目安を決め、料金を毎年見直す</b>
+      <p>料金は毎年変わります（萬象園は2026年4月改定、レガロの公式表は2024年4月時点など）。入居が近づいたら最新料金で比較表を作り直し、空室状況も確認します。</p></li>
+    <li><b>松戸の持ち家の処分時期を合わせる</b>
+      <p>売却・賃貸・空き家管理のどれにするかで、土地・建築費や入居一時金の原資と手続きの順序が変わります。広島の住まいが固まってからで十分ですが、選択肢は早めに把握しておくと安心です。</p></li>
+  </ol>
+</section>
+
+<footer class="footnote">
+  <p><strong>料金について：</strong>このページの金額は2026年12月13日時点で各施設の公式サイト・公式料金表・公的登録情報に公表されていた値です（レガロ・ヴィータ京橋は2024年4月料金表、Sグラン高須の夫婦向け試算はサ高住登録情報2025年2月更新が基礎）。料金は改定されます。契約前には必ず最新の重要事項説明書で確認してください。</p>
+  <p><strong>評判について：</strong>評判欄の点数・件数は2026年12月13日時点で各口コミサイト等に表示されていた値です。口コミは投稿者の主観であり、件数が少ない施設では1件の声で点数が大きく動きます。運営会社全体の評価と当該施設の評価は分けて記載しています。入居検討の際は最新の口コミと、見学での実感を合わせて判断してください。</p>
+  <p><strong>災害リスクについて：</strong>第7節の浸水深は想定最大規模（おおむね1,000年に1回程度の降雨）の洪水浸水想定を町丁目単位で集計した値が中心で、施設敷地ピンポイントの値ではありません。ハザードマップは随時更新されるため、契約前には広島市・広島県の最新版で住所を入れて確認してください。過去の災害記録は、国土調査の土地履歴調査等で確認できた範囲であり、記録がないことは災害がなかったことを意味しません。</p>
+  <p><strong>ペット・土地・持ち家について：</strong>第一段階は5歳の猫2匹と暮らす小さな戸建てを新築することが前提です。土地候補は「駅に近くて便利」（駅・電停まで徒歩10分前後、長くても15分、買い物・病院も徒歩圏）を最優先に順位付けし、バス前提・車前提の範囲は優先度を下げています。価格例（土地・マンション・戸建てとも）は2026年12月時点の公開情報・売出例に基づき、要再確認で、個別物件の推奨ではなく、エリア名で安全を断定するものでもありません。建築費は2026年の目安で、仕様・地盤・外構で変わります。猫仕様リフォームの費用は目安です。物件ごとに重ねるハザードマップ等で洪水・高潮／津波・土砂・大規模盛土を確認してください。施設のペット可・不可は2026年12月時点で確認できた公開情報に基づきます。「公開情報なし」の施設は不可と断定するものではありませんが、原則不可の可能性が高く、契約前に必ず施設へ直接確認してください。代替例として挙げた施設の料金・条件は紹介サイト等の情報であり、最新情報の再確認が必要です。</p>
+  <p>月額には介護保険サービスの自己負担、医療費、おむつ・日用品などの実費は含みません。総額目安は単純合計で、返還金や値上げを考慮していません。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.years button');
+  var rows=document.querySelectorAll('tbody tr[data-init]');
+  var head=document.getElementById('totalHead');
+  function fmt(n){return '約'+Math.round(n).toLocaleString('ja-JP')+'万円';}
+  function update(years){
+    head.textContent=years+'年';
+    rows.forEach(function(r){
+      var init=parseFloat(r.getAttribute('data-init'));
+      var monthly=parseFloat(r.getAttribute('data-monthly'));
+      var cell=r.querySelector('.total');
+      cell.textContent=fmt(init+monthly*12*years);
+      cell.setAttribute('data-label',years+'年総額目安');
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      update(parseInt(b.getAttribute('data-years'),10));
+    });
+  });
+  update(15);
+})();
+</script>
+</body>
+</html>
